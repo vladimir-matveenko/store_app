@@ -50,8 +50,8 @@ void main() {
         ),
       ).thenAnswer(
         (_) async => Response(
-          requestOptions: RequestOptions(path: 'auth/refresh-token'),
-          data: {'access_token': 'new_access', 'refresh_token': 'new_refresh'},
+          requestOptions: RequestOptions(path: 'auth/refresh'),
+          data: {'accessToken': 'new_access', 'refreshToken': 'new_refresh'},
         ),
       );
 
@@ -75,7 +75,7 @@ void main() {
 
       verify(
         () => refreshDio.post(
-          'auth/refresh-token',
+          'auth/refresh',
           data: {'refreshToken': 'refresh'},
           options: any(named: 'options'),
         ),

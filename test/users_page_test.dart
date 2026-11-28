@@ -84,7 +84,7 @@ void main() {
             BlocProvider<AuthBloc>.value(value: authBloc),
             BlocProvider<ProfileBloc>.value(value: profileBloc),
           ],
-          child: const UsersPage(),
+          child: const Scaffold(body: UsersPage()),
         ),
       ),
     );
@@ -115,7 +115,7 @@ void main() {
           password: 'changeme',
           firstName: 'User',
           lastName: 'One',
-          username: 'User One',
+          username: 'user_one',
           role: UserRole.admin,
           image: 'avatar1.jpg',
         ),
@@ -125,7 +125,7 @@ void main() {
           password: 'changeme',
           firstName: 'User',
           lastName: 'Two',
-          username: 'User Two',
+          username: 'user_two',
           role: UserRole.moderator,
           image: 'avatar2.jpg',
         ),
@@ -144,8 +144,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(UsersList), findsOneWidget);
-      expect(find.text('User One'), findsOneWidget);
-      expect(find.text('User Two'), findsOneWidget);
+      expect(find.text('user_one'), findsOneWidget);
+      expect(find.text('user_two'), findsOneWidget);
     });
 
     testWidgets('UsersPage triggers UsersFetched on init', (tester) async {

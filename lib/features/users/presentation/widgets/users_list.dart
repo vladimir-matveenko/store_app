@@ -101,6 +101,10 @@ class ListItem extends StatelessWidget {
                     overflow: TextOverflow.fade,
                     maxLines: 2,
                   ),
+                  Text(
+                    user.username,
+                    style: textTheme.bodyMedium?.copyWith(fontStyle: .italic),
+                  ),
                   Text(user.email, style: textTheme.bodySmall),
                 ],
               ),

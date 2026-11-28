@@ -124,7 +124,7 @@ class UsersBloc extends Bloc<UsersEvent, UsersState> {
     Emitter<UsersState> emit,
   ) async {
     emit(state.copyWith(sorting: event.sorting));
-    add(const UsersFetched());
+    add(const UsersFetched(loadSilent: true));
   }
 
   /// Search products
@@ -133,7 +133,7 @@ class UsersBloc extends Bloc<UsersEvent, UsersState> {
     Emitter<UsersState> emit,
   ) async {
     emit(state.copyWith(search: event.search, hasReachedMaxUsers: false));
-    add(const UsersFetched());
+    add(const UsersFetched(loadSilent: true));
   }
 
   /// Single user

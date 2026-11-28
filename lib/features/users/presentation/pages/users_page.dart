@@ -39,7 +39,9 @@ class _UsersPageState extends State<UsersPage> {
   Widget build(BuildContext context) {
     return BlocBuilder<UsersBloc, UsersState>(
       builder: (context, state) {
-        return state.isInitialized
+        return state.isLoading
+            ? const AppLoader()
+            : state.isInitialized
             ? Column(
                 children: [
                   Padding(

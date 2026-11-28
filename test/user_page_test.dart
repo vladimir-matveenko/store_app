@@ -72,7 +72,7 @@ void main() {
         password: 'changeme',
         firstName: 'John',
         lastName: 'Doe',
-        username: 'John Doe',
+        username: 'john_doe',
         role: UserRole.admin,
         image: '',
       );
