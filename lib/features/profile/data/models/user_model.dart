@@ -42,6 +42,6 @@ extension UserModelExt on UserModel {
 }
 
 List<UserModel> userModelFromList(String body) {
-  final decoded = jsonDecode(body) as List<dynamic>;
+  final decoded = (jsonDecode(body)['users']) as List<dynamic>;
   return AppUtils.parseList<UserModel>(decoded, UserModel.fromJson);
 }

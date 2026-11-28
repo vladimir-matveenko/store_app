@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:store_app/core/domain/usecases/usecase.dart';
 import 'package:store_app/features/users/presentation/bloc/users_event.dart';
 import 'package:store_app/features/users/presentation/bloc/users_state.dart';
 
@@ -14,22 +13,23 @@ import '../../domain/usecases/fetch_users_usecase.dart';
 
 @lazySingleton
 class UsersBloc extends Bloc<UsersEvent, UsersState> {
-  UsersBloc({required this.fetchUsersUseCase, required this.fetchUserUseCase})
+  UsersBloc(this._fetchUsersUseCase, this._fetchUserUseCase)
     : super(const UsersState()) {
     on<UsersEvent>((event, emit) async {
       await event.map(
         usersFetched: (e) => _onUsersFetched(e, emit),
         userFetched: (e) => _onUserFetched(e, emit),
-        moreUsersLoaded: (e) => _onLoadMoreUsers(e, emit),
+        nextUsersFetched: (e) => _onNextUsersFetched(e, emit),
+        usersSearchStarted: (e) => _onUsersSearchStarted(e, emit),
+        usersSortingChanged: (e) => _onUsersSortingChanged(e, emit),
       );
     });
   }
 
-  final FetchUsersUseCase fetchUsersUseCase;
-  final FetchUserUseCase fetchUserUseCase;
+  final FetchUsersUseCase _fetchUsersUseCase;
+  final FetchUserUseCase _fetchUserUseCase;
 
-  final List<UserEntity> _allUsers = [];
-  static const _pageSize = 20;
+  final int defaultLimit = 10;
 
   Future<void> _onUsersFetched(
     UsersFetched event,
@@ -37,62 +37,113 @@ class UsersBloc extends Bloc<UsersEvent, UsersState> {
   ) async {
     emit(state.copyWith(isLoading: !(event.loadSilent ?? false)));
 
-    final result = await fetchUsersUseCase(NoParams());
+    final result = await _fetchUsersUseCase(
+      FetchUsersParams(
+        search: state.search,
+        sorting: state.sorting,
+        offset: 0,
+        limit: defaultLimit,
+      ),
+    );
 
     result.fold(
       (l) {
         String message = 'errors.serverError'.tr();
         if (l is InvalidCredentialsFailure) {
           message = 'errors.wrongEmailOrPassword'.tr();
+        } else if (l is UnknownFailure && l.message?.isNotEmpty == true) {
+          message = l.message!;
         }
         emit(
           state.copyWith(error: message, isLoading: false, isInitialized: true),
         );
       },
       (r) {
-        _allUsers
-          ..clear()
-          ..addAll(r);
+        emit(state.copyWith(users: r, isLoading: false, isInitialized: true));
+      },
+    );
+  }
 
-        final initialUsers = _allUsers.take(_pageSize).toList();
+  /// Load more users
+  Future<void> _onNextUsersFetched(
+    NextUsersFetched event,
+    Emitter<UsersState> emit,
+  ) async {
+    if (state.isLoading) return;
+    if (state.hasReachedMaxUsers) {
+      emit(state.copyWith(isShowUsersLoader: false));
+      return;
+    }
+    emit(state.copyWith(isShowUsersLoader: true));
+
+    final result = await _fetchUsersUseCase(
+      FetchUsersParams(
+        search: state.search,
+        sorting: state.sorting,
+        offset: state.users.length,
+        limit: defaultLimit,
+      ),
+    );
+
+    result.fold(
+      (l) {
+        String message = 'errors.serverError'.tr();
+        if (l is InvalidCredentialsFailure) {
+          message = 'errors.wrongEmailOrPassword'.tr();
+        } else if (l is UnknownFailure && l.message?.isNotEmpty == true) {
+          message = l.message!;
+        }
+        emit(state.copyWith(error: message, isShowUsersLoader: false));
+      },
+      (r) {
+        final isLastPage = r.length < defaultLimit;
+
+        // remove duplicates
+        final newUsers = r
+            .where(
+              (newUser) =>
+                  !state.users.any((oldUser) => oldUser.id == newUser.id),
+            )
+            .toList();
+
+        final users = <UserEntity>[...state.users, ...newUsers];
         emit(
           state.copyWith(
-            users: initialUsers,
-            isLoading: false,
-            isInitialized: true,
+            users: users,
+            isShowUsersLoader: false,
+            hasReachedMaxUsers: isLastPage,
           ),
         );
       },
     );
   }
 
-  Future<void> _onLoadMoreUsers(
-    MoreUsersLoaded event,
+  /// Change users sorting
+  Future<void> _onUsersSortingChanged(
+    UsersSortingChanged event,
     Emitter<UsersState> emit,
   ) async {
-    if (state.hasReachedMaxUsers) return;
-
-    final currentLength = state.users.length;
-
-    final nextUsers = _allUsers.skip(currentLength).take(_pageSize).toList();
-
-    final updatedList = List<UserEntity>.from(state.users)..addAll(nextUsers);
-
-    emit(
-      state.copyWith(
-        users: updatedList,
-        hasReachedMaxUsers: updatedList.length >= _allUsers.length,
-      ),
-    );
+    emit(state.copyWith(sorting: event.sorting));
+    add(const UsersFetched());
   }
 
+  /// Search products
+  Future<void> _onUsersSearchStarted(
+    UsersSearchStarted event,
+    Emitter<UsersState> emit,
+  ) async {
+    emit(state.copyWith(search: event.search, hasReachedMaxUsers: false));
+    add(const UsersFetched());
+  }
+
+  /// Single user
   Future<void> _onUserFetched(
     UserFetched event,
     Emitter<UsersState> emit,
   ) async {
     emit(state.copyWith(isUserLoading: true));
 
-    final result = await fetchUserUseCase(FetchUserParams(id: event.id));
+    final result = await _fetchUserUseCase(FetchUserParams(id: event.id));
 
     result.fold(
       (l) {

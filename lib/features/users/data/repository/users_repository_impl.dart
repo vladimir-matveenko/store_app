@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
+import 'package:store_app/app/constants/app_enums.dart';
 import 'package:store_app/core/error/failure.dart';
 import 'package:store_app/core/error/mapper.dart';
 
@@ -15,9 +16,19 @@ class UsersRepositoryImpl implements UsersRepository {
   final UsersRemoteDataSource usersRemoteDataSource;
 
   @override
-  Future<Either<Failure, List<UserEntity>>> fetchUsers() async {
+  Future<Either<Failure, List<UserEntity>>> fetchUsers({
+    String? search,
+    Sorting? sorting,
+    int? offset,
+    int? limit,
+  }) async {
     try {
-      final users = await usersRemoteDataSource.fetchUsers();
+      final users = await usersRemoteDataSource.fetchUsers(
+        search: search,
+        sorting: sorting,
+        offset: offset,
+        limit: limit,
+      );
       final list = users?.map((e) => e.toEntity()).toList() ?? [];
       return Right(list);
     } catch (e) {

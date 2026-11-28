@@ -111,7 +111,11 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
     NextProductsFetched event,
     Emitter<ProductsState> emit,
   ) async {
-    if (state.hasReachedMaxProducts || state.isShowProductLoader) return;
+    if (state.isShowProductLoader) return;
+    if (state.hasReachedMaxProducts) {
+      emit(state.copyWith(isShowProductLoader: false));
+      return;
+    }
     emit(state.copyWith(isShowProductLoader: true));
 
     final result = await _fetchProductsUseCase(
@@ -157,7 +161,7 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
     );
   }
 
-  /// Change products soring
+  /// Change products sorting
   Future<void> _onProductsSortingChanged(
     ProductsSortingChanged event,
     Emitter<ProductsState> emit,
@@ -171,7 +175,13 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
     ProductsSearchStarted event,
     Emitter<ProductsState> emit,
   ) async {
-    emit(state.copyWith(search: event.search, selectedCategory: null));
+    emit(
+      state.copyWith(
+        search: event.search,
+        selectedCategory: null,
+        hasReachedMaxProducts: false,
+      ),
+    );
     add(const ProductsFetched());
   }
 

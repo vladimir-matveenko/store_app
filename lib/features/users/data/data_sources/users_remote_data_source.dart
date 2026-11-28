@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
+import 'package:store_app/app/constants/app_enums.dart';
 import 'package:store_app/core/network/base_remote_data_source.dart';
 
 import '../../../profile/data/models/user_model.dart';
@@ -16,7 +17,12 @@ abstract class UsersRemoteDataSource {
     required String avatarUrl,
   });
 
-  Future<List<UserModel>?> fetchUsers();
+  Future<List<UserModel>?> fetchUsers({
+    String? search,
+    Sorting? sorting,
+    int? offset,
+    int? limit,
+  });
 
   Future<UserModel?> fetchUser({String? id});
 }
@@ -29,10 +35,39 @@ class UsersRemoteDataSourceImpl extends BaseRemoteDataSource
   final Dio dio;
 
   @override
-  Future<List<UserModel>?> fetchUsers() async {
+  Future<List<UserModel>?> fetchUsers({
+    String? search,
+    Sorting? sorting,
+    int? offset,
+    int? limit,
+  }) async {
     return makeRequest<List<UserModel>?>(() async {
+      var suffix = '';
+      final Map<String, dynamic> data = {};
+      if (search?.isNotEmpty == true) {
+        suffix = '/search';
+        data.addAll({'q': search});
+      }
+      if (sorting != null) {
+        switch (sorting) {
+          case Sorting.standard:
+            break;
+          case Sorting.ascending:
+            data.addAll({'sortBy': 'firstName'});
+            data.addAll({'order': 'asc'});
+            break;
+          case Sorting.descending:
+            data.addAll({'sortBy': 'firstName'});
+            data.addAll({'order': 'desc'});
+            break;
+        }
+      }
+      if (offset != null && limit != null) {
+        data.addAll({'skip': offset, 'limit': limit});
+      }
       final response = await dio.get(
-        'users/',
+        'users/$suffix',
+        queryParameters: data,
 
         /// to use separated tread for data parsing
         options: Options(responseType: ResponseType.plain),
@@ -76,7 +111,7 @@ class UsersRemoteDataSourceImpl extends BaseRemoteDataSource
           'email': email,
           'password': password,
           'role': role,
-          'avatar': avatarUrl,
+          'image': avatarUrl,
         },
         options: Options(extra: {'skipAuth': true}),
       );

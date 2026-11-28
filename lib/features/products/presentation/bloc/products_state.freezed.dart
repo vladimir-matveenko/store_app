@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 mixin _$ProductsState {
 
  bool get isCategoriesLoading; bool get isProductLoading;/// pagination
- bool get isShowProductLoader; bool get hasReachedMaxProducts; bool get createdSuccessful; bool get deletedSuccessful; bool get isCreating; String? get error; String? get search; List<ProductEntity> get products; ProductEntity? get product; List<CategoryEntity> get categories; String? get selectedCategory; String? get createdProductCategoryId; List<AppImageEntity>? get pickedImages; List<String>? get uploadedImages; ProductsSorting? get sorting;
+ bool get isShowProductLoader; bool get hasReachedMaxProducts; bool get createdSuccessful; bool get deletedSuccessful; bool get isCreating; String? get error; String? get search; List<ProductEntity> get products; ProductEntity? get product; List<CategoryEntity> get categories; String? get selectedCategory; String? get createdProductCategoryId; List<AppImageEntity>? get pickedImages; List<String>? get uploadedImages; Sorting? get sorting;
 /// Create a copy of ProductsState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -52,7 +52,7 @@ abstract mixin class $ProductsStateCopyWith<$Res>  {
   factory $ProductsStateCopyWith(ProductsState value, $Res Function(ProductsState) _then) = _$ProductsStateCopyWithImpl;
 @useResult
 $Res call({
- bool isCategoriesLoading, bool isProductLoading, bool isShowProductLoader, bool hasReachedMaxProducts, bool createdSuccessful, bool deletedSuccessful, bool isCreating, String? error, String? search, List<ProductEntity> products, ProductEntity? product, List<CategoryEntity> categories, String? selectedCategory, String? createdProductCategoryId, List<AppImageEntity>? pickedImages, List<String>? uploadedImages, ProductsSorting? sorting
+ bool isCategoriesLoading, bool isProductLoading, bool isShowProductLoader, bool hasReachedMaxProducts, bool createdSuccessful, bool deletedSuccessful, bool isCreating, String? error, String? search, List<ProductEntity> products, ProductEntity? product, List<CategoryEntity> categories, String? selectedCategory, String? createdProductCategoryId, List<AppImageEntity>? pickedImages, List<String>? uploadedImages, Sorting? sorting
 });
 
 
@@ -88,7 +88,7 @@ as String?,createdProductCategoryId: freezed == createdProductCategoryId ? _self
 as String?,pickedImages: freezed == pickedImages ? _self.pickedImages : pickedImages // ignore: cast_nullable_to_non_nullable
 as List<AppImageEntity>?,uploadedImages: freezed == uploadedImages ? _self.uploadedImages : uploadedImages // ignore: cast_nullable_to_non_nullable
 as List<String>?,sorting: freezed == sorting ? _self.sorting : sorting // ignore: cast_nullable_to_non_nullable
-as ProductsSorting?,
+as Sorting?,
   ));
 }
 
@@ -173,7 +173,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isCategoriesLoading,  bool isProductLoading,  bool isShowProductLoader,  bool hasReachedMaxProducts,  bool createdSuccessful,  bool deletedSuccessful,  bool isCreating,  String? error,  String? search,  List<ProductEntity> products,  ProductEntity? product,  List<CategoryEntity> categories,  String? selectedCategory,  String? createdProductCategoryId,  List<AppImageEntity>? pickedImages,  List<String>? uploadedImages,  ProductsSorting? sorting)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isCategoriesLoading,  bool isProductLoading,  bool isShowProductLoader,  bool hasReachedMaxProducts,  bool createdSuccessful,  bool deletedSuccessful,  bool isCreating,  String? error,  String? search,  List<ProductEntity> products,  ProductEntity? product,  List<CategoryEntity> categories,  String? selectedCategory,  String? createdProductCategoryId,  List<AppImageEntity>? pickedImages,  List<String>? uploadedImages,  Sorting? sorting)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProductsState() when $default != null:
 return $default(_that.isCategoriesLoading,_that.isProductLoading,_that.isShowProductLoader,_that.hasReachedMaxProducts,_that.createdSuccessful,_that.deletedSuccessful,_that.isCreating,_that.error,_that.search,_that.products,_that.product,_that.categories,_that.selectedCategory,_that.createdProductCategoryId,_that.pickedImages,_that.uploadedImages,_that.sorting);case _:
@@ -194,7 +194,7 @@ return $default(_that.isCategoriesLoading,_that.isProductLoading,_that.isShowPro
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isCategoriesLoading,  bool isProductLoading,  bool isShowProductLoader,  bool hasReachedMaxProducts,  bool createdSuccessful,  bool deletedSuccessful,  bool isCreating,  String? error,  String? search,  List<ProductEntity> products,  ProductEntity? product,  List<CategoryEntity> categories,  String? selectedCategory,  String? createdProductCategoryId,  List<AppImageEntity>? pickedImages,  List<String>? uploadedImages,  ProductsSorting? sorting)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isCategoriesLoading,  bool isProductLoading,  bool isShowProductLoader,  bool hasReachedMaxProducts,  bool createdSuccessful,  bool deletedSuccessful,  bool isCreating,  String? error,  String? search,  List<ProductEntity> products,  ProductEntity? product,  List<CategoryEntity> categories,  String? selectedCategory,  String? createdProductCategoryId,  List<AppImageEntity>? pickedImages,  List<String>? uploadedImages,  Sorting? sorting)  $default,) {final _that = this;
 switch (_that) {
 case _ProductsState():
 return $default(_that.isCategoriesLoading,_that.isProductLoading,_that.isShowProductLoader,_that.hasReachedMaxProducts,_that.createdSuccessful,_that.deletedSuccessful,_that.isCreating,_that.error,_that.search,_that.products,_that.product,_that.categories,_that.selectedCategory,_that.createdProductCategoryId,_that.pickedImages,_that.uploadedImages,_that.sorting);case _:
@@ -214,7 +214,7 @@ return $default(_that.isCategoriesLoading,_that.isProductLoading,_that.isShowPro
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isCategoriesLoading,  bool isProductLoading,  bool isShowProductLoader,  bool hasReachedMaxProducts,  bool createdSuccessful,  bool deletedSuccessful,  bool isCreating,  String? error,  String? search,  List<ProductEntity> products,  ProductEntity? product,  List<CategoryEntity> categories,  String? selectedCategory,  String? createdProductCategoryId,  List<AppImageEntity>? pickedImages,  List<String>? uploadedImages,  ProductsSorting? sorting)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isCategoriesLoading,  bool isProductLoading,  bool isShowProductLoader,  bool hasReachedMaxProducts,  bool createdSuccessful,  bool deletedSuccessful,  bool isCreating,  String? error,  String? search,  List<ProductEntity> products,  ProductEntity? product,  List<CategoryEntity> categories,  String? selectedCategory,  String? createdProductCategoryId,  List<AppImageEntity>? pickedImages,  List<String>? uploadedImages,  Sorting? sorting)?  $default,) {final _that = this;
 switch (_that) {
 case _ProductsState() when $default != null:
 return $default(_that.isCategoriesLoading,_that.isProductLoading,_that.isShowProductLoader,_that.hasReachedMaxProducts,_that.createdSuccessful,_that.deletedSuccessful,_that.isCreating,_that.error,_that.search,_that.products,_that.product,_that.categories,_that.selectedCategory,_that.createdProductCategoryId,_that.pickedImages,_that.uploadedImages,_that.sorting);case _:
@@ -277,7 +277,7 @@ class _ProductsState implements ProductsState {
   return EqualUnmodifiableListView(value);
 }
 
-@override final  ProductsSorting? sorting;
+@override final  Sorting? sorting;
 
 /// Create a copy of ProductsState
 /// with the given fields replaced by the non-null parameter values.
@@ -311,7 +311,7 @@ abstract mixin class _$ProductsStateCopyWith<$Res> implements $ProductsStateCopy
   factory _$ProductsStateCopyWith(_ProductsState value, $Res Function(_ProductsState) _then) = __$ProductsStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool isCategoriesLoading, bool isProductLoading, bool isShowProductLoader, bool hasReachedMaxProducts, bool createdSuccessful, bool deletedSuccessful, bool isCreating, String? error, String? search, List<ProductEntity> products, ProductEntity? product, List<CategoryEntity> categories, String? selectedCategory, String? createdProductCategoryId, List<AppImageEntity>? pickedImages, List<String>? uploadedImages, ProductsSorting? sorting
+ bool isCategoriesLoading, bool isProductLoading, bool isShowProductLoader, bool hasReachedMaxProducts, bool createdSuccessful, bool deletedSuccessful, bool isCreating, String? error, String? search, List<ProductEntity> products, ProductEntity? product, List<CategoryEntity> categories, String? selectedCategory, String? createdProductCategoryId, List<AppImageEntity>? pickedImages, List<String>? uploadedImages, Sorting? sorting
 });
 
 
@@ -347,7 +347,7 @@ as String?,createdProductCategoryId: freezed == createdProductCategoryId ? _self
 as String?,pickedImages: freezed == pickedImages ? _self._pickedImages : pickedImages // ignore: cast_nullable_to_non_nullable
 as List<AppImageEntity>?,uploadedImages: freezed == uploadedImages ? _self._uploadedImages : uploadedImages // ignore: cast_nullable_to_non_nullable
 as List<String>?,sorting: freezed == sorting ? _self.sorting : sorting // ignore: cast_nullable_to_non_nullable
-as ProductsSorting?,
+as Sorting?,
   ));
 }
 

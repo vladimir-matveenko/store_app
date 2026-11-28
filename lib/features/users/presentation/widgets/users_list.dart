@@ -2,62 +2,59 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:store_app/core/presentation/widgets/no_items_widget.dart';
 import 'package:store_app/core/presentation/widgets/scroll_up_wrapper.dart';
 import 'package:store_app/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:store_app/features/users/presentation/bloc/users_bloc.dart';
 import 'package:store_app/features/users/presentation/bloc/users_event.dart';
 
 import '../../../../app/routes/pages.dart';
-import '../../../../core/presentation/widgets/app_loader.dart';
 import '../../../../core/presentation/widgets/user_avatar.dart';
 import '../../../profile/domain/entity/user_entity.dart';
 
 class UsersList extends StatelessWidget {
-  const UsersList({super.key, required this.scrollController});
+  const UsersList({
+    super.key,
+    required this.scrollController,
+    required this.users,
+  });
 
+  final List<UserEntity> users;
   final ScrollController scrollController;
 
   @override
   Widget build(BuildContext context) {
     final bloc = context.read<UsersBloc>();
-    final theme = Theme.of(context);
-    final state = context.watch<UsersBloc>().state;
     final profileState = context.read<ProfileBloc>().state;
-    return state.users.isNotEmpty
-        ? ScrollUpWrapper(
-            controller: scrollController,
-            child: ListView.separated(
-              controller: scrollController,
-              itemCount: state.users.length,
-              physics: const ClampingScrollPhysics(),
-              padding: const .symmetric(vertical: 16.0),
-              itemBuilder: (context, index) {
-                final user = state.users[index];
-                if (index >= state.users.length - 5) {
-                  bloc.add(const MoreUsersLoaded());
-                }
-                if (index < state.users.length) {
-                  return ListItem(
-                    key: ValueKey(user.id),
-                    areYou: profileState.user?.id == user.id,
-                    onTap: () {
-                      context.go('${Pages.users}/${user.id}');
-                    },
-                    user: user,
-                  );
-                }
-
-                return AppLoader.small();
-              },
-              separatorBuilder: (context, index) => Divider(
-                height: 16.0,
-                thickness: 1.0,
-                color: theme.unselectedWidgetColor,
-              ),
-            ),
-          )
-        : const NoItemsWidget();
+    final theme = Theme.of(context);
+    return ScrollUpWrapper(
+      controller: scrollController,
+      child: ListView.separated(
+        controller: scrollController,
+        itemCount: users.length,
+        physics: const ClampingScrollPhysics(),
+        padding: const .symmetric(vertical: 16.0),
+        shrinkWrap: true,
+        itemBuilder: (context, index) {
+          final user = users[index];
+          if (index >= users.length - 2) {
+            bloc.add(const NextUsersFetched());
+          }
+          return ListItem(
+            key: ValueKey(user.id),
+            areYou: profileState.user?.id == user.id,
+            onTap: () {
+              context.go('${Pages.users}/${user.id}');
+            },
+            user: user,
+          );
+        },
+        separatorBuilder: (context, index) => Divider(
+          height: 16.0,
+          thickness: 1.0,
+          color: theme.unselectedWidgetColor,
+        ),
+      ),
+    );
   }
 }
 

@@ -271,6 +271,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i654.LoginUseCase>(
       () => _i654.LoginUseCase(gh<_i415.AuthRepository>()),
     );
+    gh.lazySingleton<_i1011.UsersBloc>(
+      () => _i1011.UsersBloc(
+        gh<_i623.FetchUsersUseCase>(),
+        gh<_i617.FetchUserUseCase>(),
+      ),
+    );
     gh.factory<_i370.LoginBloc>(
       () => _i370.LoginBloc(gh<_i654.LoginUseCase>()),
     );
@@ -281,12 +287,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i577.UploadImageUseCase>(),
         gh<_i243.UpdateProfileUseCase>(),
         gh<_i955.AuthSessionManager>(),
-      ),
-    );
-    gh.lazySingleton<_i1011.UsersBloc>(
-      () => _i1011.UsersBloc(
-        fetchUsersUseCase: gh<_i623.FetchUsersUseCase>(),
-        fetchUserUseCase: gh<_i617.FetchUserUseCase>(),
       ),
     );
     gh.lazySingleton<_i706.AuthBloc>(

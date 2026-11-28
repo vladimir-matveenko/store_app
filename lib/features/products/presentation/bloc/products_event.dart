@@ -20,9 +20,8 @@ class ProductsEvent with _$ProductsEvent {
   const factory ProductsEvent.productsSearchStarted({String? search}) =
       ProductsSearchStarted;
 
-  const factory ProductsEvent.productsSortingChanged({
-    Sorting? sorting,
-  }) = ProductsSortingChanged;
+  const factory ProductsEvent.productsSortingChanged({Sorting? sorting}) =
+      ProductsSortingChanged;
 
   const factory ProductsEvent.productsCategorySelected({String? categoryId}) =
       ProductsCategorySelected;
