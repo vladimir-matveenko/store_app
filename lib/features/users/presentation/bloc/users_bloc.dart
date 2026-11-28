@@ -1,12 +1,11 @@
 import 'dart:async';
 
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:store_app/app/utils/utils.dart';
 import 'package:store_app/features/users/presentation/bloc/users_event.dart';
 import 'package:store_app/features/users/presentation/bloc/users_state.dart';
 
-import '../../../../core/error/failure.dart';
 import '../../../profile/domain/entity/user_entity.dart';
 import '../../domain/usecases/fetch_user_usecase.dart';
 import '../../domain/usecases/fetch_users_usecase.dart';
@@ -48,12 +47,7 @@ class UsersBloc extends Bloc<UsersEvent, UsersState> {
 
     result.fold(
       (l) {
-        String message = 'errors.serverError'.tr();
-        if (l is InvalidCredentialsFailure) {
-          message = 'errors.wrongEmailOrPassword'.tr();
-        } else if (l is UnknownFailure && l.message?.isNotEmpty == true) {
-          message = l.message!;
-        }
+        final message = AppUtils.gerFailureMessage(l);
         emit(
           state.copyWith(error: message, isLoading: false, isInitialized: true),
         );
@@ -87,12 +81,7 @@ class UsersBloc extends Bloc<UsersEvent, UsersState> {
 
     result.fold(
       (l) {
-        String message = 'errors.serverError'.tr();
-        if (l is InvalidCredentialsFailure) {
-          message = 'errors.wrongEmailOrPassword'.tr();
-        } else if (l is UnknownFailure && l.message?.isNotEmpty == true) {
-          message = l.message!;
-        }
+        final message = AppUtils.gerFailureMessage(l);
         emit(state.copyWith(error: message, isShowUsersLoader: false));
       },
       (r) {
@@ -147,10 +136,7 @@ class UsersBloc extends Bloc<UsersEvent, UsersState> {
 
     result.fold(
       (l) {
-        String message = 'errors.serverError'.tr();
-        if (l is InvalidCredentialsFailure) {
-          message = 'errors.wrongEmailOrPassword'.tr();
-        }
+        final message = AppUtils.gerFailureMessage(l);
         emit(state.copyWith(error: message, isUserLoading: false));
       },
       (r) {

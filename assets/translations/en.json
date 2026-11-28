@@ -109,10 +109,9 @@
     "minPasLength": "Min length is 8 chars"
   },
   "errors": {
-    "authError": "Auth error",
     "wrongEmailOrPassword": "Wrong email or password",
     "serverError": "Server error",
-    "accessTokenInvalid": "Access token is invalid",
+    "unauthorizedError": "Unauthorized error",
     "logoutError": "Logout error",
     "noItemsAvailable": "No items available",
     "unknownError": "Unknown error",

@@ -4,12 +4,29 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:store_app/core/error/failure.dart';
 
 import 'extensions.dart';
 
 @immutable
 class AppUtils {
   const AppUtils._();
+
+  static String gerFailureMessage(Failure failure) {
+    var message = 'errors.unknownError'.tr();
+    if (failure is UnauthorizedFailure) {
+      message = 'errors.unauthorizedError'.tr();
+    } else if (failure is InvalidCredentialsFailure) {
+      message = 'errors.wrongEmailOrPassword'.tr();
+    } else if (failure is ServerFailure) {
+      message = 'errors.serverError'.tr();
+    } else if (failure is UnknownFailure) {
+      if (failure.message?.isNotEmpty == true) {
+        message = failure.message!;
+      }
+    }
+    return message;
+  }
 
   static String getFirstLetter(String name) {
     if (name.isEmpty) return '';

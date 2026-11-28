@@ -1,9 +1,8 @@
 import 'dart:async';
 
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:store_app/core/error/failure.dart';
+import 'package:store_app/app/utils/utils.dart';
 
 import '../../domain/usecases/login_usecase.dart';
 import 'login_event.dart';
@@ -30,16 +29,7 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
     );
     result.fold(
       (l) {
-        String message = 'errors.authError'.tr();
-        if (l is InvalidCredentialsFailure) {
-          message = 'errors.wrongEmailOrPassword'.tr();
-        } else if (l is ServerFailure) {
-          message = 'errors.serverError'.tr();
-        } else if (l is UnknownFailure) {
-          if (l.message?.isNotEmpty == true) {
-            message = l.message!;
-          }
-        }
+        final message = AppUtils.gerFailureMessage(l);
         emit(state.copyWith(error: message, status: LoginStatus.failure));
       },
       (r) {

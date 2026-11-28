@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:store_app/app/utils/utils.dart';
 import 'package:store_app/core/data/services/image_service.dart';
 import 'package:store_app/core/domain/usecases/usecase.dart';
-import 'package:store_app/core/error/failure.dart';
 import 'package:store_app/features/profile/domain/usecases/update_profile_usecase.dart';
 import 'package:store_app/features/profile/presentation/bloc/profile_event.dart';
 import 'package:store_app/features/profile/presentation/bloc/profile_state.dart';
@@ -82,14 +82,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
     result.fold(
       (failure) {
-        String message = 'errors.serverError'.tr();
-
-        if (failure is InvalidCredentialsFailure) {
-          message = 'errors.accessTokenInvalid'.tr();
-        } else if (failure is UnknownFailure &&
-            failure.message?.isNotEmpty == true) {
-          message = failure.message!;
-        }
+        final message = AppUtils.gerFailureMessage(failure);
 
         emit(state.copyWith(error: message, isLoading: false));
       },
@@ -135,15 +128,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
     result.fold(
       (failure) {
-        String message = 'errors.serverError'.tr();
-
-        if (failure is InvalidCredentialsFailure) {
-          message = 'errors.accessTokenInvalid'.tr();
-        } else if (failure is UnknownFailure &&
-            failure.message?.isNotEmpty == true) {
-          message = failure.message!;
-        }
-
+        final message = AppUtils.gerFailureMessage(failure);
         emit(state.copyWith(error: message, isLoading: false));
       },
       (success) {
@@ -160,10 +145,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     final result = await _getUserProfileUseCase(NoParams());
     result.fold(
       (l) {
-        String message = 'errors.serverError'.tr();
-        if (l is InvalidCredentialsFailure) {
-          message = 'errors.accessTokenInvalid'.tr();
-        }
+        final message = AppUtils.gerFailureMessage(l);
         emit(state.copyWith(error: message, isLoading: false));
 
         /// we use _sessionManager to logout if the user was deleted from the DB

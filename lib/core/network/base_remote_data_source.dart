@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../error/dio_error_parser.dart';
+import '../error/api_error_handler.dart';
 
 abstract class BaseRemoteDataSource {
   /// Is available only for Data Source children.
