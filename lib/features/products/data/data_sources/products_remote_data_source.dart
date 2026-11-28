@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
+import 'package:store_app/app/constants/app_enums.dart';
 import 'package:store_app/core/network/base_remote_data_source.dart';
 import 'package:store_app/features/products/data/models/category_model.dart';
 import 'package:store_app/features/products/data/models/image_model.dart';
@@ -9,10 +10,9 @@ import '../../domain/entity/app_image_entity.dart';
 
 abstract class ProductsRemoteDataSource {
   Future<List<ProductModel>?> fetchProducts({
-    String? categoryId,
+    String? category,
     String? search,
-    int? priceMin,
-    int? priceMax,
+    ProductsSorting? sorting,
     int? offset,
     int? limit,
   });
@@ -43,37 +43,43 @@ class ProductsRemoteDataSourceImpl extends BaseRemoteDataSource
 
   @override
   Future<List<ProductModel>?> fetchProducts({
-    String? categoryId,
+    String? category,
     String? search,
-    int? priceMin,
-    int? priceMax,
+    ProductsSorting? sorting,
     int? offset,
     int? limit,
   }) async {
     return makeRequest<List<ProductModel>?>(() async {
-      final Map<String, dynamic> queryParameters = {};
-      if (categoryId?.isNotEmpty == true) {
-        queryParameters.addAll({'categoryId': categoryId});
+      var suffix = '';
+      final Map<String, dynamic> data = {};
+      if (category?.isNotEmpty == true) {
+        suffix = '/category/$category';
       }
       if (search?.isNotEmpty == true) {
-        queryParameters.addAll({'title': search});
+        suffix = '/search';
+        data.addAll({'q': search});
       }
-      if (priceMin != null) {
-        queryParameters.addAll({'price_min': priceMin});
-      }
-      if (priceMax != null) {
-        queryParameters.addAll({'price_max': priceMax});
+      if (sorting != null) {
+        switch (sorting) {
+          case ProductsSorting.standard:
+            break;
+          case ProductsSorting.ascending:
+            data.addAll({'sortBy': 'price'});
+            data.addAll({'order': 'asc'});
+            break;
+          case ProductsSorting.descending:
+            data.addAll({'sortBy': 'price'});
+            data.addAll({'order': 'desc'});
+            break;
+        }
       }
       if (offset != null && limit != null) {
-        queryParameters.addAll({'offset': offset, 'limit': limit});
+        data.addAll({'skip': offset, 'limit': limit});
       }
 
-      final response = await dio.get(
-        'products',
-        queryParameters: queryParameters,
-      );
+      final response = await dio.get('products$suffix', queryParameters: data);
       if (response.data != null) {
-        return ProductModel.fromList(response.data);
+        return ProductModel.fromList(response.data['products']);
       }
       return null;
     });
@@ -93,7 +99,7 @@ class ProductsRemoteDataSourceImpl extends BaseRemoteDataSource
   @override
   Future<List<CategoryModel>?> fetchCategories() async {
     return makeRequest<List<CategoryModel>?>(() async {
-      final response = await dio.get('categories');
+      final response = await dio.get('products/categories');
       if (response.data != null) {
         return CategoryModel.fromList(response.data);
       }
@@ -132,7 +138,7 @@ class ProductsRemoteDataSourceImpl extends BaseRemoteDataSource
   @override
   Future<ProductModel?> createProduct({required ProductModel product}) async {
     return makeRequest<ProductModel?>(() async {
-      final response = await dio.post('products/', data: product.toJson());
+      final response = await dio.post('products/add', data: product.toJson());
       if (response.data != null) {
         return ProductModel.fromJson(response.data);
       }

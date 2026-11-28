@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:store_app/app/constants/app_enums.dart';
 import 'package:store_app/core/error/failure.dart';
 import 'package:store_app/features/products/data/models/category_model.dart';
 import 'package:store_app/features/products/domain/entity/category_entity.dart';
@@ -12,8 +13,7 @@ abstract class ProductsRepository {
   Future<Either<Failure, List<ProductEntity>>> fetchProducts({
     String? categoryId,
     String? search,
-    int? priceMin,
-    int? priceMax,
+    ProductsSorting? sorting,
     int? offset,
     int? limit,
   });

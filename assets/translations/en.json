@@ -1,8 +1,10 @@
 {
-  "okText": "ОК",
+  "okText": "OK",
   "cancelText": "Cancel",
   "updatedAt": "Updated at:",
   "you": "You",
+  "close": "Close",
+  "retry": "Retry",
   "bottomNavBar": {
     "homeTab": "Home",
     "usersTab": "Users",
@@ -18,13 +20,16 @@
   },
   "createProfileScreen": {
     "screenName": "Create account",
-    "fieldUserName": "User name",
+    "fieldFirstName": "Firstname",
+    "fieldLastName": "Lastname",
+    "fieldUserName": "Nickname",
     "btnCreate": "Create profile",
     "created": "Profile created successful",
     "createSuccessMessage": "Your profile has been successfully created. Please log in to start using the app.",
     "userRoles": {
-      "customer": "Customer",
-      "admin": "Admin"
+      "user": "User",
+      "admin": "Admin",
+      "moderator": "Moderator"
     },
     "addAvatar": "Add avatar!",
     "imageSource": {
@@ -48,11 +53,17 @@
     "categories": "Categories",
     "delete": "Delete",
     "deleteProduct": "Delete product",
+    "deletedSuccessful": "Product deleted successful",
     "deleteCategory": "Delete category",
     "areYouSureProduct": "Are you sure you want to delete product?",
     "areYouSureCategory": "Are you sure you want to delete category?",
     "okText": "OK",
-    "cancelText": "Cancel"
+    "cancelText": "Cancel",
+    "sorting": {
+      "default": "Default",
+      "ascending": "From low price",
+      "descending": "From high price"
+    }
   },
   "productScreen": {
     "screenName": "Product",
@@ -114,7 +125,8 @@
     "enterEmail": "Enter email",
     "enterPassword": "Enter password",
     "notEmpty": "Must be not empty",
-    "maxAmount": "Max amount should be greater then min"
+    "maxAmount": "Max amount should be greater then min",
+    "minPasLength": "Min length is 8 chars"
   },
   "errors": {
     "authError": "Auth error",
@@ -124,6 +136,12 @@
     "logoutError": "Logout error",
     "noItemsAvailable": "No items available",
     "cacheError": "Cache error",
-    "unknownError": "Unknown error"
+    "unknownError": "Unknown error",
+    "camera": {
+      "unableInitialize": "Unable to initialize camera",
+      "cameraAccessDenied": "Camera permission was denied.",
+      "cameraAccessDeniedWithoutPrompt": "Camera permission was previously denied. Please allow camera access in system settings.",
+      "cameraAccessRestricted": "Camera access is restricted on this device."
+    }
   }
 }

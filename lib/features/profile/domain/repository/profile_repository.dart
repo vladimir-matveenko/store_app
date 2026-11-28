@@ -12,7 +12,9 @@ abstract class ProfileRepository {
 
   Future<Either<Failure, bool>> updateProfile({
     required int userId,
-    String? name,
+    String? firstName,
+    String? lastName,
+    String? username,
     String? email,
     String? password,
     String? role,

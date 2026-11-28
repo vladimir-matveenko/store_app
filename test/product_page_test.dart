@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:store_app/features/products/domain/entity/category_entity.dart';
 import 'package:store_app/features/products/domain/entity/product_entity.dart';
 import 'package:store_app/features/products/presentation/bloc/products_bloc.dart';
 import 'package:store_app/features/products/presentation/bloc/products_event.dart';
@@ -48,12 +47,7 @@ void main() {
       slug: 'test-product',
       price: 20,
       description: 'This is a test product description.',
-      category: const CategoryEntity(
-        id: 'cat1',
-        name: 'Test Category',
-        slug: 'test-category',
-        image: 'category_image.jpg',
-      ),
+      category: 'Test Category',
       images: const ['image1.jpg', 'image2.jpg'],
       updatedAt: DateTime(2024, 1, 1),
     );

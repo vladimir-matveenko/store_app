@@ -14,7 +14,9 @@ class CreateProfileUseCase implements UseCase<bool, CreateProfileParams> {
   @override
   Future<Either<Failure, bool>> call(params) async {
     return await _repository.createUser(
-      name: params.userName,
+      firstName: params.firstName,
+      lastName: params.lastName,
+      username: params.userName,
       email: params.email,
       password: params.password,
       role: params.role,
@@ -25,6 +27,8 @@ class CreateProfileUseCase implements UseCase<bool, CreateProfileParams> {
 
 class CreateProfileParams {
   CreateProfileParams({
+    required this.firstName,
+    required this.lastName,
     required this.userName,
     required this.email,
     required this.password,
@@ -32,6 +36,8 @@ class CreateProfileParams {
     required this.avatarUrl,
   });
 
+  final String firstName;
+  final String lastName;
   final String userName;
   final String email;
   final String password;

@@ -7,7 +7,9 @@ import '../../../profile/data/models/user_model.dart';
 
 abstract class UsersRemoteDataSource {
   Future<UserModel?> createUser({
-    required String name,
+    required String firstName,
+    required String lastName,
+    required String username,
     required String email,
     required String password,
     required String role,
@@ -56,7 +58,9 @@ class UsersRemoteDataSourceImpl extends BaseRemoteDataSource
 
   @override
   Future<UserModel?> createUser({
-    required String name,
+    required String firstName,
+    required String lastName,
+    required String username,
     required String email,
     required String password,
     required String role,
@@ -64,9 +68,11 @@ class UsersRemoteDataSourceImpl extends BaseRemoteDataSource
   }) async {
     return makeRequest<UserModel?>(() async {
       final response = await dio.post(
-        'users',
+        'users/add',
         data: {
-          'name': name,
+          'firstname': firstName,
+          'lastname': lastName,
+          'username': username,
           'email': email,
           'password': password,
           'role': role,

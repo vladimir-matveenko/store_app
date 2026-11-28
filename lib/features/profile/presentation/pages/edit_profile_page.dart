@@ -29,6 +29,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
   late UserEntity profile;
   AppImageEntity? avatar;
   final _formKey = GlobalKey<FormState>();
+  final _firstNameController = TextEditingController();
+  final _lastNameController = TextEditingController();
   final _userNameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -39,19 +41,29 @@ class _EditProfilePageState extends State<EditProfilePage> {
   void _onSave() {
     final newProfile = UserEntity(
       id: profile.id,
+      firstName: _firstNameController.text.trim(),
+      lastName: _lastNameController.text.trim(),
+      username: _userNameController.text.trim(),
       email: _emailController.text.trim(),
       password: _passwordController.text.trim(),
-      name: _userNameController.text.trim(),
       role: _roleController.text == UserRole.admin.name
           ? UserRole.admin
-          : UserRole.customer,
-      avatar: avatar != null ? 'new' : profile.avatar,
+          : UserRole.user,
+      image: avatar != null ? 'new' : profile.image,
     );
 
     final changed = newProfile != profile;
 
     if (changed) {
-      final name = profile.name != newProfile.name ? newProfile.name : null;
+      final firstName = profile.firstName != newProfile.firstName
+          ? newProfile.firstName
+          : null;
+      final lastName = profile.lastName != newProfile.lastName
+          ? newProfile.lastName
+          : null;
+      final username = profile.username != newProfile.username
+          ? newProfile.username
+          : null;
       final email = profile.email != newProfile.email ? newProfile.email : null;
       final password = profile.password != newProfile.password
           ? newProfile.password
@@ -62,7 +74,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
       bloc.add(
         ProfileEvent.updateProfileRequested(
           userId: profile.id,
-          name: name,
+          firstName: firstName,
+          lastName: lastName,
+          username: username,
           email: email,
           password: password,
           role: role,
@@ -76,7 +90,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
     super.initState();
     bloc = context.read<ProfileBloc>();
     profile = bloc.state.user!;
-    _userNameController.text = profile.name;
+    _firstNameController.text = profile.firstName;
+    _lastNameController.text = profile.lastName;
+    _userNameController.text = profile.username;
     _passwordController.text = profile.password;
     _emailController.text = profile.email;
     _roleController.text = profile.role.name;
@@ -90,6 +106,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
   @override
   void dispose() {
+    _firstNameController.dispose();
+    _lastNameController.dispose();
     _userNameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
@@ -115,10 +133,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 alignment: .center,
                 children: [
                   UserAvatar(
-                    avatar: profile.avatar,
+                    avatar: profile.image,
                     size: 160.0,
-                    firstName: profile.name,
-                    lastName: '',
+                    firstName: profile.firstName,
+                    lastName: profile.lastName,
                   ),
                   const Icon(Icons.add_photo_alternate_outlined, size: 32.0),
                 ],
@@ -127,6 +145,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
               isLoading: isLoading,
               isAvatarLoading: state.isAvatarLoading,
               formKey: _formKey,
+              firstNameController: _firstNameController,
+              lastNameController: _lastNameController,
               userNameController: _userNameController,
               emailController: _emailController,
               passwordController: _passwordController,

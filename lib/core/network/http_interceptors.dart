@@ -19,7 +19,7 @@ class AuthInterceptor extends Interceptor {
   );
 
   static const _loginPath = 'auth/login';
-  static const _refreshPath = 'auth/refresh-token';
+  static const _refreshPath = 'auth/refresh';
 
   final AuthLocalDataSource localDataSource;
   final AuthSessionManager sessionManager;

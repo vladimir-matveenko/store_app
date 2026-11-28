@@ -5,7 +5,7 @@ import '../entity/auth_token_entity.dart';
 
 abstract class AuthRepository {
   Future<Either<Failure, AuthTokenEntity>> login({
-    required String email,
+    required String username,
     required String password,
   });
 

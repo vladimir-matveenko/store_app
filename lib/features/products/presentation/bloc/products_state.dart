@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:store_app/core/domain/entity/availability_filter_entity.dart';
+import 'package:store_app/app/constants/app_enums.dart';
 import 'package:store_app/features/products/domain/entity/app_image_entity.dart';
 import 'package:store_app/features/products/domain/entity/category_entity.dart';
 import 'package:store_app/features/products/domain/entity/product_entity.dart';
@@ -17,21 +17,17 @@ abstract class ProductsState with _$ProductsState {
     @Default(false) bool hasReachedMaxProducts,
 
     @Default(false) bool createdSuccessful,
+    @Default(false) bool deletedSuccessful,
     @Default(false) bool isCreating,
     String? error,
     String? search,
-    String? searchCategory,
-    String? innerSearchCategory,
     @Default([]) List<ProductEntity> products,
-    @Default([]) List<ProductEntity> relatedById,
     ProductEntity? product,
     @Default([]) List<CategoryEntity> categories,
-    @Default([]) List<CategoryEntity> categorySearchResults,
-    @Default([]) List<CategoryEntity> innerCategorySearchResults,
-    @Default('') String selectedCategoryId,
-    @Default('') String createdProductCategoryId,
+    String? selectedCategory,
+    String? createdProductCategoryId,
     List<AppImageEntity>? pickedImages,
     List<String>? uploadedImages,
-    @Default([]) List<AvailabilityFilterEntity> filters,
+    ProductsSorting? sorting,
   }) = _ProductsState;
 }

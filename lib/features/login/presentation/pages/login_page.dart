@@ -31,7 +31,7 @@ class _LoginPageState extends State<LoginPage> {
     if (_formKey.currentState!.validate()) {
       context.read<LoginBloc>().add(
         LoginRequested(
-          email: _emailController.text,
+          username: _emailController.text,
           password: _passwordController.text,
         ),
       );
@@ -40,7 +40,7 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   void initState() {
-    _emailController.text = AppStrings.testUserEmail;
+    _emailController.text = AppStrings.testUserName;
     _passwordController.text = AppStrings.testUserPassword;
     super.initState();
   }

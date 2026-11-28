@@ -11,7 +11,9 @@ class ProfileEvent with _$ProfileEvent {
   const factory ProfileEvent.userProfileRequested() = UserProfileRequested;
 
   const factory ProfileEvent.createProfileRequested({
-    required String name,
+    required String firstName,
+    required String lastName,
+    required String username,
     required String email,
     required String password,
     required String role,
@@ -20,7 +22,9 @@ class ProfileEvent with _$ProfileEvent {
 
   const factory ProfileEvent.updateProfileRequested({
     required int userId,
-    String? name,
+    String? firstName,
+    String? lastName,
+    String? username,
     String? email,
     String? password,
     String? role,

@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
+import 'package:store_app/app/constants/app_enums.dart';
 import 'package:store_app/core/domain/usecases/usecase.dart';
 import 'package:store_app/core/error/failure.dart';
 import 'package:store_app/features/products/domain/entity/product_entity.dart';
@@ -19,8 +20,7 @@ class FetchProductsUseCase
     return await repository.fetchProducts(
       categoryId: params.categoryId,
       search: params.search,
-      priceMin: params.priceMin,
-      priceMax: params.priceMax,
+      sorting: params.sorting,
       offset: params.offset,
       limit: params.limit,
     );
@@ -31,16 +31,14 @@ class FetchProductsParams {
   FetchProductsParams({
     this.categoryId,
     this.search,
-    this.priceMin,
-    this.priceMax,
+    this.sorting,
     this.offset,
     this.limit,
   });
 
   final String? categoryId;
   final String? search;
-  final int? priceMin;
-  final int? priceMax;
+  final ProductsSorting? sorting;
   final int? offset;
   final int? limit;
 }

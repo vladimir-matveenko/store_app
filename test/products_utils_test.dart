@@ -5,9 +5,9 @@ import 'package:store_app/features/products/utils.dart';
 void main() {
   group('ProductsUtils.filterCategoriesBySearchTerm', () {
     final categories = [
-      const CategoryEntity(id: '1', name: 'Electronics', image: '', slug: ''),
-      const CategoryEntity(id: '2', name: 'Books', image: '', slug: ''),
-      const CategoryEntity(id: '3', name: 'Clothing', image: '', slug: ''),
+      const CategoryEntity(id: '1', name: 'Electronics', slug: ''),
+      const CategoryEntity(id: '2', name: 'Books', slug: ''),
+      const CategoryEntity(id: '3', name: 'Clothing', slug: ''),
     ];
 
     test('returns original list when search term is null', () {

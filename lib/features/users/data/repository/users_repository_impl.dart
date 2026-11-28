@@ -37,7 +37,9 @@ class UsersRepositoryImpl implements UsersRepository {
 
   @override
   Future<Either<Failure, bool>> createUser({
-    required String name,
+    required String firstName,
+    required String lastName,
+    required String username,
     required String email,
     required String password,
     required String role,
@@ -45,7 +47,9 @@ class UsersRepositoryImpl implements UsersRepository {
   }) async {
     try {
       final user = await usersRemoteDataSource.createUser(
-        name: name,
+        firstName: firstName,
+        lastName: lastName,
+        username: username,
         email: email,
         password: password,
         role: role,

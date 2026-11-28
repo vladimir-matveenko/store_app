@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
+import 'package:store_app/app/constants/app_enums.dart';
 import 'package:store_app/core/error/failure.dart';
 import 'package:store_app/core/error/mapper.dart';
 import 'package:store_app/features/products/data/data_sources/products_remote_data_source.dart';
@@ -23,17 +24,15 @@ class ProductsRepositoryImpl implements ProductsRepository {
   Future<Either<Failure, List<ProductEntity>>> fetchProducts({
     String? categoryId,
     String? search,
-    int? priceMin,
-    int? priceMax,
+    ProductsSorting? sorting,
     int? offset,
     int? limit,
   }) async {
     try {
       final products = await productsRemoteDataSource.fetchProducts(
-        categoryId: categoryId,
+        category: categoryId,
         search: search,
-        priceMin: priceMin,
-        priceMax: priceMax,
+        sorting: sorting,
         offset: offset,
         limit: limit,
       );

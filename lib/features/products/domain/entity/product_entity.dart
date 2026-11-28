@@ -1,13 +1,12 @@
 import 'package:equatable/equatable.dart';
 
-import 'category_entity.dart';
-
 class ProductEntity extends Equatable {
   const ProductEntity({
     required this.id,
     required this.title,
     required this.slug,
     required this.price,
+    this.discountPercentage,
     required this.description,
     required this.category,
     required this.images,
@@ -18,9 +17,10 @@ class ProductEntity extends Equatable {
   final String id;
   final String title;
   final String slug;
-  final int price;
+  final double price;
+  final double? discountPercentage;
   final String description;
-  final CategoryEntity category;
+  final String category;
   final List<String> images;
   final DateTime? creationAt;
   final DateTime? updatedAt;
@@ -31,6 +31,7 @@ class ProductEntity extends Equatable {
     title,
     slug,
     price,
+    discountPercentage,
     description,
     category,
     images,

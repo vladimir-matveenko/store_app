@@ -15,11 +15,13 @@ abstract class UserModel with _$UserModel {
 
   const factory UserModel({
     required int id,
-    required String name,
+    required String firstName,
+    required String lastName,
+    required String username,
     required String email,
     required String password,
     required UserRole role,
-    String? avatar,
+    String? image,
   }) = _UserModel;
 
   factory UserModel.fromJson(Map<String, dynamic> json) =>
@@ -29,11 +31,13 @@ abstract class UserModel with _$UserModel {
 extension UserModelExt on UserModel {
   UserEntity toEntity() => UserEntity(
     id: id,
-    name: name,
+    firstName: firstName,
+    lastName: lastName,
+    username: username,
     email: email,
     password: password,
     role: role,
-    avatar: avatar ?? '',
+    image: image ?? '',
   );
 }
 

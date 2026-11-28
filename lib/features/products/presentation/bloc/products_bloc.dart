@@ -4,25 +4,18 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:store_app/core/data/services/image_service.dart';
-import 'package:store_app/core/domain/entity/availability_filter_entity.dart';
 import 'package:store_app/core/domain/usecases/usecase.dart';
-import 'package:store_app/features/products/data/models/category_model.dart';
 import 'package:store_app/features/products/domain/entity/product_entity.dart';
-import 'package:store_app/features/products/domain/usecases/create_category_usecase.dart';
 import 'package:store_app/features/products/domain/usecases/create_product_usecase.dart';
 import 'package:store_app/features/products/domain/usecases/delete_product_usecase.dart';
 import 'package:store_app/features/products/domain/usecases/fetch_categories_usecase.dart';
 import 'package:store_app/features/products/domain/usecases/fetch_products_usecase.dart';
-import 'package:store_app/features/products/domain/usecases/fetch_related_by_id_usecase.dart';
-import 'package:store_app/features/products/domain/usecases/upload_image_usecase.dart';
 import 'package:store_app/features/products/presentation/bloc/products_event.dart';
 import 'package:store_app/features/products/presentation/bloc/products_state.dart';
-import 'package:store_app/features/products/utils.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../data/models/product_model.dart';
 import '../../domain/entity/app_image_entity.dart';
-import '../../domain/usecases/delete_category_usecase.dart';
 import '../../domain/usecases/fetch_product_usecase.dart';
 
 @lazySingleton
@@ -31,23 +24,19 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
     this._fetchProductsUseCase,
     this._fetchCategoriesUseCase,
     this._fetchProductUseCase,
-    this._fetchRelatedByIdUseCase,
-    this._uploadImageUseCase,
     this._createProductUseCase,
     this._deleteProductUseCase,
-    this._createCategoryUseCase,
-    this._deleteCategoryUseCase,
   ) : super(const ProductsState()) {
     on<ProductsEvent>((event, emit) async {
       await event.map(
         dataInitialized: (e) => _onDataInitialized(e, emit),
         productsFetched: (e) => _onProductsFetched(e, emit),
         nextProductsFetched: (e) => _onNextProductsFetched(e, emit),
+        productsSortingChanged: (e) => _onProductsSortingChanged(e, emit),
         productsSearchStarted: (e) => _onProductsSearchStarted(e, emit),
         productsCategorySelected: (e) => _onProductsCategorySelected(e, emit),
         productFetched: (e) => _onProductFetched(e, emit),
         categoriesFetched: (e) => _onCategoriesFetched(e, emit),
-        relatedByIdFetched: (e) => _onRelatedByIdFetched(e, emit),
         createdProductCategorySelected: (e) =>
             _onCreatedProductCategorySelected(e, emit),
         imagePicked: (e) => _onImagePicked(e, emit),
@@ -55,13 +44,6 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
         productCreated: (e) => _onProductCreated(e, emit),
         dataRemoved: (e) => _onDataRemoved(e, emit),
         productDeleted: (e) => _onProductDeleted(e, emit),
-        categoryCreated: (e) => _onCategoryCreated(e, emit),
-        categoryDeleted: (e) => _onCategoryDeleted(e, emit),
-        categorySearchStarted: (e) => _onCategorySearchStarted(e, emit),
-        innerSearchDisabled: (e) => _onInnerSearchDisabled(e, emit),
-        filterAdded: (e) => _onFilterAdded(e, emit),
-        filterRemoved: (e) => _onFilterRemoved(e, emit),
-        filtersSaved: (e) => _onFiltersSaved(e, emit),
       );
     });
   }
@@ -69,12 +51,8 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
   final FetchProductsUseCase _fetchProductsUseCase;
   final FetchProductUseCase _fetchProductUseCase;
   final FetchCategoriesUseCase _fetchCategoriesUseCase;
-  final FetchRelatedByIdUseCase _fetchRelatedByIdUseCase;
-  final UploadImageUseCase _uploadImageUseCase;
   final CreateProductUseCase _createProductUseCase;
   final DeleteProductUseCase _deleteProductUseCase;
-  final CreateCategoryUseCase _createCategoryUseCase;
-  final DeleteCategoryUseCase _deleteCategoryUseCase;
 
   final int defaultLimit = 10;
 
@@ -96,16 +74,13 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
       emit(state.copyWith(isProductLoading: true));
     }
 
-    final (min, max) = ProductsUtils.getPriceFilters(state.filters);
-
     final result = await _fetchProductsUseCase(
       FetchProductsParams(
-        categoryId: state.selectedCategoryId.isNotEmpty
-            ? state.selectedCategoryId
+        categoryId: state.selectedCategory?.isNotEmpty == true
+            ? state.selectedCategory
             : null,
         search: state.search,
-        priceMin: min,
-        priceMax: max,
+        sorting: state.sorting,
         offset: 0,
         limit: defaultLimit,
       ),
@@ -139,16 +114,13 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
     if (state.hasReachedMaxProducts || state.isShowProductLoader) return;
     emit(state.copyWith(isShowProductLoader: true));
 
-    final (min, max) = ProductsUtils.getPriceFilters(state.filters);
-
     final result = await _fetchProductsUseCase(
       FetchProductsParams(
-        categoryId: state.selectedCategoryId.isNotEmpty
-            ? state.selectedCategoryId
+        categoryId: state.selectedCategory?.isNotEmpty == true
+            ? state.selectedCategory
             : null,
         search: state.search,
-        priceMin: min,
-        priceMax: max,
+        sorting: state.sorting,
         offset: state.products.length,
         limit: defaultLimit,
       ),
@@ -185,12 +157,21 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
     );
   }
 
+  /// Change products soring
+  Future<void> _onProductsSortingChanged(
+    ProductsSortingChanged event,
+    Emitter<ProductsState> emit,
+  ) async {
+    emit(state.copyWith(sorting: event.sorting));
+    add(const ProductsFetched());
+  }
+
   /// Search products
   Future<void> _onProductsSearchStarted(
     ProductsSearchStarted event,
     Emitter<ProductsState> emit,
   ) async {
-    emit(state.copyWith(search: event.search));
+    emit(state.copyWith(search: event.search, selectedCategory: null));
     add(const ProductsFetched());
   }
 
@@ -201,7 +182,8 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
   ) async {
     emit(
       state.copyWith(
-        selectedCategoryId: event.categoryId ?? '',
+        search: null,
+        selectedCategory: event.categoryId ?? '',
         hasReachedMaxProducts: false,
       ),
     );
@@ -255,50 +237,6 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
     );
   }
 
-  /// Search category
-  Future<void> _onCategorySearchStarted(
-    CategorySearchStarted event,
-    Emitter<ProductsState> emit,
-  ) async {
-    if (event.useForInnerSearch == true) {
-      emit(state.copyWith(innerSearchCategory: event.search));
-    } else {
-      emit(state.copyWith(searchCategory: event.search));
-    }
-    final results = ProductsUtils.filterCategoriesBySearchTerm(
-      state.categories,
-      event.search,
-    );
-    if (event.useForInnerSearch == true) {
-      emit(state.copyWith(innerCategorySearchResults: results));
-    } else {
-      emit(state.copyWith(categorySearchResults: results));
-    }
-  }
-
-  /// Similar products
-  Future<void> _onRelatedByIdFetched(
-    RelatedByIdFetched event,
-    Emitter<ProductsState> emit,
-  ) async {
-    final result = await _fetchRelatedByIdUseCase(
-      FetchRelatedByIdParams(id: event.id),
-    );
-
-    result.fold(
-      (l) {
-        String message = 'errors.serverError'.tr();
-        if (l is InvalidCredentialsFailure) {
-          message = 'errors.wrongEmailOrPassword'.tr();
-        }
-        emit(state.copyWith(error: message));
-      },
-      (r) {
-        emit(state.copyWith(relatedById: r));
-      },
-    );
-  }
-
   /// Select category ID when the new product is creating
   Future<void> _onCreatedProductCategorySelected(
     CreatedProductCategorySelected event,
@@ -346,39 +284,14 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
   ) async {
     emit(state.copyWith(isCreating: true));
 
-    List<String> uploadedImages = [];
-
-    if (state.pickedImages?.isNotEmpty == true) {
-      for (final file in state.pickedImages!) {
-        final result = await _uploadImageUseCase(
-          UploadImageParams(image: file),
-        );
-
-        result.fold(
-          (l) {
-            emit(
-              state.copyWith(
-                error: 'errors.serverError'.tr(),
-                isCreating: false,
-              ),
-            );
-            return;
-          },
-          (r) {
-            uploadedImages.add(r.location);
-          },
-        );
-      }
-    }
-
     final result = await _createProductUseCase(
       CreateProductParams(
         product: ProductModel(
           title: event.title,
           price: event.price,
           description: event.description,
-          categoryId: int.tryParse(state.createdProductCategoryId),
-          images: uploadedImages,
+          categoryId: int.tryParse(state.createdProductCategoryId ?? ''),
+          images: [],
         ),
       ),
     );
@@ -419,89 +332,8 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
         );
       },
       (r) {
-        add(const ProductsFetched());
+        emit(state.copyWith(deletedSuccessful: true));
       },
-    );
-  }
-
-  /// Create category
-  Future<void> _onCategoryCreated(
-    CategoryCreated event,
-    Emitter<ProductsState> emit,
-  ) async {
-    emit(state.copyWith(isCreating: true));
-
-    List<String> uploadedImages = [];
-
-    if (state.pickedImages?.isNotEmpty == true) {
-      final result = await _uploadImageUseCase(
-        UploadImageParams(image: state.pickedImages!.first),
-      );
-
-      result.fold(
-        (l) {
-          emit(
-            state.copyWith(error: 'errors.serverError'.tr(), isCreating: false),
-          );
-          return;
-        },
-        (r) {
-          uploadedImages.add(r.location);
-        },
-      );
-    }
-
-    final result = await _createCategoryUseCase(
-      CreateCategoryParams(
-        category: CategoryModel(image: uploadedImages.first, name: event.name),
-      ),
-    );
-
-    result.fold(
-      (l) {
-        emit(
-          state.copyWith(error: 'errors.serverError'.tr(), isCreating: false),
-        );
-      },
-      (r) {
-        emit(
-          state.copyWith(createdSuccessful: true, isCreating: false, error: ''),
-        );
-      },
-    );
-  }
-
-  /// Delete partial category
-  Future<void> _onCategoryDeleted(
-    CategoryDeleted event,
-    Emitter<ProductsState> emit,
-  ) async {
-    final result = await _deleteCategoryUseCase(
-      DeleteCategoryParams(id: event.id),
-    );
-    result.fold(
-      (l) {
-        emit(
-          state.copyWith(error: 'errors.serverError'.tr(), isCreating: false),
-        );
-      },
-      (r) {
-        if (state.selectedCategoryId == event.id.toString()) {
-          emit(state.copyWith(selectedCategoryId: ''));
-          add(const ProductsFetched());
-        }
-        add(const CategoriesFetched());
-      },
-    );
-  }
-
-  /// Disable inner search results
-  Future<void> _onInnerSearchDisabled(
-    InnerSearchDisabled event,
-    Emitter<ProductsState> emit,
-  ) async {
-    emit(
-      state.copyWith(innerCategorySearchResults: [], innerSearchCategory: ''),
     );
   }
 
@@ -514,39 +346,12 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
       state.copyWith(
         isCreating: false,
         createdSuccessful: false,
+        deletedSuccessful: false,
         createdProductCategoryId: '',
         error: '',
         uploadedImages: [],
         pickedImages: [],
       ),
     );
-  }
-
-  /// Filters actions
-  Future<void> _onFilterAdded(
-    FilterAdded event,
-    Emitter<ProductsState> emit,
-  ) async {
-    final filters = List<AvailabilityFilterEntity>.from(state.filters);
-    filters.add(event.filter);
-    emit(state.copyWith(filters: filters, hasReachedMaxProducts: false));
-  }
-
-  Future<void> _onFilterRemoved(
-    FilterRemoved event,
-    Emitter<ProductsState> emit,
-  ) async {
-    final filters = List<AvailabilityFilterEntity>.from(state.filters);
-    filters.remove(event.filter);
-    emit(state.copyWith(filters: filters, hasReachedMaxProducts: false));
-    add(const ProductsFetched());
-  }
-
-  Future<void> _onFiltersSaved(
-    FiltersSaved event,
-    Emitter<ProductsState> emit,
-  ) async {
-    emit(state.copyWith(filters: event.filters, hasReachedMaxProducts: false));
-    add(const ProductsFetched());
   }
 }

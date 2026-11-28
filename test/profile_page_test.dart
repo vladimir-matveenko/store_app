@@ -72,11 +72,13 @@ void main() {
     ) async {
       final user = const UserEntity(
         id: 1,
-        name: 'Jhon',
+        firstName: 'Jhon',
+        lastName: 'Doe',
+        username: 'johndoe',
         email: 'john@mail.com',
         password: 'changeme',
-        avatar: '',
-        role: UserRole.customer,
+        image: '',
+        role: UserRole.admin,
       );
 
       // AuthBloc
@@ -125,7 +127,7 @@ void main() {
 
       // User info.
       expect(find.byType(UserAvatar), findsOneWidget);
-      expect(find.text(user.name), findsOneWidget);
+      expect(find.text(user.username), findsOneWidget);
       expect(find.textContaining(user.email), findsOneWidget);
 
       // Selectors.

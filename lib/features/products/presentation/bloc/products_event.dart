@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:store_app/core/domain/entity/availability_filter_entity.dart';
+import 'package:store_app/app/constants/app_enums.dart';
 
 import '../../domain/entity/app_image_entity.dart';
 
@@ -20,6 +20,10 @@ class ProductsEvent with _$ProductsEvent {
   const factory ProductsEvent.productsSearchStarted({String? search}) =
       ProductsSearchStarted;
 
+  const factory ProductsEvent.productsSortingChanged({
+    ProductsSorting? sorting,
+  }) = ProductsSortingChanged;
+
   const factory ProductsEvent.productsCategorySelected({String? categoryId}) =
       ProductsCategorySelected;
 
@@ -29,9 +33,6 @@ class ProductsEvent with _$ProductsEvent {
 
   const factory ProductsEvent.productFetched(String id) = ProductFetched;
 
-  const factory ProductsEvent.relatedByIdFetched(String id) =
-      RelatedByIdFetched;
-
   const factory ProductsEvent.createdProductCategorySelected({
     required String categoryId,
   }) = CreatedProductCategorySelected;
@@ -39,24 +40,11 @@ class ProductsEvent with _$ProductsEvent {
   const factory ProductsEvent.productCreated({
     required String title,
     required String description,
-    required int price,
+    required double price,
   }) = ProductCreated;
 
   const factory ProductsEvent.productDeleted({required int id}) =
       ProductDeleted;
-
-  const factory ProductsEvent.categoryCreated({required String name}) =
-      CategoryCreated;
-
-  const factory ProductsEvent.categoryDeleted({required int id}) =
-      CategoryDeleted;
-
-  const factory ProductsEvent.categorySearchStarted({
-    String? search,
-    bool? useForInnerSearch,
-  }) = CategorySearchStarted;
-
-  const factory ProductsEvent.innerSearchDisabled() = InnerSearchDisabled;
 
   const factory ProductsEvent.imagePicked({Uint8List? bytes}) = ImagePicked;
 
@@ -64,16 +52,4 @@ class ProductsEvent with _$ProductsEvent {
       ImageRemoved;
 
   const factory ProductsEvent.dataRemoved() = DataRemoved;
-
-  const factory ProductsEvent.filterAdded({
-    required AvailabilityFilterEntity filter,
-  }) = FilterAdded;
-
-  const factory ProductsEvent.filterRemoved({
-    required AvailabilityFilterEntity filter,
-  }) = FilterRemoved;
-
-  const factory ProductsEvent.filtersSaved({
-    required List<AvailabilityFilterEntity> filters,
-  }) = FiltersSaved;
 }

@@ -138,12 +138,12 @@ return disableErrorRequested(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  userProfileRequested,TResult Function( String name,  String email,  String password,  String role,  String avatarUrl)?  createProfileRequested,TResult Function( int userId,  String? name,  String? email,  String? password,  String? role)?  updateProfileRequested,TResult Function( Uint8List? bytes)?  imagePicked,TResult Function( AppImageEntity image)?  imageRemoved,TResult Function()?  disableSuccessRequested,TResult Function()?  disableErrorRequested,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  userProfileRequested,TResult Function( String firstName,  String lastName,  String username,  String email,  String password,  String role,  String avatarUrl)?  createProfileRequested,TResult Function( int userId,  String? firstName,  String? lastName,  String? username,  String? email,  String? password,  String? role)?  updateProfileRequested,TResult Function( Uint8List? bytes)?  imagePicked,TResult Function( AppImageEntity image)?  imageRemoved,TResult Function()?  disableSuccessRequested,TResult Function()?  disableErrorRequested,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case UserProfileRequested() when userProfileRequested != null:
 return userProfileRequested();case CreateProfileRequested() when createProfileRequested != null:
-return createProfileRequested(_that.name,_that.email,_that.password,_that.role,_that.avatarUrl);case UpdateProfileRequested() when updateProfileRequested != null:
-return updateProfileRequested(_that.userId,_that.name,_that.email,_that.password,_that.role);case ImagePicked() when imagePicked != null:
+return createProfileRequested(_that.firstName,_that.lastName,_that.username,_that.email,_that.password,_that.role,_that.avatarUrl);case UpdateProfileRequested() when updateProfileRequested != null:
+return updateProfileRequested(_that.userId,_that.firstName,_that.lastName,_that.username,_that.email,_that.password,_that.role);case ImagePicked() when imagePicked != null:
 return imagePicked(_that.bytes);case ImageRemoved() when imageRemoved != null:
 return imageRemoved(_that.image);case DisableSuccessRequested() when disableSuccessRequested != null:
 return disableSuccessRequested();case DisableErrorRequested() when disableErrorRequested != null:
@@ -165,12 +165,12 @@ return disableErrorRequested();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  userProfileRequested,required TResult Function( String name,  String email,  String password,  String role,  String avatarUrl)  createProfileRequested,required TResult Function( int userId,  String? name,  String? email,  String? password,  String? role)  updateProfileRequested,required TResult Function( Uint8List? bytes)  imagePicked,required TResult Function( AppImageEntity image)  imageRemoved,required TResult Function()  disableSuccessRequested,required TResult Function()  disableErrorRequested,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  userProfileRequested,required TResult Function( String firstName,  String lastName,  String username,  String email,  String password,  String role,  String avatarUrl)  createProfileRequested,required TResult Function( int userId,  String? firstName,  String? lastName,  String? username,  String? email,  String? password,  String? role)  updateProfileRequested,required TResult Function( Uint8List? bytes)  imagePicked,required TResult Function( AppImageEntity image)  imageRemoved,required TResult Function()  disableSuccessRequested,required TResult Function()  disableErrorRequested,}) {final _that = this;
 switch (_that) {
 case UserProfileRequested():
 return userProfileRequested();case CreateProfileRequested():
-return createProfileRequested(_that.name,_that.email,_that.password,_that.role,_that.avatarUrl);case UpdateProfileRequested():
-return updateProfileRequested(_that.userId,_that.name,_that.email,_that.password,_that.role);case ImagePicked():
+return createProfileRequested(_that.firstName,_that.lastName,_that.username,_that.email,_that.password,_that.role,_that.avatarUrl);case UpdateProfileRequested():
+return updateProfileRequested(_that.userId,_that.firstName,_that.lastName,_that.username,_that.email,_that.password,_that.role);case ImagePicked():
 return imagePicked(_that.bytes);case ImageRemoved():
 return imageRemoved(_that.image);case DisableSuccessRequested():
 return disableSuccessRequested();case DisableErrorRequested():
@@ -191,12 +191,12 @@ return disableErrorRequested();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  userProfileRequested,TResult? Function( String name,  String email,  String password,  String role,  String avatarUrl)?  createProfileRequested,TResult? Function( int userId,  String? name,  String? email,  String? password,  String? role)?  updateProfileRequested,TResult? Function( Uint8List? bytes)?  imagePicked,TResult? Function( AppImageEntity image)?  imageRemoved,TResult? Function()?  disableSuccessRequested,TResult? Function()?  disableErrorRequested,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  userProfileRequested,TResult? Function( String firstName,  String lastName,  String username,  String email,  String password,  String role,  String avatarUrl)?  createProfileRequested,TResult? Function( int userId,  String? firstName,  String? lastName,  String? username,  String? email,  String? password,  String? role)?  updateProfileRequested,TResult? Function( Uint8List? bytes)?  imagePicked,TResult? Function( AppImageEntity image)?  imageRemoved,TResult? Function()?  disableSuccessRequested,TResult? Function()?  disableErrorRequested,}) {final _that = this;
 switch (_that) {
 case UserProfileRequested() when userProfileRequested != null:
 return userProfileRequested();case CreateProfileRequested() when createProfileRequested != null:
-return createProfileRequested(_that.name,_that.email,_that.password,_that.role,_that.avatarUrl);case UpdateProfileRequested() when updateProfileRequested != null:
-return updateProfileRequested(_that.userId,_that.name,_that.email,_that.password,_that.role);case ImagePicked() when imagePicked != null:
+return createProfileRequested(_that.firstName,_that.lastName,_that.username,_that.email,_that.password,_that.role,_that.avatarUrl);case UpdateProfileRequested() when updateProfileRequested != null:
+return updateProfileRequested(_that.userId,_that.firstName,_that.lastName,_that.username,_that.email,_that.password,_that.role);case ImagePicked() when imagePicked != null:
 return imagePicked(_that.bytes);case ImageRemoved() when imageRemoved != null:
 return imageRemoved(_that.image);case DisableSuccessRequested() when disableSuccessRequested != null:
 return disableSuccessRequested();case DisableErrorRequested() when disableErrorRequested != null:
@@ -258,10 +258,12 @@ class _$UserProfileRequestedCopyWithImpl<$Res>
 
 
 class CreateProfileRequested implements ProfileEvent {
-  const CreateProfileRequested({required this.name, required this.email, required this.password, required this.role, required this.avatarUrl});
+  const CreateProfileRequested({required this.firstName, required this.lastName, required this.username, required this.email, required this.password, required this.role, required this.avatarUrl});
   
 
- final  String name;
+ final  String firstName;
+ final  String lastName;
+ final  String username;
  final  String email;
  final  String password;
  final  String role;
@@ -277,18 +279,18 @@ $CreateProfileRequestedCopyWith<CreateProfileRequested> get copyWith => _$Create
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateProfileRequested&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.role, role) || other.role == role)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateProfileRequested&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.role, role) || other.role == role)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,name,email,password,role,avatarUrl);
+    return Object.hash(runtimeType,firstName,lastName,username,email,password,role,avatarUrl);
 }
 
 @override
 String toString() {
-    return 'ProfileEvent.createProfileRequested(name: $name, email: $email, password: $password, role: $role, avatarUrl: $avatarUrl)';
+    return 'ProfileEvent.createProfileRequested(firstName: $firstName, lastName: $lastName, username: $username, email: $email, password: $password, role: $role, avatarUrl: $avatarUrl)';
 }
 
 
@@ -299,7 +301,7 @@ abstract mixin class $CreateProfileRequestedCopyWith<$Res> implements $ProfileEv
   factory $CreateProfileRequestedCopyWith(CreateProfileRequested value, $Res Function(CreateProfileRequested) _then) = _$CreateProfileRequestedCopyWithImpl;
 @useResult
 $Res call({
- String name, String email, String password, String role, String avatarUrl
+ String firstName, String lastName, String username, String email, String password, String role, String avatarUrl
 });
 
 
@@ -316,9 +318,11 @@ class _$CreateProfileRequestedCopyWithImpl<$Res>
 
 /// Create a copy of ProfileEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? name = null,Object? email = null,Object? password = null,Object? role = null,Object? avatarUrl = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? firstName = null,Object? lastName = null,Object? username = null,Object? email = null,Object? password = null,Object? role = null,Object? avatarUrl = null,}) {
   return _then(CreateProfileRequested(
-name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
+as String,lastName: null == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
+as String,username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,password: null == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
 as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
@@ -334,11 +338,13 @@ as String,
 
 
 class UpdateProfileRequested implements ProfileEvent {
-  const UpdateProfileRequested({required this.userId, this.name, this.email, this.password, this.role});
+  const UpdateProfileRequested({required this.userId, this.firstName, this.lastName, this.username, this.email, this.password, this.role});
   
 
  final  int userId;
- final  String? name;
+ final  String? firstName;
+ final  String? lastName;
+ final  String? username;
  final  String? email;
  final  String? password;
  final  String? role;
@@ -353,18 +359,18 @@ $UpdateProfileRequestedCopyWith<UpdateProfileRequested> get copyWith => _$Update
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateProfileRequested&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.role, role) || other.role == role));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateProfileRequested&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.role, role) || other.role == role));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,userId,name,email,password,role);
+    return Object.hash(runtimeType,userId,firstName,lastName,username,email,password,role);
 }
 
 @override
 String toString() {
-    return 'ProfileEvent.updateProfileRequested(userId: $userId, name: $name, email: $email, password: $password, role: $role)';
+    return 'ProfileEvent.updateProfileRequested(userId: $userId, firstName: $firstName, lastName: $lastName, username: $username, email: $email, password: $password, role: $role)';
 }
 
 
@@ -375,7 +381,7 @@ abstract mixin class $UpdateProfileRequestedCopyWith<$Res> implements $ProfileEv
   factory $UpdateProfileRequestedCopyWith(UpdateProfileRequested value, $Res Function(UpdateProfileRequested) _then) = _$UpdateProfileRequestedCopyWithImpl;
 @useResult
 $Res call({
- int userId, String? name, String? email, String? password, String? role
+ int userId, String? firstName, String? lastName, String? username, String? email, String? password, String? role
 });
 
 
@@ -392,10 +398,12 @@ class _$UpdateProfileRequestedCopyWithImpl<$Res>
 
 /// Create a copy of ProfileEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? userId = null,Object? name = freezed,Object? email = freezed,Object? password = freezed,Object? role = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? userId = null,Object? firstName = freezed,Object? lastName = freezed,Object? username = freezed,Object? email = freezed,Object? password = freezed,Object? role = freezed,}) {
   return _then(UpdateProfileRequested(
 userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
-as int,name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as int,firstName: freezed == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
+as String?,lastName: freezed == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
+as String?,username: freezed == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String?,password: freezed == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
 as String?,role: freezed == role ? _self.role : role // ignore: cast_nullable_to_non_nullable

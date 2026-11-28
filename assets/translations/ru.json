@@ -3,6 +3,8 @@
   "cancelText": "Отмена",
   "updatedAt": "Обновлено:",
   "you": "Вы",
+  "close": "Закрыть",
+  "retry": "Повторить",
   "bottomNavBar": {
     "homeTab": "Старт",
     "usersTab": "Люди",
@@ -18,13 +20,16 @@
   },
   "createProfileScreen": {
     "screenName": "Создать аккаунт",
-    "fieldUserName": "Имя пользователя",
+    "fieldFirstName": "Имя",
+    "fieldLastName": "Фамилия",
+    "fieldUserName": "Ник",
     "btnCreate": "Создать аккаунт",
     "created": "Профиль создан успешно",
     "createSuccessMessage": "Поздравляем! Профиль успешно создан. Пожалуйста, войдите, чтобы начать пользоваться приложением.",
     "userRoles": {
-      "customer": "Клиент",
-      "admin": "Админ"
+      "user": "Клиент",
+      "admin": "Админ",
+      "moderator": "Модератор"
     },
     "addAvatar": "Добавьте аватар!",
     "imageSource": {
@@ -48,11 +53,17 @@
     "categories": "Категории",
     "delete": "Удалить",
     "deleteProduct": "Удалить товар",
+    "deletedSuccessful": "Продукт удален",
     "deleteCategory": "Удалить категорию",
     "areYouSureProduct": "Вы уверены, что хотитет удалить товар?",
     "areYouSureCategory": "Вы уверены, что хотите удалить категорию?",
     "okText": "Да",
-    "cancelText": "Отмена"
+    "cancelText": "Отмена",
+    "sorting": {
+      "default": "По-умолчанию",
+      "ascending": "От дешевых",
+      "descending": "От дорогих"
+    }
   },
   "productScreen": {
     "screenName": "Товар",
@@ -114,7 +125,8 @@
     "enterEmail": "Введите email",
     "enterPassword": "Введите пароль",
     "notEmpty": "Введите значение",
-    "maxAmount": "Max должно быть больше чем min"
+    "maxAmount": "Max должно быть больше чем min",
+    "minPasLength": "Минимальная длина 8 символов"
   },
   "errors": {
     "authError": "Ошибка авторизации",
@@ -124,6 +136,12 @@
     "logoutError": "Ошибка при выходе",
     "noItemsAvailable": "Нет элементов для отображения",
     "cacheError": "Cache error",
-    "unknownError": "Unknown error"
+    "unknownError": "Unknown error",
+    "camera": {
+      "unableInitialize": "Проблема инициализации камеры",
+      "cameraAccessDenied": "Доступ к камере запрещен.",
+      "cameraAccessDeniedWithoutPrompt": "Доступ к камере был запрещен. Пожалуйста, разрешите доступ к камере в системных настройках.",
+      "cameraAccessRestricted": "Доступ к камере на этом устройстве ограничен."
+    }
   }
 }

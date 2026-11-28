@@ -9,7 +9,6 @@ import 'package:store_app/features/users/presentation/bloc/users_bloc.dart';
 import 'package:store_app/features/users/presentation/bloc/users_event.dart';
 
 import '../../../../app/routes/pages.dart';
-import '../../../../app/utils/utils.dart';
 import '../../../../core/presentation/widgets/app_loader.dart';
 import '../../../../core/presentation/widgets/user_avatar.dart';
 import '../../../profile/domain/entity/user_entity.dart';
@@ -77,8 +76,8 @@ class ListItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final firstName = AppUtils.getFirstName(user.name);
-    final lastName = AppUtils.getLastName(user.name);
+    final firstName = user.firstName;
+    final lastName = user.lastName;
     return GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.translucent,
@@ -90,7 +89,7 @@ class ListItem extends StatelessWidget {
           children: [
             UserAvatar(
               size: 80.0,
-              avatar: user.avatar,
+              avatar: user.image,
               firstName: firstName,
               lastName: lastName,
             ),
@@ -99,7 +98,7 @@ class ListItem extends StatelessWidget {
                 crossAxisAlignment: .start,
                 children: [
                   Text(
-                    '${user.name}${areYou ? ' (${'you'.tr()})' : ''}',
+                    '$firstName $lastName${areYou ? ' (${'you'.tr()})' : ''}',
                     style: textTheme.bodyMedium,
                     softWrap: true,
                     overflow: TextOverflow.fade,

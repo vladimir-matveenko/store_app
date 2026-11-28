@@ -2,20 +2,17 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:store_app/core/presentation/widgets/app_loader.dart';
+import 'package:store_app/core/presentation/widgets/app_message.dart';
 import 'package:store_app/core/presentation/widgets/no_items_widget.dart';
 import 'package:store_app/core/presentation/widgets/scroll_up_wrapper.dart';
 import 'package:store_app/features/products/presentation/bloc/products_bloc.dart';
 import 'package:store_app/features/products/presentation/bloc/products_state.dart';
 import 'package:store_app/features/products/presentation/widgets/categories_list.dart';
-import 'package:store_app/features/products/presentation/widgets/category_search.dart';
-import 'package:store_app/features/products/presentation/widgets/filter_modal.dart';
 import 'package:store_app/features/products/presentation/widgets/products_list.dart';
+import 'package:store_app/features/products/presentation/widgets/sorting_selector.dart';
 import 'package:store_app/features/products/utils.dart';
 
-import '../../../../app/utils/utils.dart';
-import '../../../../core/presentation/widgets/app_dialog.dart';
 import '../../../../core/presentation/widgets/app_search_bar.dart';
-import '../../../../core/presentation/widgets/availability_filters_list.dart';
 import '../bloc/products_event.dart';
 
 class ProductsPage extends StatefulWidget {
@@ -28,6 +25,7 @@ class ProductsPage extends StatefulWidget {
 class _ProductsPageState extends State<ProductsPage> {
   late ProductsBloc bloc;
   final _scrollController = ScrollController();
+  final _searchController = TextEditingController();
 
   void _onScroll() {
     if (ProductsUtils.isBottom(_scrollController)) {
@@ -46,15 +44,34 @@ class _ProductsPageState extends State<ProductsPage> {
   void dispose() {
     _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
+    _searchController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return BlocBuilder<ProductsBloc, ProductsState>(
+    return BlocConsumer<ProductsBloc, ProductsState>(
+      listenWhen: (previous, current) {
+        if (previous.deletedSuccessful != current.deletedSuccessful &&
+            current.deletedSuccessful) {
+          return true;
+        }
+        return false;
+      },
+      listener: (context, state) {
+        AppMessage.success(
+          context,
+          message: 'productsScreen.deletedSuccessful'.tr(),
+          onClose: () {
+            bloc.add(const DataRemoved());
+          },
+        );
+      },
       builder: (context, state) {
         final isLoading = state.isCategoriesLoading || state.isProductLoading;
+        if (state.search == null && _searchController.text.isNotEmpty) {
+          _searchController.clear();
+        }
         return isLoading
             ? const AppLoader()
             : ScrollUpWrapper(
@@ -73,26 +90,13 @@ class _ProductsPageState extends State<ProductsPage> {
                             children: [
                               Expanded(
                                 child: AppSearchBar(
+                                  controller: _searchController,
                                   onChanged: (search) {
                                     bloc.add(
                                       ProductsSearchStarted(search: search),
                                     );
                                   },
                                 ),
-                              ),
-                              ProductsUtils.getFilterButton(
-                                context,
-                                isActive: state.filters.isNotEmpty,
-                                onTap: () {
-                                  AppDialog.empty(
-                                    context,
-                                    constraints:
-                                        AppUtils.getModalDialogConstraints(
-                                          context,
-                                        ),
-                                    content: const FilterModal(),
-                                  );
-                                },
                               ),
                             ],
                           ),
@@ -101,10 +105,17 @@ class _ProductsPageState extends State<ProductsPage> {
                       SliverPadding(
                         padding: const .only(top: 12.0),
                         sliver: SliverToBoxAdapter(
-                          child: CategorySearch(
-                            title: 'productsScreen.categories'.tr(),
-                            onSearchStarted: (search) {
-                              bloc.add(CategorySearchStarted(search: search));
+                          child: CategoriesList(
+                            categories: state.categories,
+                            selectedCategory: state.selectedCategory,
+                            onTap: (category) {
+                              final isSelected =
+                                  category.slug == state.selectedCategory;
+                              bloc.add(
+                                ProductsCategorySelected(
+                                  categoryId: isSelected ? '' : category.slug,
+                                ),
+                              );
                             },
                           ),
                         ),
@@ -112,56 +123,14 @@ class _ProductsPageState extends State<ProductsPage> {
                       SliverPadding(
                         padding: const .only(top: 12.0),
                         sliver: SliverToBoxAdapter(
-                          child: CategoriesList(
-                            categories: state.searchCategory?.isNotEmpty == true
-                                ? state.categorySearchResults
-                                : state.categories,
-                            selectedCategoryId: state.selectedCategoryId,
-                            onTap: (category) {
-                              final isSelected =
-                                  category.id == state.selectedCategoryId;
-                              bloc.add(
-                                ProductsCategorySelected(
-                                  categoryId: isSelected ? '' : category.id,
-                                ),
-                              );
+                          child: SortingSelector(
+                            onChanged: (value) {
+                              bloc.add(ProductsSortingChanged(sorting: value));
                             },
-                            onDeleteTap: (id) async {
-                              final result = await AppDialog.show(
-                                context,
-                                title: 'productsScreen.deleteCategory'.tr(),
-                                text: 'productsScreen.areYouSureCategory'.tr(),
-                                cancelText: 'productsScreen.cancelText'.tr(),
-                                okText: 'productsScreen.okText'.tr(),
-                                okButtonColor: theme.colorScheme.error,
-                              );
-                              if (result) {
-                                bloc.add(
-                                  CategoryDeleted(id: int.tryParse(id) ?? 0),
-                                );
-                              }
-                            },
+                            initialValue: null,
                           ),
                         ),
                       ),
-                      if (state.filters.isNotEmpty == true)
-                        SliverPadding(
-                          padding: const .only(top: 24.0),
-                          sliver: SliverToBoxAdapter(
-                            child: Padding(
-                              padding: const .symmetric(horizontal: 16),
-                              child: Align(
-                                alignment: .centerLeft,
-                                child: AvailabilityFiltersList(
-                                  availabilityFilters: state.filters,
-                                  onTap: (filter) {
-                                    bloc.add(FilterRemoved(filter: filter));
-                                  },
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
                       SliverPadding(
                         padding: const .only(top: 24.0, right: 16.0),
                         sliver: ProductsList(products: state.products),

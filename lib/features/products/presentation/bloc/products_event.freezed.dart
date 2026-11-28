@@ -56,31 +56,24 @@ extension ProductsEventPatterns on ProductsEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( DataInitialized value)?  dataInitialized,TResult Function( ProductsFetched value)?  productsFetched,TResult Function( NextProductsFetched value)?  nextProductsFetched,TResult Function( ProductsSearchStarted value)?  productsSearchStarted,TResult Function( ProductsCategorySelected value)?  productsCategorySelected,TResult Function( CategoriesFetched value)?  categoriesFetched,TResult Function( ProductFetched value)?  productFetched,TResult Function( RelatedByIdFetched value)?  relatedByIdFetched,TResult Function( CreatedProductCategorySelected value)?  createdProductCategorySelected,TResult Function( ProductCreated value)?  productCreated,TResult Function( ProductDeleted value)?  productDeleted,TResult Function( CategoryCreated value)?  categoryCreated,TResult Function( CategoryDeleted value)?  categoryDeleted,TResult Function( CategorySearchStarted value)?  categorySearchStarted,TResult Function( InnerSearchDisabled value)?  innerSearchDisabled,TResult Function( ImagePicked value)?  imagePicked,TResult Function( ImageRemoved value)?  imageRemoved,TResult Function( DataRemoved value)?  dataRemoved,TResult Function( FilterAdded value)?  filterAdded,TResult Function( FilterRemoved value)?  filterRemoved,TResult Function( FiltersSaved value)?  filtersSaved,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( DataInitialized value)?  dataInitialized,TResult Function( ProductsFetched value)?  productsFetched,TResult Function( NextProductsFetched value)?  nextProductsFetched,TResult Function( ProductsSearchStarted value)?  productsSearchStarted,TResult Function( ProductsSortingChanged value)?  productsSortingChanged,TResult Function( ProductsCategorySelected value)?  productsCategorySelected,TResult Function( CategoriesFetched value)?  categoriesFetched,TResult Function( ProductFetched value)?  productFetched,TResult Function( CreatedProductCategorySelected value)?  createdProductCategorySelected,TResult Function( ProductCreated value)?  productCreated,TResult Function( ProductDeleted value)?  productDeleted,TResult Function( ImagePicked value)?  imagePicked,TResult Function( ImageRemoved value)?  imageRemoved,TResult Function( DataRemoved value)?  dataRemoved,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case DataInitialized() when dataInitialized != null:
 return dataInitialized(_that);case ProductsFetched() when productsFetched != null:
 return productsFetched(_that);case NextProductsFetched() when nextProductsFetched != null:
 return nextProductsFetched(_that);case ProductsSearchStarted() when productsSearchStarted != null:
-return productsSearchStarted(_that);case ProductsCategorySelected() when productsCategorySelected != null:
+return productsSearchStarted(_that);case ProductsSortingChanged() when productsSortingChanged != null:
+return productsSortingChanged(_that);case ProductsCategorySelected() when productsCategorySelected != null:
 return productsCategorySelected(_that);case CategoriesFetched() when categoriesFetched != null:
 return categoriesFetched(_that);case ProductFetched() when productFetched != null:
-return productFetched(_that);case RelatedByIdFetched() when relatedByIdFetched != null:
-return relatedByIdFetched(_that);case CreatedProductCategorySelected() when createdProductCategorySelected != null:
+return productFetched(_that);case CreatedProductCategorySelected() when createdProductCategorySelected != null:
 return createdProductCategorySelected(_that);case ProductCreated() when productCreated != null:
 return productCreated(_that);case ProductDeleted() when productDeleted != null:
-return productDeleted(_that);case CategoryCreated() when categoryCreated != null:
-return categoryCreated(_that);case CategoryDeleted() when categoryDeleted != null:
-return categoryDeleted(_that);case CategorySearchStarted() when categorySearchStarted != null:
-return categorySearchStarted(_that);case InnerSearchDisabled() when innerSearchDisabled != null:
-return innerSearchDisabled(_that);case ImagePicked() when imagePicked != null:
+return productDeleted(_that);case ImagePicked() when imagePicked != null:
 return imagePicked(_that);case ImageRemoved() when imageRemoved != null:
 return imageRemoved(_that);case DataRemoved() when dataRemoved != null:
-return dataRemoved(_that);case FilterAdded() when filterAdded != null:
-return filterAdded(_that);case FilterRemoved() when filterRemoved != null:
-return filterRemoved(_that);case FiltersSaved() when filtersSaved != null:
-return filtersSaved(_that);case _:
+return dataRemoved(_that);case _:
   return orElse();
 
 }
@@ -98,31 +91,24 @@ return filtersSaved(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( DataInitialized value)  dataInitialized,required TResult Function( ProductsFetched value)  productsFetched,required TResult Function( NextProductsFetched value)  nextProductsFetched,required TResult Function( ProductsSearchStarted value)  productsSearchStarted,required TResult Function( ProductsCategorySelected value)  productsCategorySelected,required TResult Function( CategoriesFetched value)  categoriesFetched,required TResult Function( ProductFetched value)  productFetched,required TResult Function( RelatedByIdFetched value)  relatedByIdFetched,required TResult Function( CreatedProductCategorySelected value)  createdProductCategorySelected,required TResult Function( ProductCreated value)  productCreated,required TResult Function( ProductDeleted value)  productDeleted,required TResult Function( CategoryCreated value)  categoryCreated,required TResult Function( CategoryDeleted value)  categoryDeleted,required TResult Function( CategorySearchStarted value)  categorySearchStarted,required TResult Function( InnerSearchDisabled value)  innerSearchDisabled,required TResult Function( ImagePicked value)  imagePicked,required TResult Function( ImageRemoved value)  imageRemoved,required TResult Function( DataRemoved value)  dataRemoved,required TResult Function( FilterAdded value)  filterAdded,required TResult Function( FilterRemoved value)  filterRemoved,required TResult Function( FiltersSaved value)  filtersSaved,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( DataInitialized value)  dataInitialized,required TResult Function( ProductsFetched value)  productsFetched,required TResult Function( NextProductsFetched value)  nextProductsFetched,required TResult Function( ProductsSearchStarted value)  productsSearchStarted,required TResult Function( ProductsSortingChanged value)  productsSortingChanged,required TResult Function( ProductsCategorySelected value)  productsCategorySelected,required TResult Function( CategoriesFetched value)  categoriesFetched,required TResult Function( ProductFetched value)  productFetched,required TResult Function( CreatedProductCategorySelected value)  createdProductCategorySelected,required TResult Function( ProductCreated value)  productCreated,required TResult Function( ProductDeleted value)  productDeleted,required TResult Function( ImagePicked value)  imagePicked,required TResult Function( ImageRemoved value)  imageRemoved,required TResult Function( DataRemoved value)  dataRemoved,}){
 final _that = this;
 switch (_that) {
 case DataInitialized():
 return dataInitialized(_that);case ProductsFetched():
 return productsFetched(_that);case NextProductsFetched():
 return nextProductsFetched(_that);case ProductsSearchStarted():
-return productsSearchStarted(_that);case ProductsCategorySelected():
+return productsSearchStarted(_that);case ProductsSortingChanged():
+return productsSortingChanged(_that);case ProductsCategorySelected():
 return productsCategorySelected(_that);case CategoriesFetched():
 return categoriesFetched(_that);case ProductFetched():
-return productFetched(_that);case RelatedByIdFetched():
-return relatedByIdFetched(_that);case CreatedProductCategorySelected():
+return productFetched(_that);case CreatedProductCategorySelected():
 return createdProductCategorySelected(_that);case ProductCreated():
 return productCreated(_that);case ProductDeleted():
-return productDeleted(_that);case CategoryCreated():
-return categoryCreated(_that);case CategoryDeleted():
-return categoryDeleted(_that);case CategorySearchStarted():
-return categorySearchStarted(_that);case InnerSearchDisabled():
-return innerSearchDisabled(_that);case ImagePicked():
+return productDeleted(_that);case ImagePicked():
 return imagePicked(_that);case ImageRemoved():
 return imageRemoved(_that);case DataRemoved():
-return dataRemoved(_that);case FilterAdded():
-return filterAdded(_that);case FilterRemoved():
-return filterRemoved(_that);case FiltersSaved():
-return filtersSaved(_that);case _:
+return dataRemoved(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -139,31 +125,24 @@ return filtersSaved(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( DataInitialized value)?  dataInitialized,TResult? Function( ProductsFetched value)?  productsFetched,TResult? Function( NextProductsFetched value)?  nextProductsFetched,TResult? Function( ProductsSearchStarted value)?  productsSearchStarted,TResult? Function( ProductsCategorySelected value)?  productsCategorySelected,TResult? Function( CategoriesFetched value)?  categoriesFetched,TResult? Function( ProductFetched value)?  productFetched,TResult? Function( RelatedByIdFetched value)?  relatedByIdFetched,TResult? Function( CreatedProductCategorySelected value)?  createdProductCategorySelected,TResult? Function( ProductCreated value)?  productCreated,TResult? Function( ProductDeleted value)?  productDeleted,TResult? Function( CategoryCreated value)?  categoryCreated,TResult? Function( CategoryDeleted value)?  categoryDeleted,TResult? Function( CategorySearchStarted value)?  categorySearchStarted,TResult? Function( InnerSearchDisabled value)?  innerSearchDisabled,TResult? Function( ImagePicked value)?  imagePicked,TResult? Function( ImageRemoved value)?  imageRemoved,TResult? Function( DataRemoved value)?  dataRemoved,TResult? Function( FilterAdded value)?  filterAdded,TResult? Function( FilterRemoved value)?  filterRemoved,TResult? Function( FiltersSaved value)?  filtersSaved,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( DataInitialized value)?  dataInitialized,TResult? Function( ProductsFetched value)?  productsFetched,TResult? Function( NextProductsFetched value)?  nextProductsFetched,TResult? Function( ProductsSearchStarted value)?  productsSearchStarted,TResult? Function( ProductsSortingChanged value)?  productsSortingChanged,TResult? Function( ProductsCategorySelected value)?  productsCategorySelected,TResult? Function( CategoriesFetched value)?  categoriesFetched,TResult? Function( ProductFetched value)?  productFetched,TResult? Function( CreatedProductCategorySelected value)?  createdProductCategorySelected,TResult? Function( ProductCreated value)?  productCreated,TResult? Function( ProductDeleted value)?  productDeleted,TResult? Function( ImagePicked value)?  imagePicked,TResult? Function( ImageRemoved value)?  imageRemoved,TResult? Function( DataRemoved value)?  dataRemoved,}){
 final _that = this;
 switch (_that) {
 case DataInitialized() when dataInitialized != null:
 return dataInitialized(_that);case ProductsFetched() when productsFetched != null:
 return productsFetched(_that);case NextProductsFetched() when nextProductsFetched != null:
 return nextProductsFetched(_that);case ProductsSearchStarted() when productsSearchStarted != null:
-return productsSearchStarted(_that);case ProductsCategorySelected() when productsCategorySelected != null:
+return productsSearchStarted(_that);case ProductsSortingChanged() when productsSortingChanged != null:
+return productsSortingChanged(_that);case ProductsCategorySelected() when productsCategorySelected != null:
 return productsCategorySelected(_that);case CategoriesFetched() when categoriesFetched != null:
 return categoriesFetched(_that);case ProductFetched() when productFetched != null:
-return productFetched(_that);case RelatedByIdFetched() when relatedByIdFetched != null:
-return relatedByIdFetched(_that);case CreatedProductCategorySelected() when createdProductCategorySelected != null:
+return productFetched(_that);case CreatedProductCategorySelected() when createdProductCategorySelected != null:
 return createdProductCategorySelected(_that);case ProductCreated() when productCreated != null:
 return productCreated(_that);case ProductDeleted() when productDeleted != null:
-return productDeleted(_that);case CategoryCreated() when categoryCreated != null:
-return categoryCreated(_that);case CategoryDeleted() when categoryDeleted != null:
-return categoryDeleted(_that);case CategorySearchStarted() when categorySearchStarted != null:
-return categorySearchStarted(_that);case InnerSearchDisabled() when innerSearchDisabled != null:
-return innerSearchDisabled(_that);case ImagePicked() when imagePicked != null:
+return productDeleted(_that);case ImagePicked() when imagePicked != null:
 return imagePicked(_that);case ImageRemoved() when imageRemoved != null:
 return imageRemoved(_that);case DataRemoved() when dataRemoved != null:
-return dataRemoved(_that);case FilterAdded() when filterAdded != null:
-return filterAdded(_that);case FilterRemoved() when filterRemoved != null:
-return filterRemoved(_that);case FiltersSaved() when filtersSaved != null:
-return filtersSaved(_that);case _:
+return dataRemoved(_that);case _:
   return null;
 
 }
@@ -180,30 +159,23 @@ return filtersSaved(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  dataInitialized,TResult Function( bool loadSilent)?  productsFetched,TResult Function()?  nextProductsFetched,TResult Function( String? search)?  productsSearchStarted,TResult Function( String? categoryId)?  productsCategorySelected,TResult Function( bool loadSilent)?  categoriesFetched,TResult Function( String id)?  productFetched,TResult Function( String id)?  relatedByIdFetched,TResult Function( String categoryId)?  createdProductCategorySelected,TResult Function( String title,  String description,  int price)?  productCreated,TResult Function( int id)?  productDeleted,TResult Function( String name)?  categoryCreated,TResult Function( int id)?  categoryDeleted,TResult Function( String? search,  bool? useForInnerSearch)?  categorySearchStarted,TResult Function()?  innerSearchDisabled,TResult Function( Uint8List? bytes)?  imagePicked,TResult Function( AppImageEntity image)?  imageRemoved,TResult Function()?  dataRemoved,TResult Function( AvailabilityFilterEntity filter)?  filterAdded,TResult Function( AvailabilityFilterEntity filter)?  filterRemoved,TResult Function( List<AvailabilityFilterEntity> filters)?  filtersSaved,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  dataInitialized,TResult Function( bool loadSilent)?  productsFetched,TResult Function()?  nextProductsFetched,TResult Function( String? search)?  productsSearchStarted,TResult Function( ProductsSorting? sorting)?  productsSortingChanged,TResult Function( String? categoryId)?  productsCategorySelected,TResult Function( bool loadSilent)?  categoriesFetched,TResult Function( String id)?  productFetched,TResult Function( String categoryId)?  createdProductCategorySelected,TResult Function( String title,  String description,  double price)?  productCreated,TResult Function( int id)?  productDeleted,TResult Function( Uint8List? bytes)?  imagePicked,TResult Function( AppImageEntity image)?  imageRemoved,TResult Function()?  dataRemoved,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case DataInitialized() when dataInitialized != null:
 return dataInitialized();case ProductsFetched() when productsFetched != null:
 return productsFetched(_that.loadSilent);case NextProductsFetched() when nextProductsFetched != null:
 return nextProductsFetched();case ProductsSearchStarted() when productsSearchStarted != null:
-return productsSearchStarted(_that.search);case ProductsCategorySelected() when productsCategorySelected != null:
+return productsSearchStarted(_that.search);case ProductsSortingChanged() when productsSortingChanged != null:
+return productsSortingChanged(_that.sorting);case ProductsCategorySelected() when productsCategorySelected != null:
 return productsCategorySelected(_that.categoryId);case CategoriesFetched() when categoriesFetched != null:
 return categoriesFetched(_that.loadSilent);case ProductFetched() when productFetched != null:
-return productFetched(_that.id);case RelatedByIdFetched() when relatedByIdFetched != null:
-return relatedByIdFetched(_that.id);case CreatedProductCategorySelected() when createdProductCategorySelected != null:
+return productFetched(_that.id);case CreatedProductCategorySelected() when createdProductCategorySelected != null:
 return createdProductCategorySelected(_that.categoryId);case ProductCreated() when productCreated != null:
 return productCreated(_that.title,_that.description,_that.price);case ProductDeleted() when productDeleted != null:
-return productDeleted(_that.id);case CategoryCreated() when categoryCreated != null:
-return categoryCreated(_that.name);case CategoryDeleted() when categoryDeleted != null:
-return categoryDeleted(_that.id);case CategorySearchStarted() when categorySearchStarted != null:
-return categorySearchStarted(_that.search,_that.useForInnerSearch);case InnerSearchDisabled() when innerSearchDisabled != null:
-return innerSearchDisabled();case ImagePicked() when imagePicked != null:
+return productDeleted(_that.id);case ImagePicked() when imagePicked != null:
 return imagePicked(_that.bytes);case ImageRemoved() when imageRemoved != null:
 return imageRemoved(_that.image);case DataRemoved() when dataRemoved != null:
-return dataRemoved();case FilterAdded() when filterAdded != null:
-return filterAdded(_that.filter);case FilterRemoved() when filterRemoved != null:
-return filterRemoved(_that.filter);case FiltersSaved() when filtersSaved != null:
-return filtersSaved(_that.filters);case _:
+return dataRemoved();case _:
   return orElse();
 
 }
@@ -221,30 +193,23 @@ return filtersSaved(_that.filters);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  dataInitialized,required TResult Function( bool loadSilent)  productsFetched,required TResult Function()  nextProductsFetched,required TResult Function( String? search)  productsSearchStarted,required TResult Function( String? categoryId)  productsCategorySelected,required TResult Function( bool loadSilent)  categoriesFetched,required TResult Function( String id)  productFetched,required TResult Function( String id)  relatedByIdFetched,required TResult Function( String categoryId)  createdProductCategorySelected,required TResult Function( String title,  String description,  int price)  productCreated,required TResult Function( int id)  productDeleted,required TResult Function( String name)  categoryCreated,required TResult Function( int id)  categoryDeleted,required TResult Function( String? search,  bool? useForInnerSearch)  categorySearchStarted,required TResult Function()  innerSearchDisabled,required TResult Function( Uint8List? bytes)  imagePicked,required TResult Function( AppImageEntity image)  imageRemoved,required TResult Function()  dataRemoved,required TResult Function( AvailabilityFilterEntity filter)  filterAdded,required TResult Function( AvailabilityFilterEntity filter)  filterRemoved,required TResult Function( List<AvailabilityFilterEntity> filters)  filtersSaved,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  dataInitialized,required TResult Function( bool loadSilent)  productsFetched,required TResult Function()  nextProductsFetched,required TResult Function( String? search)  productsSearchStarted,required TResult Function( ProductsSorting? sorting)  productsSortingChanged,required TResult Function( String? categoryId)  productsCategorySelected,required TResult Function( bool loadSilent)  categoriesFetched,required TResult Function( String id)  productFetched,required TResult Function( String categoryId)  createdProductCategorySelected,required TResult Function( String title,  String description,  double price)  productCreated,required TResult Function( int id)  productDeleted,required TResult Function( Uint8List? bytes)  imagePicked,required TResult Function( AppImageEntity image)  imageRemoved,required TResult Function()  dataRemoved,}) {final _that = this;
 switch (_that) {
 case DataInitialized():
 return dataInitialized();case ProductsFetched():
 return productsFetched(_that.loadSilent);case NextProductsFetched():
 return nextProductsFetched();case ProductsSearchStarted():
-return productsSearchStarted(_that.search);case ProductsCategorySelected():
+return productsSearchStarted(_that.search);case ProductsSortingChanged():
+return productsSortingChanged(_that.sorting);case ProductsCategorySelected():
 return productsCategorySelected(_that.categoryId);case CategoriesFetched():
 return categoriesFetched(_that.loadSilent);case ProductFetched():
-return productFetched(_that.id);case RelatedByIdFetched():
-return relatedByIdFetched(_that.id);case CreatedProductCategorySelected():
+return productFetched(_that.id);case CreatedProductCategorySelected():
 return createdProductCategorySelected(_that.categoryId);case ProductCreated():
 return productCreated(_that.title,_that.description,_that.price);case ProductDeleted():
-return productDeleted(_that.id);case CategoryCreated():
-return categoryCreated(_that.name);case CategoryDeleted():
-return categoryDeleted(_that.id);case CategorySearchStarted():
-return categorySearchStarted(_that.search,_that.useForInnerSearch);case InnerSearchDisabled():
-return innerSearchDisabled();case ImagePicked():
+return productDeleted(_that.id);case ImagePicked():
 return imagePicked(_that.bytes);case ImageRemoved():
 return imageRemoved(_that.image);case DataRemoved():
-return dataRemoved();case FilterAdded():
-return filterAdded(_that.filter);case FilterRemoved():
-return filterRemoved(_that.filter);case FiltersSaved():
-return filtersSaved(_that.filters);case _:
+return dataRemoved();case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -261,30 +226,23 @@ return filtersSaved(_that.filters);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  dataInitialized,TResult? Function( bool loadSilent)?  productsFetched,TResult? Function()?  nextProductsFetched,TResult? Function( String? search)?  productsSearchStarted,TResult? Function( String? categoryId)?  productsCategorySelected,TResult? Function( bool loadSilent)?  categoriesFetched,TResult? Function( String id)?  productFetched,TResult? Function( String id)?  relatedByIdFetched,TResult? Function( String categoryId)?  createdProductCategorySelected,TResult? Function( String title,  String description,  int price)?  productCreated,TResult? Function( int id)?  productDeleted,TResult? Function( String name)?  categoryCreated,TResult? Function( int id)?  categoryDeleted,TResult? Function( String? search,  bool? useForInnerSearch)?  categorySearchStarted,TResult? Function()?  innerSearchDisabled,TResult? Function( Uint8List? bytes)?  imagePicked,TResult? Function( AppImageEntity image)?  imageRemoved,TResult? Function()?  dataRemoved,TResult? Function( AvailabilityFilterEntity filter)?  filterAdded,TResult? Function( AvailabilityFilterEntity filter)?  filterRemoved,TResult? Function( List<AvailabilityFilterEntity> filters)?  filtersSaved,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  dataInitialized,TResult? Function( bool loadSilent)?  productsFetched,TResult? Function()?  nextProductsFetched,TResult? Function( String? search)?  productsSearchStarted,TResult? Function( ProductsSorting? sorting)?  productsSortingChanged,TResult? Function( String? categoryId)?  productsCategorySelected,TResult? Function( bool loadSilent)?  categoriesFetched,TResult? Function( String id)?  productFetched,TResult? Function( String categoryId)?  createdProductCategorySelected,TResult? Function( String title,  String description,  double price)?  productCreated,TResult? Function( int id)?  productDeleted,TResult? Function( Uint8List? bytes)?  imagePicked,TResult? Function( AppImageEntity image)?  imageRemoved,TResult? Function()?  dataRemoved,}) {final _that = this;
 switch (_that) {
 case DataInitialized() when dataInitialized != null:
 return dataInitialized();case ProductsFetched() when productsFetched != null:
 return productsFetched(_that.loadSilent);case NextProductsFetched() when nextProductsFetched != null:
 return nextProductsFetched();case ProductsSearchStarted() when productsSearchStarted != null:
-return productsSearchStarted(_that.search);case ProductsCategorySelected() when productsCategorySelected != null:
+return productsSearchStarted(_that.search);case ProductsSortingChanged() when productsSortingChanged != null:
+return productsSortingChanged(_that.sorting);case ProductsCategorySelected() when productsCategorySelected != null:
 return productsCategorySelected(_that.categoryId);case CategoriesFetched() when categoriesFetched != null:
 return categoriesFetched(_that.loadSilent);case ProductFetched() when productFetched != null:
-return productFetched(_that.id);case RelatedByIdFetched() when relatedByIdFetched != null:
-return relatedByIdFetched(_that.id);case CreatedProductCategorySelected() when createdProductCategorySelected != null:
+return productFetched(_that.id);case CreatedProductCategorySelected() when createdProductCategorySelected != null:
 return createdProductCategorySelected(_that.categoryId);case ProductCreated() when productCreated != null:
 return productCreated(_that.title,_that.description,_that.price);case ProductDeleted() when productDeleted != null:
-return productDeleted(_that.id);case CategoryCreated() when categoryCreated != null:
-return categoryCreated(_that.name);case CategoryDeleted() when categoryDeleted != null:
-return categoryDeleted(_that.id);case CategorySearchStarted() when categorySearchStarted != null:
-return categorySearchStarted(_that.search,_that.useForInnerSearch);case InnerSearchDisabled() when innerSearchDisabled != null:
-return innerSearchDisabled();case ImagePicked() when imagePicked != null:
+return productDeleted(_that.id);case ImagePicked() when imagePicked != null:
 return imagePicked(_that.bytes);case ImageRemoved() when imageRemoved != null:
 return imageRemoved(_that.image);case DataRemoved() when dataRemoved != null:
-return dataRemoved();case FilterAdded() when filterAdded != null:
-return filterAdded(_that.filter);case FilterRemoved() when filterRemoved != null:
-return filterRemoved(_that.filter);case FiltersSaved() when filtersSaved != null:
-return filtersSaved(_that.filters);case _:
+return dataRemoved();case _:
   return null;
 
 }
@@ -523,6 +481,74 @@ as String?,
 /// @nodoc
 
 
+class ProductsSortingChanged implements ProductsEvent {
+  const ProductsSortingChanged({this.sorting});
+  
+
+ final  ProductsSorting? sorting;
+
+/// Create a copy of ProductsEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ProductsSortingChangedCopyWith<ProductsSortingChanged> get copyWith => _$ProductsSortingChangedCopyWithImpl<ProductsSortingChanged>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductsSortingChanged&&(identical(other.sorting, sorting) || other.sorting == sorting));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,sorting);
+}
+
+@override
+String toString() {
+    return 'ProductsEvent.productsSortingChanged(sorting: $sorting)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ProductsSortingChangedCopyWith<$Res> implements $ProductsEventCopyWith<$Res> {
+  factory $ProductsSortingChangedCopyWith(ProductsSortingChanged value, $Res Function(ProductsSortingChanged) _then) = _$ProductsSortingChangedCopyWithImpl;
+@useResult
+$Res call({
+ ProductsSorting? sorting
+});
+
+
+
+
+}
+/// @nodoc
+class _$ProductsSortingChangedCopyWithImpl<$Res>
+    implements $ProductsSortingChangedCopyWith<$Res> {
+  _$ProductsSortingChangedCopyWithImpl(this._self, this._then);
+
+  final ProductsSortingChanged _self;
+  final $Res Function(ProductsSortingChanged) _then;
+
+/// Create a copy of ProductsEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? sorting = freezed,}) {
+  return _then(ProductsSortingChanged(
+sorting: freezed == sorting ? _self.sorting : sorting // ignore: cast_nullable_to_non_nullable
+as ProductsSorting?,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
 class ProductsCategorySelected implements ProductsEvent {
   const ProductsCategorySelected({this.categoryId});
   
@@ -727,74 +753,6 @@ as String,
 /// @nodoc
 
 
-class RelatedByIdFetched implements ProductsEvent {
-  const RelatedByIdFetched(this.id);
-  
-
- final  String id;
-
-/// Create a copy of ProductsEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$RelatedByIdFetchedCopyWith<RelatedByIdFetched> get copyWith => _$RelatedByIdFetchedCopyWithImpl<RelatedByIdFetched>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is RelatedByIdFetched&&(identical(other.id, id) || other.id == id));
-}
-
-
-@override
-int get hashCode {
-    return Object.hash(runtimeType,id);
-}
-
-@override
-String toString() {
-    return 'ProductsEvent.relatedByIdFetched(id: $id)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $RelatedByIdFetchedCopyWith<$Res> implements $ProductsEventCopyWith<$Res> {
-  factory $RelatedByIdFetchedCopyWith(RelatedByIdFetched value, $Res Function(RelatedByIdFetched) _then) = _$RelatedByIdFetchedCopyWithImpl;
-@useResult
-$Res call({
- String id
-});
-
-
-
-
-}
-/// @nodoc
-class _$RelatedByIdFetchedCopyWithImpl<$Res>
-    implements $RelatedByIdFetchedCopyWith<$Res> {
-  _$RelatedByIdFetchedCopyWithImpl(this._self, this._then);
-
-  final RelatedByIdFetched _self;
-  final $Res Function(RelatedByIdFetched) _then;
-
-/// Create a copy of ProductsEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? id = null,}) {
-  return _then(RelatedByIdFetched(
-null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,
-  ));
-}
-
-
-}
-
-/// @nodoc
-
-
 class CreatedProductCategorySelected implements ProductsEvent {
   const CreatedProductCategorySelected({required this.categoryId});
   
@@ -869,7 +827,7 @@ class ProductCreated implements ProductsEvent {
 
  final  String title;
  final  String description;
- final  int price;
+ final  double price;
 
 /// Create a copy of ProductsEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -903,7 +861,7 @@ abstract mixin class $ProductCreatedCopyWith<$Res> implements $ProductsEventCopy
   factory $ProductCreatedCopyWith(ProductCreated value, $Res Function(ProductCreated) _then) = _$ProductCreatedCopyWithImpl;
 @useResult
 $Res call({
- String title, String description, int price
+ String title, String description, double price
 });
 
 
@@ -925,7 +883,7 @@ class _$ProductCreatedCopyWithImpl<$Res>
 title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
-as int,
+as double,
   ));
 }
 
@@ -996,258 +954,6 @@ id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }
-
-
-}
-
-/// @nodoc
-
-
-class CategoryCreated implements ProductsEvent {
-  const CategoryCreated({required this.name});
-  
-
- final  String name;
-
-/// Create a copy of ProductsEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$CategoryCreatedCopyWith<CategoryCreated> get copyWith => _$CategoryCreatedCopyWithImpl<CategoryCreated>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is CategoryCreated&&(identical(other.name, name) || other.name == name));
-}
-
-
-@override
-int get hashCode {
-    return Object.hash(runtimeType,name);
-}
-
-@override
-String toString() {
-    return 'ProductsEvent.categoryCreated(name: $name)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $CategoryCreatedCopyWith<$Res> implements $ProductsEventCopyWith<$Res> {
-  factory $CategoryCreatedCopyWith(CategoryCreated value, $Res Function(CategoryCreated) _then) = _$CategoryCreatedCopyWithImpl;
-@useResult
-$Res call({
- String name
-});
-
-
-
-
-}
-/// @nodoc
-class _$CategoryCreatedCopyWithImpl<$Res>
-    implements $CategoryCreatedCopyWith<$Res> {
-  _$CategoryCreatedCopyWithImpl(this._self, this._then);
-
-  final CategoryCreated _self;
-  final $Res Function(CategoryCreated) _then;
-
-/// Create a copy of ProductsEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? name = null,}) {
-  return _then(CategoryCreated(
-name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,
-  ));
-}
-
-
-}
-
-/// @nodoc
-
-
-class CategoryDeleted implements ProductsEvent {
-  const CategoryDeleted({required this.id});
-  
-
- final  int id;
-
-/// Create a copy of ProductsEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$CategoryDeletedCopyWith<CategoryDeleted> get copyWith => _$CategoryDeletedCopyWithImpl<CategoryDeleted>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is CategoryDeleted&&(identical(other.id, id) || other.id == id));
-}
-
-
-@override
-int get hashCode {
-    return Object.hash(runtimeType,id);
-}
-
-@override
-String toString() {
-    return 'ProductsEvent.categoryDeleted(id: $id)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $CategoryDeletedCopyWith<$Res> implements $ProductsEventCopyWith<$Res> {
-  factory $CategoryDeletedCopyWith(CategoryDeleted value, $Res Function(CategoryDeleted) _then) = _$CategoryDeletedCopyWithImpl;
-@useResult
-$Res call({
- int id
-});
-
-
-
-
-}
-/// @nodoc
-class _$CategoryDeletedCopyWithImpl<$Res>
-    implements $CategoryDeletedCopyWith<$Res> {
-  _$CategoryDeletedCopyWithImpl(this._self, this._then);
-
-  final CategoryDeleted _self;
-  final $Res Function(CategoryDeleted) _then;
-
-/// Create a copy of ProductsEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? id = null,}) {
-  return _then(CategoryDeleted(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,
-  ));
-}
-
-
-}
-
-/// @nodoc
-
-
-class CategorySearchStarted implements ProductsEvent {
-  const CategorySearchStarted({this.search, this.useForInnerSearch});
-  
-
- final  String? search;
- final  bool? useForInnerSearch;
-
-/// Create a copy of ProductsEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$CategorySearchStartedCopyWith<CategorySearchStarted> get copyWith => _$CategorySearchStartedCopyWithImpl<CategorySearchStarted>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is CategorySearchStarted&&(identical(other.search, search) || other.search == search)&&(identical(other.useForInnerSearch, useForInnerSearch) || other.useForInnerSearch == useForInnerSearch));
-}
-
-
-@override
-int get hashCode {
-    return Object.hash(runtimeType,search,useForInnerSearch);
-}
-
-@override
-String toString() {
-    return 'ProductsEvent.categorySearchStarted(search: $search, useForInnerSearch: $useForInnerSearch)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $CategorySearchStartedCopyWith<$Res> implements $ProductsEventCopyWith<$Res> {
-  factory $CategorySearchStartedCopyWith(CategorySearchStarted value, $Res Function(CategorySearchStarted) _then) = _$CategorySearchStartedCopyWithImpl;
-@useResult
-$Res call({
- String? search, bool? useForInnerSearch
-});
-
-
-
-
-}
-/// @nodoc
-class _$CategorySearchStartedCopyWithImpl<$Res>
-    implements $CategorySearchStartedCopyWith<$Res> {
-  _$CategorySearchStartedCopyWithImpl(this._self, this._then);
-
-  final CategorySearchStarted _self;
-  final $Res Function(CategorySearchStarted) _then;
-
-/// Create a copy of ProductsEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? search = freezed,Object? useForInnerSearch = freezed,}) {
-  return _then(CategorySearchStarted(
-search: freezed == search ? _self.search : search // ignore: cast_nullable_to_non_nullable
-as String?,useForInnerSearch: freezed == useForInnerSearch ? _self.useForInnerSearch : useForInnerSearch // ignore: cast_nullable_to_non_nullable
-as bool?,
-  ));
-}
-
-
-}
-
-/// @nodoc
-
-
-class InnerSearchDisabled implements ProductsEvent {
-  const InnerSearchDisabled();
-  
-
-
-
-
-
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is InnerSearchDisabled);
-}
-
-
-@override
-int get hashCode => runtimeType.hashCode;
-
-@override
-String toString() {
-    return 'ProductsEvent.innerSearchDisabled()';
-}
-
-
-}
-
-/// @nodoc
-class $InnerSearchDisabledCopyWith<$Res> implements $ProductsEventCopyWith<$Res> {
-$InnerSearchDisabledCopyWith(InnerSearchDisabled _, $Res Function(InnerSearchDisabled) __);
-}
-/// @nodoc
-class _$InnerSearchDisabledCopyWithImpl<$Res>
-    implements $InnerSearchDisabledCopyWith<$Res> {
-  _$InnerSearchDisabledCopyWithImpl(this._self, this._then);
-
-  final InnerSearchDisabled _self;
-  final $Res Function(InnerSearchDisabled) _then;
-
-
 
 
 }
@@ -1430,216 +1136,6 @@ class _$DataRemovedCopyWithImpl<$Res>
   final $Res Function(DataRemoved) _then;
 
 
-
-
-}
-
-/// @nodoc
-
-
-class FilterAdded implements ProductsEvent {
-  const FilterAdded({required this.filter});
-  
-
- final  AvailabilityFilterEntity filter;
-
-/// Create a copy of ProductsEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$FilterAddedCopyWith<FilterAdded> get copyWith => _$FilterAddedCopyWithImpl<FilterAdded>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is FilterAdded&&(identical(other.filter, filter) || other.filter == filter));
-}
-
-
-@override
-int get hashCode {
-    return Object.hash(runtimeType,filter);
-}
-
-@override
-String toString() {
-    return 'ProductsEvent.filterAdded(filter: $filter)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $FilterAddedCopyWith<$Res> implements $ProductsEventCopyWith<$Res> {
-  factory $FilterAddedCopyWith(FilterAdded value, $Res Function(FilterAdded) _then) = _$FilterAddedCopyWithImpl;
-@useResult
-$Res call({
- AvailabilityFilterEntity filter
-});
-
-
-
-
-}
-/// @nodoc
-class _$FilterAddedCopyWithImpl<$Res>
-    implements $FilterAddedCopyWith<$Res> {
-  _$FilterAddedCopyWithImpl(this._self, this._then);
-
-  final FilterAdded _self;
-  final $Res Function(FilterAdded) _then;
-
-/// Create a copy of ProductsEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? filter = null,}) {
-  return _then(FilterAdded(
-filter: null == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
-as AvailabilityFilterEntity,
-  ));
-}
-
-
-}
-
-/// @nodoc
-
-
-class FilterRemoved implements ProductsEvent {
-  const FilterRemoved({required this.filter});
-  
-
- final  AvailabilityFilterEntity filter;
-
-/// Create a copy of ProductsEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$FilterRemovedCopyWith<FilterRemoved> get copyWith => _$FilterRemovedCopyWithImpl<FilterRemoved>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is FilterRemoved&&(identical(other.filter, filter) || other.filter == filter));
-}
-
-
-@override
-int get hashCode {
-    return Object.hash(runtimeType,filter);
-}
-
-@override
-String toString() {
-    return 'ProductsEvent.filterRemoved(filter: $filter)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $FilterRemovedCopyWith<$Res> implements $ProductsEventCopyWith<$Res> {
-  factory $FilterRemovedCopyWith(FilterRemoved value, $Res Function(FilterRemoved) _then) = _$FilterRemovedCopyWithImpl;
-@useResult
-$Res call({
- AvailabilityFilterEntity filter
-});
-
-
-
-
-}
-/// @nodoc
-class _$FilterRemovedCopyWithImpl<$Res>
-    implements $FilterRemovedCopyWith<$Res> {
-  _$FilterRemovedCopyWithImpl(this._self, this._then);
-
-  final FilterRemoved _self;
-  final $Res Function(FilterRemoved) _then;
-
-/// Create a copy of ProductsEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? filter = null,}) {
-  return _then(FilterRemoved(
-filter: null == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
-as AvailabilityFilterEntity,
-  ));
-}
-
-
-}
-
-/// @nodoc
-
-
-class FiltersSaved implements ProductsEvent {
-  const FiltersSaved({required  List<AvailabilityFilterEntity> filters}): _filters = filters;
-  
-
- final  List<AvailabilityFilterEntity> _filters;
- List<AvailabilityFilterEntity> get filters {
-  if (_filters is EqualUnmodifiableListView) return _filters;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_filters);
-}
-
-
-/// Create a copy of ProductsEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$FiltersSavedCopyWith<FiltersSaved> get copyWith => _$FiltersSavedCopyWithImpl<FiltersSaved>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is FiltersSaved&&const DeepCollectionEquality().equals(other.filters, _filters));
-}
-
-
-@override
-int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_filters));
-}
-
-@override
-String toString() {
-    return 'ProductsEvent.filtersSaved(filters: $filters)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $FiltersSavedCopyWith<$Res> implements $ProductsEventCopyWith<$Res> {
-  factory $FiltersSavedCopyWith(FiltersSaved value, $Res Function(FiltersSaved) _then) = _$FiltersSavedCopyWithImpl;
-@useResult
-$Res call({
- List<AvailabilityFilterEntity> filters
-});
-
-
-
-
-}
-/// @nodoc
-class _$FiltersSavedCopyWithImpl<$Res>
-    implements $FiltersSavedCopyWith<$Res> {
-  _$FiltersSavedCopyWithImpl(this._self, this._then);
-
-  final FiltersSaved _self;
-  final $Res Function(FiltersSaved) _then;
-
-/// Create a copy of ProductsEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? filters = null,}) {
-  return _then(FiltersSaved(
-filters: null == filters ? _self._filters : filters // ignore: cast_nullable_to_non_nullable
-as List<AvailabilityFilterEntity>,
-  ));
-}
 
 
 }

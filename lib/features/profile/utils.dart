@@ -32,8 +32,9 @@ class ProfileUtils {
 
   static Widget getRoleIcon(UserRole role) {
     return switch (role) {
-      UserRole.customer => const Icon(Icons.person, size: 24.0),
+      UserRole.moderator => const Icon(Icons.add_moderator, size: 24.0),
       UserRole.admin => const Icon(Icons.admin_panel_settings, size: 24.0),
+      UserRole.user => const Icon(Icons.person, size: 24.0),
     };
   }
 }

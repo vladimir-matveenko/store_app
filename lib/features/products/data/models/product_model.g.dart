@@ -11,11 +11,10 @@ _ProductModel _$ProductModelFromJson(Map<String, dynamic> json) =>
       id: (json['id'] as num?)?.toInt(),
       title: json['title'] as String,
       slug: json['slug'] as String?,
-      price: (json['price'] as num).toInt(),
+      price: (json['price'] as num).toDouble(),
       description: json['description'] as String,
-      category: json['category'] == null
-          ? null
-          : CategoryModel.fromJson(json['category'] as Map<String, dynamic>),
+      discountPercentage: (json['discountPercentage'] as num?)?.toDouble(),
+      category: json['category'] as String?,
       images:
           (json['images'] as List<dynamic>?)
               ?.map((e) => e as String)
@@ -34,6 +33,7 @@ Map<String, dynamic> _$ProductModelToJson(_ProductModel instance) =>
       'title': instance.title,
       'price': instance.price,
       'description': instance.description,
+      'discountPercentage': ?instance.discountPercentage,
       'categoryId': ?instance.categoryId,
       'images': instance.images,
       'creationAt': ?instance.creationAt?.toIso8601String(),

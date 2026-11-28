@@ -55,7 +55,7 @@ class _UserPageState extends State<UserPage> {
   }
 
   void _handleUserLoaded(UsersState state) {
-    final avatar = state.user?.avatar ?? '';
+    final avatar = state.user?.image ?? '';
 
     if (state.user == null || _imageReady || _imageInProgress) {
       return;
@@ -77,11 +77,11 @@ class _UserPageState extends State<UserPage> {
         },
         builder: (context, state) {
           final user = state.user;
-          final avatar = user?.avatar ?? '';
-          final name = user?.name ?? '';
+          final avatar = user?.image ?? '';
+          final username = user?.username ?? '';
 
-          final firstName = AppUtils.getFirstName(name);
-          final lastName = AppUtils.getLastName(name);
+          final firstName = user?.firstName ?? '';
+          final lastName = user?.lastName ?? '';
 
           final isLoading = state.isUserLoading || !_imageReady;
 
@@ -106,8 +106,9 @@ class _UserPageState extends State<UserPage> {
                     crossAxisAlignment: .stretch,
                     spacing: 8.0,
                     children: [
+                      Text('$firstName $lastName', style: textTheme.bodyLarge),
+                      Text(username, style: textTheme.bodyMedium),
                       Text(user?.email ?? '', style: textTheme.bodyMedium),
-                      Text(user?.name ?? '', style: textTheme.bodyLarge),
                       Text(user?.role.name ?? '', style: textTheme.bodySmall),
                     ],
                   ),

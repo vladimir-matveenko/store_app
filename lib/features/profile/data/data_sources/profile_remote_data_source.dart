@@ -9,7 +9,9 @@ abstract class ProfileRemoteDataSource {
 
   Future<UserModel?> updateProfile({
     required int userId,
-    String? name,
+    String? firstName,
+    String? lastName,
+    String? username,
     String? email,
     String? password,
     String? role,
@@ -27,7 +29,7 @@ class ProfileRemoteDataSourceImpl extends BaseRemoteDataSource
   @override
   Future<UserModel?> getProfile() async {
     return makeRequest<UserModel?>(() async {
-      final response = await dio.get('auth/profile');
+      final response = await dio.get('auth/me');
       if (response.data != null) {
         return UserModel.fromJson(response.data);
       }
@@ -38,15 +40,23 @@ class ProfileRemoteDataSourceImpl extends BaseRemoteDataSource
   @override
   Future<UserModel?> updateProfile({
     required int userId,
-    String? name,
+    String? firstName,
+    String? lastName,
+    String? username,
     String? email,
     String? password,
     String? role,
     String? avatarUrl,
   }) async {
     final Map<String, dynamic> data = {};
-    if (name != null) {
-      data.addAll({'name': name});
+    if (firstName != null) {
+      data.addAll({'firstName': firstName});
+    }
+    if (lastName != null) {
+      data.addAll({'lastName': lastName});
+    }
+    if (username != null) {
+      data.addAll({'username': username});
     }
     if (email != null) {
       data.addAll({'email': email});
@@ -58,7 +68,7 @@ class ProfileRemoteDataSourceImpl extends BaseRemoteDataSource
       data.addAll({'role': role});
     }
     if (avatarUrl != null) {
-      data.addAll({'avatar': avatarUrl});
+      data.addAll({'image': avatarUrl});
     }
     if (data.isEmpty) {
       return null;
