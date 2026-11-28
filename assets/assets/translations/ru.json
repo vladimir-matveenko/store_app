@@ -109,10 +109,9 @@
     "minPasLength": "Минимальная длина 8 символов"
   },
   "errors": {
-    "authError": "Ошибка авторизации",
     "wrongEmailOrPassword": "Неверный email или пароль",
     "serverError": "Ошибка сервера",
-    "accessTokenInvalid": "Access token невалидный",
+    "unauthorizedError": "Не авторизован",
     "logoutError": "Ошибка при выходе",
     "noItemsAvailable": "Нет элементов для отображения",
     "unknownError": "Unknown error",
