@@ -28,6 +28,6 @@ abstract class ProductsState with _$ProductsState {
     String? createdProductCategoryId,
     List<AppImageEntity>? pickedImages,
     List<String>? uploadedImages,
-    ProductsSorting? sorting,
+    Sorting? sorting,
   }) = _ProductsState;
 }

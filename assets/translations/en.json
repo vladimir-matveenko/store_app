@@ -24,7 +24,6 @@
     "fieldLastName": "Lastname",
     "fieldUserName": "Nickname",
     "btnCreate": "Create profile",
-    "created": "Profile created successful",
     "createSuccessMessage": "Your profile has been successfully created. Please log in to start using the app.",
     "userRoles": {
       "user": "User",
@@ -50,15 +49,10 @@
   },
   "productsScreen": {
     "screenName": "Products",
-    "categories": "Categories",
     "delete": "Delete",
     "deleteProduct": "Delete product",
     "deletedSuccessful": "Product deleted successful",
-    "deleteCategory": "Delete category",
     "areYouSureProduct": "Are you sure you want to delete product?",
-    "areYouSureCategory": "Are you sure you want to delete category?",
-    "okText": "OK",
-    "cancelText": "Cancel",
     "sorting": {
       "default": "Default",
       "ascending": "From low price",
@@ -66,23 +60,14 @@
     }
   },
   "productScreen": {
-    "screenName": "Product",
-    "relatedProducts": "Related products"
+    "screenName": "Product"
   },
   "addProductScreen": {
     "screenName": "Add product",
-    "selectCategory": "Select category",
     "addImages": "Add images (< 3)",
     "fieldTitle": "Title",
     "fieldPrice": "Price",
     "fieldDescription": "Description",
-    "createBtn": "Create",
-    "createdSuccess": "Created successful"
-  },
-  "addCategoryScreen": {
-    "screenName": "Add category",
-    "addImage": "Add image",
-    "fieldName": "Name",
     "createBtn": "Create",
     "createdSuccess": "Created successful"
   },
@@ -95,7 +80,6 @@
   "profileScreen": {
     "screenName": "Profile",
     "btnLogout": "Logout",
-    "changeLang": "Change language",
     "langEn": "English",
     "langRu": "Russian",
     "themeDark": "Dark theme",
@@ -112,20 +96,11 @@
     "modalText": "Open the Settings to allow it?",
     "kmFromYou": "km from you"
   },
-  "filtersModal": {
-    "modalName": "Filters",
-    "amount": "Amount",
-    "from": "From",
-    "to": "To",
-    "btnConfirm": "Confirm",
-    "btnReset": "Reset filters"
-  },
   "fieldValidation": {
     "fieldIsRequired": "This field is required!",
     "enterEmail": "Enter email",
     "enterPassword": "Enter password",
     "notEmpty": "Must be not empty",
-    "maxAmount": "Max amount should be greater then min",
     "minPasLength": "Min length is 8 chars"
   },
   "errors": {
@@ -135,7 +110,6 @@
     "accessTokenInvalid": "Access token is invalid",
     "logoutError": "Logout error",
     "noItemsAvailable": "No items available",
-    "cacheError": "Cache error",
     "unknownError": "Unknown error",
     "camera": {
       "unableInitialize": "Unable to initialize camera",

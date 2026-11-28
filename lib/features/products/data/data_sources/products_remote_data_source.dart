@@ -12,12 +12,10 @@ abstract class ProductsRemoteDataSource {
   Future<List<ProductModel>?> fetchProducts({
     String? category,
     String? search,
-    ProductsSorting? sorting,
+    Sorting? sorting,
     int? offset,
     int? limit,
   });
-
-  Future<List<ProductModel>?> fetchRelatedById({String? id});
 
   Future<ProductModel?> fetchProduct({String? id});
 
@@ -25,11 +23,7 @@ abstract class ProductsRemoteDataSource {
 
   Future<bool> deleteProduct({required int id});
 
-  Future<bool> deleteCategory({required int id});
-
   Future<List<CategoryModel>?> fetchCategories();
-
-  Future<CategoryModel?> createCategory({required CategoryModel category});
 
   Future<ImageModel?> uploadImage({required AppImageEntity imageFile});
 }
@@ -45,7 +39,7 @@ class ProductsRemoteDataSourceImpl extends BaseRemoteDataSource
   Future<List<ProductModel>?> fetchProducts({
     String? category,
     String? search,
-    ProductsSorting? sorting,
+    Sorting? sorting,
     int? offset,
     int? limit,
   }) async {
@@ -61,13 +55,13 @@ class ProductsRemoteDataSourceImpl extends BaseRemoteDataSource
       }
       if (sorting != null) {
         switch (sorting) {
-          case ProductsSorting.standard:
+          case Sorting.standard:
             break;
-          case ProductsSorting.ascending:
+          case Sorting.ascending:
             data.addAll({'sortBy': 'price'});
             data.addAll({'order': 'asc'});
             break;
-          case ProductsSorting.descending:
+          case Sorting.descending:
             data.addAll({'sortBy': 'price'});
             data.addAll({'order': 'desc'});
             break;
@@ -108,17 +102,6 @@ class ProductsRemoteDataSourceImpl extends BaseRemoteDataSource
   }
 
   @override
-  Future<List<ProductModel>?> fetchRelatedById({String? id}) async {
-    return makeRequest<List<ProductModel>?>(() async {
-      final response = await dio.get('products/$id/related');
-      if (response.data != null) {
-        return ProductModel.fromList(response.data);
-      }
-      return null;
-    });
-  }
-
-  @override
   Future<ImageModel?> uploadImage({required AppImageEntity imageFile}) async {
     return makeRequest<ImageModel?>(() async {
       final formData = FormData.fromMap({
@@ -147,30 +130,9 @@ class ProductsRemoteDataSourceImpl extends BaseRemoteDataSource
   }
 
   @override
-  Future<CategoryModel?> createCategory({
-    required CategoryModel category,
-  }) async {
-    return makeRequest<CategoryModel?>(() async {
-      final response = await dio.post('categories/', data: category.toJson());
-      if (response.data != null) {
-        return CategoryModel.fromJson(response.data);
-      }
-      return null;
-    });
-  }
-
-  @override
   Future<bool> deleteProduct({required int id}) async {
     return makeRequest<bool>(() async {
       final response = await dio.delete('products/$id');
-      return response.statusCode == 200;
-    });
-  }
-
-  @override
-  Future<bool> deleteCategory({required int id}) async {
-    return makeRequest<bool>(() async {
-      final response = await dio.delete('categories/$id');
       return response.statusCode == 200;
     });
   }

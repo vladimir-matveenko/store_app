@@ -38,7 +38,7 @@ class FetchProductsParams {
 
   final String? categoryId;
   final String? search;
-  final ProductsSorting? sorting;
+  final Sorting? sorting;
   final int? offset;
   final int? limit;
 }

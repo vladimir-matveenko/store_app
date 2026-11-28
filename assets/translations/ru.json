@@ -24,7 +24,6 @@
     "fieldLastName": "Фамилия",
     "fieldUserName": "Ник",
     "btnCreate": "Создать аккаунт",
-    "created": "Профиль создан успешно",
     "createSuccessMessage": "Поздравляем! Профиль успешно создан. Пожалуйста, войдите, чтобы начать пользоваться приложением.",
     "userRoles": {
       "user": "Клиент",
@@ -50,15 +49,10 @@
   },
   "productsScreen": {
     "screenName": "Товары",
-    "categories": "Категории",
     "delete": "Удалить",
     "deleteProduct": "Удалить товар",
-    "deletedSuccessful": "Продукт удален",
-    "deleteCategory": "Удалить категорию",
+    "deletedSuccessful": "Товар удален",
     "areYouSureProduct": "Вы уверены, что хотитет удалить товар?",
-    "areYouSureCategory": "Вы уверены, что хотите удалить категорию?",
-    "okText": "Да",
-    "cancelText": "Отмена",
     "sorting": {
       "default": "По-умолчанию",
       "ascending": "От дешевых",
@@ -66,23 +60,14 @@
     }
   },
   "productScreen": {
-    "screenName": "Товар",
-    "relatedProducts": "Похожие товары"
+    "screenName": "Товар"
   },
   "addProductScreen": {
     "screenName": "Добавить товар",
-    "selectCategory": "Выберите категорию",
     "addImages": "Добавьте фото (< 3)",
     "fieldTitle": "Заголовок",
     "fieldPrice": "Цена",
     "fieldDescription": "Описание",
-    "createBtn": "Создать",
-    "createdSuccess": "Создано успешно"
-  },
-  "addCategoryScreen": {
-    "screenName": "Добавить категорию",
-    "addImage": "Добавьте фото",
-    "fieldName": "Имя",
     "createBtn": "Создать",
     "createdSuccess": "Создано успешно"
   },
@@ -95,7 +80,6 @@
   "profileScreen": {
     "screenName": "Профиль",
     "btnLogout": "Выход",
-    "changeLang": "Сменить язык",
     "langEn": "Английский",
     "langRu": "Русский",
     "themeDark": "Темная тема",
@@ -112,20 +96,11 @@
     "modalText": "Открыть настройки чтобы включить ее?",
     "kmFromYou": "км от Вас"
   },
-  "filtersModal": {
-    "modalName": "Фильтры",
-    "amount": "Сумма",
-    "from": "От",
-    "to": "До",
-    "btnConfirm": "Подтвердить",
-    "btnReset": "Сбросить фильтры"
-  },
   "fieldValidation": {
     "fieldIsRequired": "Это поле обязательно!",
     "enterEmail": "Введите email",
     "enterPassword": "Введите пароль",
     "notEmpty": "Введите значение",
-    "maxAmount": "Max должно быть больше чем min",
     "minPasLength": "Минимальная длина 8 символов"
   },
   "errors": {
@@ -135,7 +110,6 @@
     "accessTokenInvalid": "Access token невалидный",
     "logoutError": "Ошибка при выходе",
     "noItemsAvailable": "Нет элементов для отображения",
-    "cacheError": "Cache error",
     "unknownError": "Unknown error",
     "camera": {
       "unableInitialize": "Проблема инициализации камеры",

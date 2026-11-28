@@ -67,8 +67,6 @@ import 'package:store_app/features/products/domain/usecases/fetch_product_usecas
     as _i696;
 import 'package:store_app/features/products/domain/usecases/fetch_products_usecase.dart'
     as _i895;
-import 'package:store_app/features/products/domain/usecases/fetch_related_by_id_usecase.dart'
-    as _i997;
 import 'package:store_app/features/products/domain/usecases/upload_image_usecase.dart'
     as _i577;
 import 'package:store_app/features/products/presentation/bloc/products_bloc.dart'
@@ -222,9 +220,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i895.FetchProductsUseCase>(
       () => _i895.FetchProductsUseCase(gh<_i891.ProductsRepository>()),
-    );
-    gh.lazySingleton<_i997.FetchRelatedByIdUseCase>(
-      () => _i997.FetchRelatedByIdUseCase(gh<_i891.ProductsRepository>()),
     );
     gh.lazySingleton<_i577.UploadImageUseCase>(
       () => _i577.UploadImageUseCase(gh<_i891.ProductsRepository>()),

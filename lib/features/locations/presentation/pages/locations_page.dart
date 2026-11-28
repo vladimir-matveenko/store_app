@@ -81,8 +81,8 @@ class _LocationsPageState extends State<LocationsPage>
           context,
           title: 'locationsScreen.modalTitle'.tr(),
           text: 'locationsScreen.modalText'.tr(),
-          cancelText: 'productsScreen.cancelText'.tr(),
-          okText: 'productsScreen.okText'.tr(),
+          cancelText: 'cancelText'.tr(),
+          okText: 'okText'.tr(),
         );
         if (result) {
           await Geolocator.openLocationSettings();

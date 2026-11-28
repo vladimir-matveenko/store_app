@@ -1,3 +1,3 @@
 enum UserRole { moderator, admin, user }
 
-enum ProductsSorting { standard, ascending, descending }
+enum Sorting { standard, ascending, descending }

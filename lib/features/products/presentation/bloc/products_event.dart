@@ -21,7 +21,7 @@ class ProductsEvent with _$ProductsEvent {
       ProductsSearchStarted;
 
   const factory ProductsEvent.productsSortingChanged({
-    ProductsSorting? sorting,
+    Sorting? sorting,
   }) = ProductsSortingChanged;
 
   const factory ProductsEvent.productsCategorySelected({String? categoryId}) =
