@@ -9,10 +9,12 @@ class SortingSelector extends StatefulWidget {
     super.key,
     required this.onChanged,
     this.initialValue,
+    this.labels,
   });
 
   final Sorting? initialValue;
   final Function(Sorting) onChanged;
+  final List<String>? labels;
 
   @override
   State<SortingSelector> createState() => _SortingSelectorState();
@@ -22,10 +24,18 @@ class _SortingSelectorState extends State<SortingSelector> {
   late Sorting dropdownValue;
   late Sorting initialValue;
   late TextTheme textTheme;
+  List<String> customLabels = [];
 
   @override
   void initState() {
     super.initState();
+    customLabels =
+        widget.labels ??
+        [
+          'productsScreen.sorting.default'.tr(),
+          'productsScreen.sorting.ascending'.tr(),
+          'productsScreen.sorting.descending'.tr(),
+        ];
     initialValue = widget.initialValue ?? Sorting.standard;
   }
 
@@ -39,7 +49,6 @@ class _SortingSelectorState extends State<SortingSelector> {
   @override
   Widget build(BuildContext context) {
     return CustomDropdownMenu<Sorting>(
-      key: ValueKey(context.locale),
       initialValue: initialValue,
       onChanged: (value) {
         if (value != null) {
@@ -49,32 +58,19 @@ class _SortingSelectorState extends State<SortingSelector> {
           });
         }
       },
-      entries: <DropdownMenuEntry<Sorting>>[
-        DropdownMenuEntry<Sorting>(
-          value: Sorting.standard,
-          label: 'productsScreen.sorting.default'.tr(),
-          labelWidget: Text(
-            'productsScreen.sorting.default'.tr(),
-            style: textTheme.bodyMedium,
-          ),
-        ),
-        DropdownMenuEntry<Sorting>(
-          value: Sorting.ascending,
-          label: 'productsScreen.sorting.ascending'.tr(),
-          labelWidget: Text(
-            'productsScreen.sorting.ascending'.tr(),
-            style: textTheme.bodyMedium,
-          ),
-        ),
-        DropdownMenuEntry<Sorting>(
-          value: Sorting.descending,
-          label: 'productsScreen.sorting.descending'.tr(),
-          labelWidget: Text(
-            'productsScreen.sorting.descending'.tr(),
-            style: textTheme.bodyMedium,
-          ),
-        ),
-      ],
+      entries: Sorting.values.map((sorting) {
+        final label = switch (sorting) {
+          Sorting.standard => customLabels[0],
+          Sorting.ascending => customLabels[1],
+          Sorting.descending => customLabels[2],
+        };
+
+        return DropdownMenuEntry<Sorting>(
+          value: sorting,
+          label: label,
+          labelWidget: Text(label, style: textTheme.bodyMedium),
+        );
+      }).toList(),
     );
   }
 }

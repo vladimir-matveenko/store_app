@@ -20,8 +20,8 @@
   },
   "createProfileScreen": {
     "screenName": "Create account",
-    "fieldFirstName": "Firstname",
-    "fieldLastName": "Lastname",
+    "fieldFirstName": "First name",
+    "fieldLastName": "Last name",
     "fieldUserName": "Nickname",
     "btnCreate": "Create profile",
     "createSuccessMessage": "Your profile has been successfully created. Please log in to start using the app.",
@@ -72,7 +72,12 @@
     "createdSuccess": "Created successful"
   },
   "usersScreen": {
-    "screenName": "Users"
+    "screenName": "Users",
+    "sorting": {
+      "default": "Default",
+      "ascending": "First name A-Z",
+      "descending": "First name Z-A"
+    }
   },
   "userScreen": {
     "screenName": "User"

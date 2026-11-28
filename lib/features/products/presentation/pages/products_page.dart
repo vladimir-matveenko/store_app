@@ -123,11 +123,18 @@ class _ProductsPageState extends State<ProductsPage> {
                       SliverPadding(
                         padding: const .only(top: 12.0),
                         sliver: SliverToBoxAdapter(
-                          child: SortingSelector(
-                            onChanged: (value) {
-                              bloc.add(ProductsSortingChanged(sorting: value));
+                          child: Builder(
+                            key: ValueKey(context.locale),
+                            builder: (context) {
+                              return SortingSelector(
+                                onChanged: (value) {
+                                  bloc.add(
+                                    ProductsSortingChanged(sorting: value),
+                                  );
+                                },
+                                initialValue: state.sorting,
+                              );
                             },
-                            initialValue: null,
                           ),
                         ),
                       ),

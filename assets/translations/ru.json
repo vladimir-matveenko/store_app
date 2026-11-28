@@ -39,7 +39,7 @@
   "createUserScreen": {
     "screenName": "Создать пользователя",
     "btnCreate": "Создать пользователя",
-    "created": "Пользователь успеешно создан"
+    "created": "Клиент успеешно создан"
   },
   "editProfileScreen": {
     "screenName": "Редактировать профиль",
@@ -72,10 +72,15 @@
     "createdSuccess": "Создано успешно"
   },
   "usersScreen": {
-    "screenName": "Пользователи"
+    "screenName": "Клиенты",
+    "sorting": {
+      "default": "По-умолчанию",
+      "ascending": "Имя А-Я",
+      "descending": "Имя Я-А"
+    }
   },
   "userScreen": {
-    "screenName": "Пользователь"
+    "screenName": "Клиент"
   },
   "profileScreen": {
     "screenName": "Профиль",

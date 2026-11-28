@@ -1,7 +1,9 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:store_app/core/presentation/widgets/app_loader.dart';
 import 'package:store_app/core/presentation/widgets/app_search_bar.dart';
+import 'package:store_app/features/products/presentation/widgets/sorting_selector.dart';
 import 'package:store_app/features/users/presentation/bloc/users_event.dart';
 
 import '../bloc/users_bloc.dart';
@@ -51,6 +53,29 @@ class _UsersPageState extends State<UsersPage> {
                               bloc.add(UsersSearchStarted(search: search));
                             },
                           ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const .all(12.0),
+                    child: Row(
+                      children: [
+                        Builder(
+                          key: ValueKey(context.locale),
+                          builder: (context) {
+                            return SortingSelector(
+                              onChanged: (value) {
+                                bloc.add(UsersSortingChanged(sorting: value));
+                              },
+                              initialValue: state.sorting,
+                              labels: [
+                                'usersScreen.sorting.default'.tr(),
+                                'usersScreen.sorting.ascending'.tr(),
+                                'usersScreen.sorting.descending'.tr(),
+                              ],
+                            );
+                          },
                         ),
                       ],
                     ),
