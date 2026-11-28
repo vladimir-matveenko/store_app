@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:store_app/app/utils/utils.dart';
 import 'package:store_app/core/data/services/image_service.dart';
 import 'package:store_app/core/domain/usecases/usecase.dart';
 import 'package:store_app/features/products/domain/entity/product_entity.dart';
@@ -13,7 +14,6 @@ import 'package:store_app/features/products/domain/usecases/fetch_products_useca
 import 'package:store_app/features/products/presentation/bloc/products_event.dart';
 import 'package:store_app/features/products/presentation/bloc/products_state.dart';
 
-import '../../../../core/error/failure.dart';
 import '../../data/models/product_model.dart';
 import '../../domain/entity/app_image_entity.dart';
 import '../../domain/usecases/fetch_product_usecase.dart';
@@ -88,10 +88,7 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
 
     result.fold(
       (l) {
-        String message = 'errors.serverError'.tr();
-        if (l is InvalidCredentialsFailure) {
-          message = 'errors.wrongEmailOrPassword'.tr();
-        }
+        final message = AppUtils.gerFailureMessage(l);
         emit(state.copyWith(error: message, isProductLoading: false));
       },
       (r) {
@@ -132,10 +129,7 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
 
     result.fold(
       (l) {
-        String message = 'errors.serverError'.tr();
-        if (l is InvalidCredentialsFailure) {
-          message = 'errors.wrongEmailOrPassword'.tr();
-        }
+        final message = AppUtils.gerFailureMessage(l);
         emit(state.copyWith(error: message, isShowProductLoader: false));
       },
       (r) {
@@ -211,10 +205,7 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
 
     result.fold(
       (l) {
-        String message = 'errors.serverError'.tr();
-        if (l is InvalidCredentialsFailure) {
-          message = 'errors.wrongEmailOrPassword'.tr();
-        }
+        final message = AppUtils.gerFailureMessage(l);
         emit(state.copyWith(error: message, isProductLoading: false));
       },
       (r) {
@@ -235,10 +226,7 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
 
     result.fold(
       (l) {
-        String message = 'errors.serverError'.tr();
-        if (l is InvalidCredentialsFailure) {
-          message = 'errors.wrongEmailOrPassword'.tr();
-        }
+        final message = AppUtils.gerFailureMessage(l);
         emit(state.copyWith(error: message, isCategoriesLoading: false));
       },
       (r) {
@@ -308,16 +296,8 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
 
     result.fold(
       (l) {
-        String? message;
-        if (l is ServerFailure) {
-          message = l.message;
-        }
-        emit(
-          state.copyWith(
-            error: message ?? 'errors.serverError'.tr(),
-            isCreating: false,
-          ),
-        );
+        final message = AppUtils.gerFailureMessage(l);
+        emit(state.copyWith(error: message, isCreating: false));
       },
       (r) {
         emit(
