@@ -8,7 +8,6 @@ import 'package:store_app/features/products/data/models/product_model.dart';
 import 'package:store_app/features/products/presentation/bloc/products_bloc.dart';
 import 'package:store_app/features/products/presentation/bloc/products_event.dart';
 import 'package:store_app/features/products/presentation/bloc/products_state.dart';
-import 'package:store_app/features/products/presentation/widgets/category_search.dart';
 
 import '../../../../app/routes/pages.dart';
 import '../../../../core/presentation/widgets/app_dialog.dart';
@@ -36,13 +35,13 @@ class _AddProductPageState extends State<AddProductPage> {
 
   void handleCreateProduct(ProductsState state) {
     if (_formKey.currentState!.validate()) {
-      if (state.createdProductCategoryId.isNotEmpty == true &&
+      if (state.createdProductCategoryId?.isNotEmpty == true &&
           state.pickedImages?.isNotEmpty == true) {
         bloc.add(
           ProductCreated(
             title: _titleController.text,
             description: _descriptionController.text,
-            price: int.tryParse(_priceController.text) ?? 0,
+            price: double.tryParse(_priceController.text) ?? 0,
           ),
         );
       } else {
@@ -68,7 +67,6 @@ class _AddProductPageState extends State<AddProductPage> {
   @override
   void deactivate() {
     bloc.add(const DataRemoved());
-    bloc.add(const InnerSearchDisabled());
     super.deactivate();
   }
 
@@ -120,26 +118,15 @@ class _AddProductPageState extends State<AddProductPage> {
               spacing: 16.0,
               crossAxisAlignment: .start,
               children: [
-                CategorySearch(
-                  title: '${'addProductScreen.selectCategory'.tr()}:',
-                  onSearchStarted: (search) {
-                    bloc.add(
-                      CategorySearchStarted(
-                        search: search,
-                        useForInnerSearch: true,
-                      ),
-                    );
-                  },
-                ),
                 CategoriesList(
-                  categories: state.innerSearchCategory?.isNotEmpty == true
-                      ? state.innerCategorySearchResults
-                      : state.categories,
-                  selectedCategoryId: state.createdProductCategoryId,
+                  categories: state.categories,
+                  selectedCategory: state.createdProductCategoryId,
                   onTap: (category) {
                     if (!isLoading) {
                       bloc.add(
-                        CreatedProductCategorySelected(categoryId: category.id),
+                        CreatedProductCategorySelected(
+                          categoryId: category.slug,
+                        ),
                       );
                     }
                   },

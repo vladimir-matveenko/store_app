@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 mixin _$ProductsState {
 
  bool get isCategoriesLoading; bool get isProductLoading;/// pagination
- bool get isShowProductLoader; bool get hasReachedMaxProducts; bool get createdSuccessful; bool get isCreating; String? get error; String? get search; String? get searchCategory; String? get innerSearchCategory; List<ProductEntity> get products; List<ProductEntity> get relatedById; ProductEntity? get product; List<CategoryEntity> get categories; List<CategoryEntity> get categorySearchResults; List<CategoryEntity> get innerCategorySearchResults; String get selectedCategoryId; String get createdProductCategoryId; List<AppImageEntity>? get pickedImages; List<String>? get uploadedImages; List<AvailabilityFilterEntity> get filters;
+ bool get isShowProductLoader; bool get hasReachedMaxProducts; bool get createdSuccessful; bool get deletedSuccessful; bool get isCreating; String? get error; String? get search; List<ProductEntity> get products; ProductEntity? get product; List<CategoryEntity> get categories; String? get selectedCategory; String? get createdProductCategoryId; List<AppImageEntity>? get pickedImages; List<String>? get uploadedImages; Sorting? get sorting;
 /// Create a copy of ProductsState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,20 +28,20 @@ $ProductsStateCopyWith<ProductsState> get copyWith => _$ProductsStateCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as ProductsState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductsState&&(identical(other.isCategoriesLoading, _this.isCategoriesLoading) || other.isCategoriesLoading == _this.isCategoriesLoading)&&(identical(other.isProductLoading, _this.isProductLoading) || other.isProductLoading == _this.isProductLoading)&&(identical(other.isShowProductLoader, _this.isShowProductLoader) || other.isShowProductLoader == _this.isShowProductLoader)&&(identical(other.hasReachedMaxProducts, _this.hasReachedMaxProducts) || other.hasReachedMaxProducts == _this.hasReachedMaxProducts)&&(identical(other.createdSuccessful, _this.createdSuccessful) || other.createdSuccessful == _this.createdSuccessful)&&(identical(other.isCreating, _this.isCreating) || other.isCreating == _this.isCreating)&&(identical(other.error, _this.error) || other.error == _this.error)&&(identical(other.search, _this.search) || other.search == _this.search)&&(identical(other.searchCategory, _this.searchCategory) || other.searchCategory == _this.searchCategory)&&(identical(other.innerSearchCategory, _this.innerSearchCategory) || other.innerSearchCategory == _this.innerSearchCategory)&&const DeepCollectionEquality().equals(other.products, _this.products)&&const DeepCollectionEquality().equals(other.relatedById, _this.relatedById)&&(identical(other.product, _this.product) || other.product == _this.product)&&const DeepCollectionEquality().equals(other.categories, _this.categories)&&const DeepCollectionEquality().equals(other.categorySearchResults, _this.categorySearchResults)&&const DeepCollectionEquality().equals(other.innerCategorySearchResults, _this.innerCategorySearchResults)&&(identical(other.selectedCategoryId, _this.selectedCategoryId) || other.selectedCategoryId == _this.selectedCategoryId)&&(identical(other.createdProductCategoryId, _this.createdProductCategoryId) || other.createdProductCategoryId == _this.createdProductCategoryId)&&const DeepCollectionEquality().equals(other.pickedImages, _this.pickedImages)&&const DeepCollectionEquality().equals(other.uploadedImages, _this.uploadedImages)&&const DeepCollectionEquality().equals(other.filters, _this.filters));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductsState&&(identical(other.isCategoriesLoading, _this.isCategoriesLoading) || other.isCategoriesLoading == _this.isCategoriesLoading)&&(identical(other.isProductLoading, _this.isProductLoading) || other.isProductLoading == _this.isProductLoading)&&(identical(other.isShowProductLoader, _this.isShowProductLoader) || other.isShowProductLoader == _this.isShowProductLoader)&&(identical(other.hasReachedMaxProducts, _this.hasReachedMaxProducts) || other.hasReachedMaxProducts == _this.hasReachedMaxProducts)&&(identical(other.createdSuccessful, _this.createdSuccessful) || other.createdSuccessful == _this.createdSuccessful)&&(identical(other.deletedSuccessful, _this.deletedSuccessful) || other.deletedSuccessful == _this.deletedSuccessful)&&(identical(other.isCreating, _this.isCreating) || other.isCreating == _this.isCreating)&&(identical(other.error, _this.error) || other.error == _this.error)&&(identical(other.search, _this.search) || other.search == _this.search)&&const DeepCollectionEquality().equals(other.products, _this.products)&&(identical(other.product, _this.product) || other.product == _this.product)&&const DeepCollectionEquality().equals(other.categories, _this.categories)&&(identical(other.selectedCategory, _this.selectedCategory) || other.selectedCategory == _this.selectedCategory)&&(identical(other.createdProductCategoryId, _this.createdProductCategoryId) || other.createdProductCategoryId == _this.createdProductCategoryId)&&const DeepCollectionEquality().equals(other.pickedImages, _this.pickedImages)&&const DeepCollectionEquality().equals(other.uploadedImages, _this.uploadedImages)&&(identical(other.sorting, _this.sorting) || other.sorting == _this.sorting));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ProductsState;
-  return Object.hashAll([runtimeType,_this.isCategoriesLoading,_this.isProductLoading,_this.isShowProductLoader,_this.hasReachedMaxProducts,_this.createdSuccessful,_this.isCreating,_this.error,_this.search,_this.searchCategory,_this.innerSearchCategory,const DeepCollectionEquality().hash(_this.products),const DeepCollectionEquality().hash(_this.relatedById),_this.product,const DeepCollectionEquality().hash(_this.categories),const DeepCollectionEquality().hash(_this.categorySearchResults),const DeepCollectionEquality().hash(_this.innerCategorySearchResults),_this.selectedCategoryId,_this.createdProductCategoryId,const DeepCollectionEquality().hash(_this.pickedImages),const DeepCollectionEquality().hash(_this.uploadedImages),const DeepCollectionEquality().hash(_this.filters)]);
+  return Object.hash(runtimeType,_this.isCategoriesLoading,_this.isProductLoading,_this.isShowProductLoader,_this.hasReachedMaxProducts,_this.createdSuccessful,_this.deletedSuccessful,_this.isCreating,_this.error,_this.search,const DeepCollectionEquality().hash(_this.products),_this.product,const DeepCollectionEquality().hash(_this.categories),_this.selectedCategory,_this.createdProductCategoryId,const DeepCollectionEquality().hash(_this.pickedImages),const DeepCollectionEquality().hash(_this.uploadedImages),_this.sorting);
 }
 
 @override
 String toString() {
   final _this = this as ProductsState;
-  return 'ProductsState(isCategoriesLoading: ${_this.isCategoriesLoading}, isProductLoading: ${_this.isProductLoading}, isShowProductLoader: ${_this.isShowProductLoader}, hasReachedMaxProducts: ${_this.hasReachedMaxProducts}, createdSuccessful: ${_this.createdSuccessful}, isCreating: ${_this.isCreating}, error: ${_this.error}, search: ${_this.search}, searchCategory: ${_this.searchCategory}, innerSearchCategory: ${_this.innerSearchCategory}, products: ${_this.products}, relatedById: ${_this.relatedById}, product: ${_this.product}, categories: ${_this.categories}, categorySearchResults: ${_this.categorySearchResults}, innerCategorySearchResults: ${_this.innerCategorySearchResults}, selectedCategoryId: ${_this.selectedCategoryId}, createdProductCategoryId: ${_this.createdProductCategoryId}, pickedImages: ${_this.pickedImages}, uploadedImages: ${_this.uploadedImages}, filters: ${_this.filters})';
+  return 'ProductsState(isCategoriesLoading: ${_this.isCategoriesLoading}, isProductLoading: ${_this.isProductLoading}, isShowProductLoader: ${_this.isShowProductLoader}, hasReachedMaxProducts: ${_this.hasReachedMaxProducts}, createdSuccessful: ${_this.createdSuccessful}, deletedSuccessful: ${_this.deletedSuccessful}, isCreating: ${_this.isCreating}, error: ${_this.error}, search: ${_this.search}, products: ${_this.products}, product: ${_this.product}, categories: ${_this.categories}, selectedCategory: ${_this.selectedCategory}, createdProductCategoryId: ${_this.createdProductCategoryId}, pickedImages: ${_this.pickedImages}, uploadedImages: ${_this.uploadedImages}, sorting: ${_this.sorting})';
 }
 
 
@@ -52,7 +52,7 @@ abstract mixin class $ProductsStateCopyWith<$Res>  {
   factory $ProductsStateCopyWith(ProductsState value, $Res Function(ProductsState) _then) = _$ProductsStateCopyWithImpl;
 @useResult
 $Res call({
- bool isCategoriesLoading, bool isProductLoading, bool isShowProductLoader, bool hasReachedMaxProducts, bool createdSuccessful, bool isCreating, String? error, String? search, String? searchCategory, String? innerSearchCategory, List<ProductEntity> products, List<ProductEntity> relatedById, ProductEntity? product, List<CategoryEntity> categories, List<CategoryEntity> categorySearchResults, List<CategoryEntity> innerCategorySearchResults, String selectedCategoryId, String createdProductCategoryId, List<AppImageEntity>? pickedImages, List<String>? uploadedImages, List<AvailabilityFilterEntity> filters
+ bool isCategoriesLoading, bool isProductLoading, bool isShowProductLoader, bool hasReachedMaxProducts, bool createdSuccessful, bool deletedSuccessful, bool isCreating, String? error, String? search, List<ProductEntity> products, ProductEntity? product, List<CategoryEntity> categories, String? selectedCategory, String? createdProductCategoryId, List<AppImageEntity>? pickedImages, List<String>? uploadedImages, Sorting? sorting
 });
 
 
@@ -69,30 +69,26 @@ class _$ProductsStateCopyWithImpl<$Res>
 
 /// Create a copy of ProductsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? isCategoriesLoading = null,Object? isProductLoading = null,Object? isShowProductLoader = null,Object? hasReachedMaxProducts = null,Object? createdSuccessful = null,Object? isCreating = null,Object? error = freezed,Object? search = freezed,Object? searchCategory = freezed,Object? innerSearchCategory = freezed,Object? products = null,Object? relatedById = null,Object? product = freezed,Object? categories = null,Object? categorySearchResults = null,Object? innerCategorySearchResults = null,Object? selectedCategoryId = null,Object? createdProductCategoryId = null,Object? pickedImages = freezed,Object? uploadedImages = freezed,Object? filters = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? isCategoriesLoading = null,Object? isProductLoading = null,Object? isShowProductLoader = null,Object? hasReachedMaxProducts = null,Object? createdSuccessful = null,Object? deletedSuccessful = null,Object? isCreating = null,Object? error = freezed,Object? search = freezed,Object? products = null,Object? product = freezed,Object? categories = null,Object? selectedCategory = freezed,Object? createdProductCategoryId = freezed,Object? pickedImages = freezed,Object? uploadedImages = freezed,Object? sorting = freezed,}) {
   return _then(ProductsState(
 isCategoriesLoading: null == isCategoriesLoading ? _self.isCategoriesLoading : isCategoriesLoading // ignore: cast_nullable_to_non_nullable
 as bool,isProductLoading: null == isProductLoading ? _self.isProductLoading : isProductLoading // ignore: cast_nullable_to_non_nullable
 as bool,isShowProductLoader: null == isShowProductLoader ? _self.isShowProductLoader : isShowProductLoader // ignore: cast_nullable_to_non_nullable
 as bool,hasReachedMaxProducts: null == hasReachedMaxProducts ? _self.hasReachedMaxProducts : hasReachedMaxProducts // ignore: cast_nullable_to_non_nullable
 as bool,createdSuccessful: null == createdSuccessful ? _self.createdSuccessful : createdSuccessful // ignore: cast_nullable_to_non_nullable
+as bool,deletedSuccessful: null == deletedSuccessful ? _self.deletedSuccessful : deletedSuccessful // ignore: cast_nullable_to_non_nullable
 as bool,isCreating: null == isCreating ? _self.isCreating : isCreating // ignore: cast_nullable_to_non_nullable
 as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
 as String?,search: freezed == search ? _self.search : search // ignore: cast_nullable_to_non_nullable
-as String?,searchCategory: freezed == searchCategory ? _self.searchCategory : searchCategory // ignore: cast_nullable_to_non_nullable
-as String?,innerSearchCategory: freezed == innerSearchCategory ? _self.innerSearchCategory : innerSearchCategory // ignore: cast_nullable_to_non_nullable
 as String?,products: null == products ? _self.products : products // ignore: cast_nullable_to_non_nullable
-as List<ProductEntity>,relatedById: null == relatedById ? _self.relatedById : relatedById // ignore: cast_nullable_to_non_nullable
 as List<ProductEntity>,product: freezed == product ? _self.product : product // ignore: cast_nullable_to_non_nullable
 as ProductEntity?,categories: null == categories ? _self.categories : categories // ignore: cast_nullable_to_non_nullable
-as List<CategoryEntity>,categorySearchResults: null == categorySearchResults ? _self.categorySearchResults : categorySearchResults // ignore: cast_nullable_to_non_nullable
-as List<CategoryEntity>,innerCategorySearchResults: null == innerCategorySearchResults ? _self.innerCategorySearchResults : innerCategorySearchResults // ignore: cast_nullable_to_non_nullable
-as List<CategoryEntity>,selectedCategoryId: null == selectedCategoryId ? _self.selectedCategoryId : selectedCategoryId // ignore: cast_nullable_to_non_nullable
-as String,createdProductCategoryId: null == createdProductCategoryId ? _self.createdProductCategoryId : createdProductCategoryId // ignore: cast_nullable_to_non_nullable
-as String,pickedImages: freezed == pickedImages ? _self.pickedImages : pickedImages // ignore: cast_nullable_to_non_nullable
+as List<CategoryEntity>,selectedCategory: freezed == selectedCategory ? _self.selectedCategory : selectedCategory // ignore: cast_nullable_to_non_nullable
+as String?,createdProductCategoryId: freezed == createdProductCategoryId ? _self.createdProductCategoryId : createdProductCategoryId // ignore: cast_nullable_to_non_nullable
+as String?,pickedImages: freezed == pickedImages ? _self.pickedImages : pickedImages // ignore: cast_nullable_to_non_nullable
 as List<AppImageEntity>?,uploadedImages: freezed == uploadedImages ? _self.uploadedImages : uploadedImages // ignore: cast_nullable_to_non_nullable
-as List<String>?,filters: null == filters ? _self.filters : filters // ignore: cast_nullable_to_non_nullable
-as List<AvailabilityFilterEntity>,
+as List<String>?,sorting: freezed == sorting ? _self.sorting : sorting // ignore: cast_nullable_to_non_nullable
+as Sorting?,
   ));
 }
 
@@ -177,10 +173,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isCategoriesLoading,  bool isProductLoading,  bool isShowProductLoader,  bool hasReachedMaxProducts,  bool createdSuccessful,  bool isCreating,  String? error,  String? search,  String? searchCategory,  String? innerSearchCategory,  List<ProductEntity> products,  List<ProductEntity> relatedById,  ProductEntity? product,  List<CategoryEntity> categories,  List<CategoryEntity> categorySearchResults,  List<CategoryEntity> innerCategorySearchResults,  String selectedCategoryId,  String createdProductCategoryId,  List<AppImageEntity>? pickedImages,  List<String>? uploadedImages,  List<AvailabilityFilterEntity> filters)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isCategoriesLoading,  bool isProductLoading,  bool isShowProductLoader,  bool hasReachedMaxProducts,  bool createdSuccessful,  bool deletedSuccessful,  bool isCreating,  String? error,  String? search,  List<ProductEntity> products,  ProductEntity? product,  List<CategoryEntity> categories,  String? selectedCategory,  String? createdProductCategoryId,  List<AppImageEntity>? pickedImages,  List<String>? uploadedImages,  Sorting? sorting)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProductsState() when $default != null:
-return $default(_that.isCategoriesLoading,_that.isProductLoading,_that.isShowProductLoader,_that.hasReachedMaxProducts,_that.createdSuccessful,_that.isCreating,_that.error,_that.search,_that.searchCategory,_that.innerSearchCategory,_that.products,_that.relatedById,_that.product,_that.categories,_that.categorySearchResults,_that.innerCategorySearchResults,_that.selectedCategoryId,_that.createdProductCategoryId,_that.pickedImages,_that.uploadedImages,_that.filters);case _:
+return $default(_that.isCategoriesLoading,_that.isProductLoading,_that.isShowProductLoader,_that.hasReachedMaxProducts,_that.createdSuccessful,_that.deletedSuccessful,_that.isCreating,_that.error,_that.search,_that.products,_that.product,_that.categories,_that.selectedCategory,_that.createdProductCategoryId,_that.pickedImages,_that.uploadedImages,_that.sorting);case _:
   return orElse();
 
 }
@@ -198,10 +194,10 @@ return $default(_that.isCategoriesLoading,_that.isProductLoading,_that.isShowPro
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isCategoriesLoading,  bool isProductLoading,  bool isShowProductLoader,  bool hasReachedMaxProducts,  bool createdSuccessful,  bool isCreating,  String? error,  String? search,  String? searchCategory,  String? innerSearchCategory,  List<ProductEntity> products,  List<ProductEntity> relatedById,  ProductEntity? product,  List<CategoryEntity> categories,  List<CategoryEntity> categorySearchResults,  List<CategoryEntity> innerCategorySearchResults,  String selectedCategoryId,  String createdProductCategoryId,  List<AppImageEntity>? pickedImages,  List<String>? uploadedImages,  List<AvailabilityFilterEntity> filters)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isCategoriesLoading,  bool isProductLoading,  bool isShowProductLoader,  bool hasReachedMaxProducts,  bool createdSuccessful,  bool deletedSuccessful,  bool isCreating,  String? error,  String? search,  List<ProductEntity> products,  ProductEntity? product,  List<CategoryEntity> categories,  String? selectedCategory,  String? createdProductCategoryId,  List<AppImageEntity>? pickedImages,  List<String>? uploadedImages,  Sorting? sorting)  $default,) {final _that = this;
 switch (_that) {
 case _ProductsState():
-return $default(_that.isCategoriesLoading,_that.isProductLoading,_that.isShowProductLoader,_that.hasReachedMaxProducts,_that.createdSuccessful,_that.isCreating,_that.error,_that.search,_that.searchCategory,_that.innerSearchCategory,_that.products,_that.relatedById,_that.product,_that.categories,_that.categorySearchResults,_that.innerCategorySearchResults,_that.selectedCategoryId,_that.createdProductCategoryId,_that.pickedImages,_that.uploadedImages,_that.filters);case _:
+return $default(_that.isCategoriesLoading,_that.isProductLoading,_that.isShowProductLoader,_that.hasReachedMaxProducts,_that.createdSuccessful,_that.deletedSuccessful,_that.isCreating,_that.error,_that.search,_that.products,_that.product,_that.categories,_that.selectedCategory,_that.createdProductCategoryId,_that.pickedImages,_that.uploadedImages,_that.sorting);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -218,10 +214,10 @@ return $default(_that.isCategoriesLoading,_that.isProductLoading,_that.isShowPro
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isCategoriesLoading,  bool isProductLoading,  bool isShowProductLoader,  bool hasReachedMaxProducts,  bool createdSuccessful,  bool isCreating,  String? error,  String? search,  String? searchCategory,  String? innerSearchCategory,  List<ProductEntity> products,  List<ProductEntity> relatedById,  ProductEntity? product,  List<CategoryEntity> categories,  List<CategoryEntity> categorySearchResults,  List<CategoryEntity> innerCategorySearchResults,  String selectedCategoryId,  String createdProductCategoryId,  List<AppImageEntity>? pickedImages,  List<String>? uploadedImages,  List<AvailabilityFilterEntity> filters)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isCategoriesLoading,  bool isProductLoading,  bool isShowProductLoader,  bool hasReachedMaxProducts,  bool createdSuccessful,  bool deletedSuccessful,  bool isCreating,  String? error,  String? search,  List<ProductEntity> products,  ProductEntity? product,  List<CategoryEntity> categories,  String? selectedCategory,  String? createdProductCategoryId,  List<AppImageEntity>? pickedImages,  List<String>? uploadedImages,  Sorting? sorting)?  $default,) {final _that = this;
 switch (_that) {
 case _ProductsState() when $default != null:
-return $default(_that.isCategoriesLoading,_that.isProductLoading,_that.isShowProductLoader,_that.hasReachedMaxProducts,_that.createdSuccessful,_that.isCreating,_that.error,_that.search,_that.searchCategory,_that.innerSearchCategory,_that.products,_that.relatedById,_that.product,_that.categories,_that.categorySearchResults,_that.innerCategorySearchResults,_that.selectedCategoryId,_that.createdProductCategoryId,_that.pickedImages,_that.uploadedImages,_that.filters);case _:
+return $default(_that.isCategoriesLoading,_that.isProductLoading,_that.isShowProductLoader,_that.hasReachedMaxProducts,_that.createdSuccessful,_that.deletedSuccessful,_that.isCreating,_that.error,_that.search,_that.products,_that.product,_that.categories,_that.selectedCategory,_that.createdProductCategoryId,_that.pickedImages,_that.uploadedImages,_that.sorting);case _:
   return null;
 
 }
@@ -233,7 +229,7 @@ return $default(_that.isCategoriesLoading,_that.isProductLoading,_that.isShowPro
 
 
 class _ProductsState implements ProductsState {
-  const _ProductsState({this.isCategoriesLoading = false, this.isProductLoading = false, this.isShowProductLoader = false, this.hasReachedMaxProducts = false, this.createdSuccessful = false, this.isCreating = false, this.error, this.search, this.searchCategory, this.innerSearchCategory,  List<ProductEntity> products = const [],  List<ProductEntity> relatedById = const [], this.product,  List<CategoryEntity> categories = const [],  List<CategoryEntity> categorySearchResults = const [],  List<CategoryEntity> innerCategorySearchResults = const [], this.selectedCategoryId = '', this.createdProductCategoryId = '',  List<AppImageEntity>? pickedImages,  List<String>? uploadedImages,  List<AvailabilityFilterEntity> filters = const []}): _products = products,_relatedById = relatedById,_categories = categories,_categorySearchResults = categorySearchResults,_innerCategorySearchResults = innerCategorySearchResults,_pickedImages = pickedImages,_uploadedImages = uploadedImages,_filters = filters;
+  const _ProductsState({this.isCategoriesLoading = false, this.isProductLoading = false, this.isShowProductLoader = false, this.hasReachedMaxProducts = false, this.createdSuccessful = false, this.deletedSuccessful = false, this.isCreating = false, this.error, this.search,  List<ProductEntity> products = const [], this.product,  List<CategoryEntity> categories = const [], this.selectedCategory, this.createdProductCategoryId,  List<AppImageEntity>? pickedImages,  List<String>? uploadedImages, this.sorting}): _products = products,_categories = categories,_pickedImages = pickedImages,_uploadedImages = uploadedImages;
   
 
 @override@JsonKey() final  bool isCategoriesLoading;
@@ -242,23 +238,15 @@ class _ProductsState implements ProductsState {
 @override@JsonKey() final  bool isShowProductLoader;
 @override@JsonKey() final  bool hasReachedMaxProducts;
 @override@JsonKey() final  bool createdSuccessful;
+@override@JsonKey() final  bool deletedSuccessful;
 @override@JsonKey() final  bool isCreating;
 @override final  String? error;
 @override final  String? search;
-@override final  String? searchCategory;
-@override final  String? innerSearchCategory;
  final  List<ProductEntity> _products;
 @override@JsonKey() List<ProductEntity> get products {
   if (_products is EqualUnmodifiableListView) return _products;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_products);
-}
-
- final  List<ProductEntity> _relatedById;
-@override@JsonKey() List<ProductEntity> get relatedById {
-  if (_relatedById is EqualUnmodifiableListView) return _relatedById;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_relatedById);
 }
 
 @override final  ProductEntity? product;
@@ -269,22 +257,8 @@ class _ProductsState implements ProductsState {
   return EqualUnmodifiableListView(_categories);
 }
 
- final  List<CategoryEntity> _categorySearchResults;
-@override@JsonKey() List<CategoryEntity> get categorySearchResults {
-  if (_categorySearchResults is EqualUnmodifiableListView) return _categorySearchResults;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_categorySearchResults);
-}
-
- final  List<CategoryEntity> _innerCategorySearchResults;
-@override@JsonKey() List<CategoryEntity> get innerCategorySearchResults {
-  if (_innerCategorySearchResults is EqualUnmodifiableListView) return _innerCategorySearchResults;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_innerCategorySearchResults);
-}
-
-@override@JsonKey() final  String selectedCategoryId;
-@override@JsonKey() final  String createdProductCategoryId;
+@override final  String? selectedCategory;
+@override final  String? createdProductCategoryId;
  final  List<AppImageEntity>? _pickedImages;
 @override List<AppImageEntity>? get pickedImages {
   final value = _pickedImages;
@@ -303,13 +277,7 @@ class _ProductsState implements ProductsState {
   return EqualUnmodifiableListView(value);
 }
 
- final  List<AvailabilityFilterEntity> _filters;
-@override@JsonKey() List<AvailabilityFilterEntity> get filters {
-  if (_filters is EqualUnmodifiableListView) return _filters;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_filters);
-}
-
+@override final  Sorting? sorting;
 
 /// Create a copy of ProductsState
 /// with the given fields replaced by the non-null parameter values.
@@ -321,18 +289,18 @@ _$ProductsStateCopyWith<_ProductsState> get copyWith => __$ProductsStateCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductsState&&(identical(other.isCategoriesLoading, isCategoriesLoading) || other.isCategoriesLoading == isCategoriesLoading)&&(identical(other.isProductLoading, isProductLoading) || other.isProductLoading == isProductLoading)&&(identical(other.isShowProductLoader, isShowProductLoader) || other.isShowProductLoader == isShowProductLoader)&&(identical(other.hasReachedMaxProducts, hasReachedMaxProducts) || other.hasReachedMaxProducts == hasReachedMaxProducts)&&(identical(other.createdSuccessful, createdSuccessful) || other.createdSuccessful == createdSuccessful)&&(identical(other.isCreating, isCreating) || other.isCreating == isCreating)&&(identical(other.error, error) || other.error == error)&&(identical(other.search, search) || other.search == search)&&(identical(other.searchCategory, searchCategory) || other.searchCategory == searchCategory)&&(identical(other.innerSearchCategory, innerSearchCategory) || other.innerSearchCategory == innerSearchCategory)&&const DeepCollectionEquality().equals(other.products, _products)&&const DeepCollectionEquality().equals(other.relatedById, _relatedById)&&(identical(other.product, product) || other.product == product)&&const DeepCollectionEquality().equals(other.categories, _categories)&&const DeepCollectionEquality().equals(other.categorySearchResults, _categorySearchResults)&&const DeepCollectionEquality().equals(other.innerCategorySearchResults, _innerCategorySearchResults)&&(identical(other.selectedCategoryId, selectedCategoryId) || other.selectedCategoryId == selectedCategoryId)&&(identical(other.createdProductCategoryId, createdProductCategoryId) || other.createdProductCategoryId == createdProductCategoryId)&&const DeepCollectionEquality().equals(other.pickedImages, _pickedImages)&&const DeepCollectionEquality().equals(other.uploadedImages, _uploadedImages)&&const DeepCollectionEquality().equals(other.filters, _filters));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductsState&&(identical(other.isCategoriesLoading, isCategoriesLoading) || other.isCategoriesLoading == isCategoriesLoading)&&(identical(other.isProductLoading, isProductLoading) || other.isProductLoading == isProductLoading)&&(identical(other.isShowProductLoader, isShowProductLoader) || other.isShowProductLoader == isShowProductLoader)&&(identical(other.hasReachedMaxProducts, hasReachedMaxProducts) || other.hasReachedMaxProducts == hasReachedMaxProducts)&&(identical(other.createdSuccessful, createdSuccessful) || other.createdSuccessful == createdSuccessful)&&(identical(other.deletedSuccessful, deletedSuccessful) || other.deletedSuccessful == deletedSuccessful)&&(identical(other.isCreating, isCreating) || other.isCreating == isCreating)&&(identical(other.error, error) || other.error == error)&&(identical(other.search, search) || other.search == search)&&const DeepCollectionEquality().equals(other.products, _products)&&(identical(other.product, product) || other.product == product)&&const DeepCollectionEquality().equals(other.categories, _categories)&&(identical(other.selectedCategory, selectedCategory) || other.selectedCategory == selectedCategory)&&(identical(other.createdProductCategoryId, createdProductCategoryId) || other.createdProductCategoryId == createdProductCategoryId)&&const DeepCollectionEquality().equals(other.pickedImages, _pickedImages)&&const DeepCollectionEquality().equals(other.uploadedImages, _uploadedImages)&&(identical(other.sorting, sorting) || other.sorting == sorting));
 }
 
 
 @override
 int get hashCode {
-    return Object.hashAll([runtimeType,isCategoriesLoading,isProductLoading,isShowProductLoader,hasReachedMaxProducts,createdSuccessful,isCreating,error,search,searchCategory,innerSearchCategory,const DeepCollectionEquality().hash(_products),const DeepCollectionEquality().hash(_relatedById),product,const DeepCollectionEquality().hash(_categories),const DeepCollectionEquality().hash(_categorySearchResults),const DeepCollectionEquality().hash(_innerCategorySearchResults),selectedCategoryId,createdProductCategoryId,const DeepCollectionEquality().hash(_pickedImages),const DeepCollectionEquality().hash(_uploadedImages),const DeepCollectionEquality().hash(_filters)]);
+    return Object.hash(runtimeType,isCategoriesLoading,isProductLoading,isShowProductLoader,hasReachedMaxProducts,createdSuccessful,deletedSuccessful,isCreating,error,search,const DeepCollectionEquality().hash(_products),product,const DeepCollectionEquality().hash(_categories),selectedCategory,createdProductCategoryId,const DeepCollectionEquality().hash(_pickedImages),const DeepCollectionEquality().hash(_uploadedImages),sorting);
 }
 
 @override
 String toString() {
-    return 'ProductsState(isCategoriesLoading: $isCategoriesLoading, isProductLoading: $isProductLoading, isShowProductLoader: $isShowProductLoader, hasReachedMaxProducts: $hasReachedMaxProducts, createdSuccessful: $createdSuccessful, isCreating: $isCreating, error: $error, search: $search, searchCategory: $searchCategory, innerSearchCategory: $innerSearchCategory, products: $products, relatedById: $relatedById, product: $product, categories: $categories, categorySearchResults: $categorySearchResults, innerCategorySearchResults: $innerCategorySearchResults, selectedCategoryId: $selectedCategoryId, createdProductCategoryId: $createdProductCategoryId, pickedImages: $pickedImages, uploadedImages: $uploadedImages, filters: $filters)';
+    return 'ProductsState(isCategoriesLoading: $isCategoriesLoading, isProductLoading: $isProductLoading, isShowProductLoader: $isShowProductLoader, hasReachedMaxProducts: $hasReachedMaxProducts, createdSuccessful: $createdSuccessful, deletedSuccessful: $deletedSuccessful, isCreating: $isCreating, error: $error, search: $search, products: $products, product: $product, categories: $categories, selectedCategory: $selectedCategory, createdProductCategoryId: $createdProductCategoryId, pickedImages: $pickedImages, uploadedImages: $uploadedImages, sorting: $sorting)';
 }
 
 
@@ -343,7 +311,7 @@ abstract mixin class _$ProductsStateCopyWith<$Res> implements $ProductsStateCopy
   factory _$ProductsStateCopyWith(_ProductsState value, $Res Function(_ProductsState) _then) = __$ProductsStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool isCategoriesLoading, bool isProductLoading, bool isShowProductLoader, bool hasReachedMaxProducts, bool createdSuccessful, bool isCreating, String? error, String? search, String? searchCategory, String? innerSearchCategory, List<ProductEntity> products, List<ProductEntity> relatedById, ProductEntity? product, List<CategoryEntity> categories, List<CategoryEntity> categorySearchResults, List<CategoryEntity> innerCategorySearchResults, String selectedCategoryId, String createdProductCategoryId, List<AppImageEntity>? pickedImages, List<String>? uploadedImages, List<AvailabilityFilterEntity> filters
+ bool isCategoriesLoading, bool isProductLoading, bool isShowProductLoader, bool hasReachedMaxProducts, bool createdSuccessful, bool deletedSuccessful, bool isCreating, String? error, String? search, List<ProductEntity> products, ProductEntity? product, List<CategoryEntity> categories, String? selectedCategory, String? createdProductCategoryId, List<AppImageEntity>? pickedImages, List<String>? uploadedImages, Sorting? sorting
 });
 
 
@@ -360,30 +328,26 @@ class __$ProductsStateCopyWithImpl<$Res>
 
 /// Create a copy of ProductsState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? isCategoriesLoading = null,Object? isProductLoading = null,Object? isShowProductLoader = null,Object? hasReachedMaxProducts = null,Object? createdSuccessful = null,Object? isCreating = null,Object? error = freezed,Object? search = freezed,Object? searchCategory = freezed,Object? innerSearchCategory = freezed,Object? products = null,Object? relatedById = null,Object? product = freezed,Object? categories = null,Object? categorySearchResults = null,Object? innerCategorySearchResults = null,Object? selectedCategoryId = null,Object? createdProductCategoryId = null,Object? pickedImages = freezed,Object? uploadedImages = freezed,Object? filters = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? isCategoriesLoading = null,Object? isProductLoading = null,Object? isShowProductLoader = null,Object? hasReachedMaxProducts = null,Object? createdSuccessful = null,Object? deletedSuccessful = null,Object? isCreating = null,Object? error = freezed,Object? search = freezed,Object? products = null,Object? product = freezed,Object? categories = null,Object? selectedCategory = freezed,Object? createdProductCategoryId = freezed,Object? pickedImages = freezed,Object? uploadedImages = freezed,Object? sorting = freezed,}) {
   return _then(_ProductsState(
 isCategoriesLoading: null == isCategoriesLoading ? _self.isCategoriesLoading : isCategoriesLoading // ignore: cast_nullable_to_non_nullable
 as bool,isProductLoading: null == isProductLoading ? _self.isProductLoading : isProductLoading // ignore: cast_nullable_to_non_nullable
 as bool,isShowProductLoader: null == isShowProductLoader ? _self.isShowProductLoader : isShowProductLoader // ignore: cast_nullable_to_non_nullable
 as bool,hasReachedMaxProducts: null == hasReachedMaxProducts ? _self.hasReachedMaxProducts : hasReachedMaxProducts // ignore: cast_nullable_to_non_nullable
 as bool,createdSuccessful: null == createdSuccessful ? _self.createdSuccessful : createdSuccessful // ignore: cast_nullable_to_non_nullable
+as bool,deletedSuccessful: null == deletedSuccessful ? _self.deletedSuccessful : deletedSuccessful // ignore: cast_nullable_to_non_nullable
 as bool,isCreating: null == isCreating ? _self.isCreating : isCreating // ignore: cast_nullable_to_non_nullable
 as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
 as String?,search: freezed == search ? _self.search : search // ignore: cast_nullable_to_non_nullable
-as String?,searchCategory: freezed == searchCategory ? _self.searchCategory : searchCategory // ignore: cast_nullable_to_non_nullable
-as String?,innerSearchCategory: freezed == innerSearchCategory ? _self.innerSearchCategory : innerSearchCategory // ignore: cast_nullable_to_non_nullable
 as String?,products: null == products ? _self._products : products // ignore: cast_nullable_to_non_nullable
-as List<ProductEntity>,relatedById: null == relatedById ? _self._relatedById : relatedById // ignore: cast_nullable_to_non_nullable
 as List<ProductEntity>,product: freezed == product ? _self.product : product // ignore: cast_nullable_to_non_nullable
 as ProductEntity?,categories: null == categories ? _self._categories : categories // ignore: cast_nullable_to_non_nullable
-as List<CategoryEntity>,categorySearchResults: null == categorySearchResults ? _self._categorySearchResults : categorySearchResults // ignore: cast_nullable_to_non_nullable
-as List<CategoryEntity>,innerCategorySearchResults: null == innerCategorySearchResults ? _self._innerCategorySearchResults : innerCategorySearchResults // ignore: cast_nullable_to_non_nullable
-as List<CategoryEntity>,selectedCategoryId: null == selectedCategoryId ? _self.selectedCategoryId : selectedCategoryId // ignore: cast_nullable_to_non_nullable
-as String,createdProductCategoryId: null == createdProductCategoryId ? _self.createdProductCategoryId : createdProductCategoryId // ignore: cast_nullable_to_non_nullable
-as String,pickedImages: freezed == pickedImages ? _self._pickedImages : pickedImages // ignore: cast_nullable_to_non_nullable
+as List<CategoryEntity>,selectedCategory: freezed == selectedCategory ? _self.selectedCategory : selectedCategory // ignore: cast_nullable_to_non_nullable
+as String?,createdProductCategoryId: freezed == createdProductCategoryId ? _self.createdProductCategoryId : createdProductCategoryId // ignore: cast_nullable_to_non_nullable
+as String?,pickedImages: freezed == pickedImages ? _self._pickedImages : pickedImages // ignore: cast_nullable_to_non_nullable
 as List<AppImageEntity>?,uploadedImages: freezed == uploadedImages ? _self._uploadedImages : uploadedImages // ignore: cast_nullable_to_non_nullable
-as List<String>?,filters: null == filters ? _self._filters : filters // ignore: cast_nullable_to_non_nullable
-as List<AvailabilityFilterEntity>,
+as List<String>?,sorting: freezed == sorting ? _self.sorting : sorting // ignore: cast_nullable_to_non_nullable
+as Sorting?,
   ));
 }
 

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$LoginEvent {
 
- String get email; String get password;
+ String get username; String get password;
 /// Create a copy of LoginEvent
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $LoginEventCopyWith<LoginEvent> get copyWith => _$LoginEventCopyWithImpl<LoginEv
 @override
 bool operator ==(Object other) {
   final _this = this as LoginEvent;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoginEvent&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.password, _this.password) || other.password == _this.password));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoginEvent&&(identical(other.username, _this.username) || other.username == _this.username)&&(identical(other.password, _this.password) || other.password == _this.password));
 }
 
 
 @override
 int get hashCode {
   final _this = this as LoginEvent;
-  return Object.hash(runtimeType,_this.email,_this.password);
+  return Object.hash(runtimeType,_this.username,_this.password);
 }
 
 @override
 String toString() {
   final _this = this as LoginEvent;
-  return 'LoginEvent(email: ${_this.email}, password: ${_this.password})';
+  return 'LoginEvent(username: ${_this.username}, password: ${_this.password})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $LoginEventCopyWith<$Res>  {
   factory $LoginEventCopyWith(LoginEvent value, $Res Function(LoginEvent) _then) = _$LoginEventCopyWithImpl;
 @useResult
 $Res call({
- String email, String password
+ String username, String password
 });
 
 
@@ -68,9 +68,9 @@ class _$LoginEventCopyWithImpl<$Res>
 
 /// Create a copy of LoginEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? email = null,Object? password = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? username = null,Object? password = null,}) {
   return _then(LoginEvent.loginRequested(
-email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String,password: null == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -157,10 +157,10 @@ return loginRequested(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String email,  String password)?  loginRequested,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String username,  String password)?  loginRequested,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case LoginRequested() when loginRequested != null:
-return loginRequested(_that.email,_that.password);case _:
+return loginRequested(_that.username,_that.password);case _:
   return orElse();
 
 }
@@ -178,10 +178,10 @@ return loginRequested(_that.email,_that.password);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String email,  String password)  loginRequested,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String username,  String password)  loginRequested,}) {final _that = this;
 switch (_that) {
 case LoginRequested():
-return loginRequested(_that.email,_that.password);case _:
+return loginRequested(_that.username,_that.password);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -198,10 +198,10 @@ return loginRequested(_that.email,_that.password);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String email,  String password)?  loginRequested,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String username,  String password)?  loginRequested,}) {final _that = this;
 switch (_that) {
 case LoginRequested() when loginRequested != null:
-return loginRequested(_that.email,_that.password);case _:
+return loginRequested(_that.username,_that.password);case _:
   return null;
 
 }
@@ -213,10 +213,10 @@ return loginRequested(_that.email,_that.password);case _:
 
 
 class LoginRequested implements LoginEvent {
-  const LoginRequested({required this.email, required this.password});
+  const LoginRequested({required this.username, required this.password});
   
 
-@override final  String email;
+@override final  String username;
 @override final  String password;
 
 /// Create a copy of LoginEvent
@@ -229,18 +229,18 @@ $LoginRequestedCopyWith<LoginRequested> get copyWith => _$LoginRequestedCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is LoginRequested&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is LoginRequested&&(identical(other.username, username) || other.username == username)&&(identical(other.password, password) || other.password == password));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,email,password);
+    return Object.hash(runtimeType,username,password);
 }
 
 @override
 String toString() {
-    return 'LoginEvent.loginRequested(email: $email, password: $password)';
+    return 'LoginEvent.loginRequested(username: $username, password: $password)';
 }
 
 
@@ -251,7 +251,7 @@ abstract mixin class $LoginRequestedCopyWith<$Res> implements $LoginEventCopyWit
   factory $LoginRequestedCopyWith(LoginRequested value, $Res Function(LoginRequested) _then) = _$LoginRequestedCopyWithImpl;
 @override @useResult
 $Res call({
- String email, String password
+ String username, String password
 });
 
 
@@ -268,9 +268,9 @@ class _$LoginRequestedCopyWithImpl<$Res>
 
 /// Create a copy of LoginEvent
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? email = null,Object? password = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? username = null,Object? password = null,}) {
   return _then(LoginRequested(
-email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String,password: null == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
 as String,
   ));

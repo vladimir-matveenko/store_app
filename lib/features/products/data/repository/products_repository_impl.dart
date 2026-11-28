@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
+import 'package:store_app/app/constants/app_enums.dart';
 import 'package:store_app/core/error/failure.dart';
 import 'package:store_app/core/error/mapper.dart';
 import 'package:store_app/features/products/data/data_sources/products_remote_data_source.dart';
@@ -23,17 +24,15 @@ class ProductsRepositoryImpl implements ProductsRepository {
   Future<Either<Failure, List<ProductEntity>>> fetchProducts({
     String? categoryId,
     String? search,
-    int? priceMin,
-    int? priceMax,
+    Sorting? sorting,
     int? offset,
     int? limit,
   }) async {
     try {
       final products = await productsRemoteDataSource.fetchProducts(
-        categoryId: categoryId,
+        category: categoryId,
         search: search,
-        priceMin: priceMin,
-        priceMax: priceMax,
+        sorting: sorting,
         offset: offset,
         limit: limit,
       );
@@ -59,19 +58,6 @@ class ProductsRepositoryImpl implements ProductsRepository {
     try {
       final categories = await productsRemoteDataSource.fetchCategories();
       final list = categories?.map((e) => e.toEntity()).toList() ?? [];
-      return Right(list);
-    } catch (e) {
-      return Left(mapExceptionToFailure(e));
-    }
-  }
-
-  @override
-  Future<Either<Failure, List<ProductEntity>>> fetchRelatedById({
-    String? id,
-  }) async {
-    try {
-      final products = await productsRemoteDataSource.fetchRelatedById(id: id);
-      final list = products?.map((e) => e.toEntity()).toList() ?? [];
       return Right(list);
     } catch (e) {
       return Left(mapExceptionToFailure(e));
@@ -120,38 +106,6 @@ class ProductsRepositoryImpl implements ProductsRepository {
       );
       if (result != null) {
         return Right(result.toEntity());
-      } else {
-        return Left(ServerFailure());
-      }
-    } catch (e) {
-      return Left(mapExceptionToFailure(e));
-    }
-  }
-
-  @override
-  Future<Either<Failure, CategoryEntity>> createCategory({
-    required CategoryModel category,
-  }) async {
-    try {
-      final result = await productsRemoteDataSource.createCategory(
-        category: category,
-      );
-      if (result != null) {
-        return Right(result.toEntity());
-      } else {
-        return Left(ServerFailure());
-      }
-    } catch (e) {
-      return Left(mapExceptionToFailure(e));
-    }
-  }
-
-  @override
-  Future<Either<Failure, bool>> deleteCategory({required int id}) async {
-    try {
-      final result = await productsRemoteDataSource.deleteCategory(id: id);
-      if (result) {
-        return const Right(true);
       } else {
         return Left(ServerFailure());
       }

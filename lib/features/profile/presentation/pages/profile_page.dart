@@ -55,7 +55,7 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   void _handleUserLoaded(ProfileState state) {
-    final avatar = state.user?.avatar ?? '';
+    final avatar = state.user?.image ?? '';
 
     if (state.user == null || _imageReady || _imageInProgress) {
       return;
@@ -88,11 +88,11 @@ class _ProfilePageState extends State<ProfilePage> {
       },
       builder: (context, state) {
         final user = state.user;
-        final avatar = user?.avatar ?? '';
-        final name = user?.name ?? '';
+        final avatar = user?.image ?? '';
+        final name = user?.username ?? '';
 
-        final firstName = AppUtils.getFirstName(name);
-        final lastName = AppUtils.getLastName(name);
+        final firstName = user?.firstName ?? '';
+        final lastName = user?.lastName ?? '';
 
         final isLoading = state.isLoading || !_imageReady;
 
@@ -130,7 +130,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 ),
                 onPressed: () {
                   final isTestUser =
-                      state.user!.email == AppStrings.testUserEmail &&
+                      state.user!.email == AppStrings.testUserName &&
                       state.user!.password == AppStrings.testUserPassword;
                   if (isTestUser) {
                     AppDialog.show(

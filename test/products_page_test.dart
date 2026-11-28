@@ -4,20 +4,24 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:store_app/core/presentation/widgets/no_items_widget.dart';
-import 'package:store_app/features/products/domain/entity/category_entity.dart';
 import 'package:store_app/features/products/domain/entity/product_entity.dart';
 import 'package:store_app/features/products/presentation/bloc/products_bloc.dart';
 import 'package:store_app/features/products/presentation/bloc/products_event.dart';
 import 'package:store_app/features/products/presentation/bloc/products_state.dart';
 import 'package:store_app/features/products/presentation/pages/products_page.dart';
-import 'package:store_app/features/products/presentation/widgets/filter_modal.dart';
+import 'package:store_app/features/products/presentation/widgets/sorting_selector.dart';
 
 class FakeProductsEvent extends Fake implements ProductsEvent {}
 
 class MockProductsBloc extends Mock implements ProductsBloc {}
 
-void main() {
+void main() async {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  SharedPreferences.setMockInitialValues({});
+  await EasyLocalization.ensureInitialized();
+
   setUpAll(() async {
     registerFallbackValue(FakeProductsEvent());
     await initializeDateFormatting('en', null);
@@ -41,100 +45,30 @@ void main() {
     mockProductsBloc.close();
   });
 
-  testWidgets('ProductsPage displays product information when loaded', (
-    WidgetTester tester,
-  ) async {
-    final testProduct = ProductEntity(
-      id: '1',
-      title: 'Test Product',
-      slug: 'test-product',
-      price: 20,
-      description: 'This is a test product description.',
-      category: const CategoryEntity(
-        id: 'cat1',
-        name: 'Test Category',
-        slug: 'test-category',
-        image: 'category_image.jpg',
-      ),
-      images: const ['image1.jpg', 'image2.jpg'],
-      updatedAt: DateTime(2024, 1, 1),
-    );
+  group('ProductsPage Tests', () {
+    testWidgets('ProductsPage displays product information when loaded', (
+      WidgetTester tester,
+    ) async {
+      final testProduct = ProductEntity(
+        id: '1',
+        title: 'Test Product',
+        slug: 'test-product',
+        price: 20.0,
+        description: 'This is a test product description.',
+        category: 'Test Category',
+        images: const ['image1.jpg', 'image2.jpg'],
+        updatedAt: DateTime(2024, 1, 1),
+      );
 
-    // Set up the state to return the loaded product
-    // Provide product via products list
-    when(() => mockProductsBloc.state).thenReturn(
-      ProductsState(products: [testProduct], isProductLoading: false),
-    );
-    // Make the bloc emit the state when listened to
-    when(() => mockProductsBloc.stream).thenAnswer(
-      (_) => Stream.value(
+      // Set up the state to return the loaded product
+      // Provide product via products list
+      when(() => mockProductsBloc.state).thenReturn(
         ProductsState(products: [testProduct], isProductLoading: false),
-      ),
-    );
-
-    await tester.pumpWidget(
-      EasyLocalization(
-        supportedLocales: const [Locale('en'), Locale('ru')],
-        path: 'assets/translations',
-        fallbackLocale: const Locale('en'),
-        startLocale: const Locale('en'),
-        saveLocale: false,
-        useOnlyLangCode: true,
-        child: BlocProvider<ProductsBloc>.value(
-          value: mockProductsBloc,
-          child: const MaterialApp(home: ProductsPage()),
-        ),
-      ),
-    );
-
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
-
-    // Verify title and price are displayed (description not shown in grid item)
-    expect(find.text('Test Product'), findsOneWidget);
-    expect(find.text('\$20'), findsOneWidget);
-  });
-
-  testWidgets('ProductsPage shows loading indicator when product is loading', (
-    WidgetTester tester,
-  ) async {
-    // Use isLoading to trigger full page loader
-    when(() => mockProductsBloc.state)
-        .thenReturn(const ProductsState(isProductLoading: true));
-    when(() => mockProductsBloc.stream).thenAnswer(
-      (_) => Stream.value(const ProductsState(isProductLoading: true)),
-    );
-
-    await tester.pumpWidget(
-      EasyLocalization(
-        supportedLocales: const [Locale('en'), Locale('ru')],
-        path: 'assets/translations',
-        fallbackLocale: const Locale('en'),
-        startLocale: const Locale('en'),
-        saveLocale: false,
-        useOnlyLangCode: true,
-        child: BlocProvider<ProductsBloc>.value(
-          value: mockProductsBloc,
-          child: const MaterialApp(home: ProductsPage()),
-        ),
-      ),
-    );
-
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
-
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
-  });
-
-  testWidgets(
-    'ProductsPage displays empty state when no products are available',
-    (WidgetTester tester) async {
-      when(
-        () => mockProductsBloc.state,
-      ).thenReturn(const ProductsState(products: [], isProductLoading: false));
+      );
+      // Make the bloc emit the state when listened to
       when(() => mockProductsBloc.stream).thenAnswer(
         (_) => Stream.value(
-          const ProductsState(products: [], isProductLoading: false),
+          ProductsState(products: [testProduct], isProductLoading: false),
         ),
       );
 
@@ -146,9 +80,11 @@ void main() {
           startLocale: const Locale('en'),
           saveLocale: false,
           useOnlyLangCode: true,
-          child: BlocProvider<ProductsBloc>.value(
-            value: mockProductsBloc,
-            child: const MaterialApp(home: ProductsPage()),
+          child: MaterialApp(
+            home: BlocProvider<ProductsBloc>.value(
+              value: mockProductsBloc,
+              child: const Scaffold(body: ProductsPage()),
+            ),
           ),
         ),
       );
@@ -156,143 +92,182 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
 
-      expect(find.byType(NoItemsWidget), findsNWidgets(2));
-    },
-  );
+      // Verify title and price are displayed (description not shown in grid item)
+      expect(find.byType(SortingSelector), findsOneWidget);
+      expect(find.text('Test Product'), findsOneWidget);
+      expect(find.text('\$20.0'), findsOneWidget);
+    });
 
-  testWidgets('ProductsPage executes search when typing in search bar', (
-    WidgetTester tester,
-  ) async {
-    final testSearchQuery = 'test search';
-    when(() => mockProductsBloc.state)
-        .thenReturn(const ProductsState(products: [], isProductLoading: false));
-    when(() => mockProductsBloc.stream).thenAnswer(
-      (_) => Stream.value(
-        const ProductsState(products: [], isProductLoading: false),
-      ),
+    testWidgets(
+      'ProductsPage shows loading indicator when product is loading',
+      (WidgetTester tester) async {
+        // Use isLoading to trigger full page loader
+        when(() => mockProductsBloc.state)
+            .thenReturn(const ProductsState(isProductLoading: true));
+        when(() => mockProductsBloc.stream).thenAnswer(
+          (_) => Stream.value(const ProductsState(isProductLoading: true)),
+        );
+
+        await tester.pumpWidget(
+          EasyLocalization(
+            supportedLocales: const [Locale('en'), Locale('ru')],
+            path: 'assets/translations',
+            fallbackLocale: const Locale('en'),
+            startLocale: const Locale('en'),
+            saveLocale: false,
+            useOnlyLangCode: true,
+            child: MaterialApp(
+              home: BlocProvider<ProductsBloc>.value(
+                value: mockProductsBloc,
+                child: const Scaffold(body: ProductsPage()),
+              ),
+            ),
+          ),
+        );
+
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
+
+        expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      },
     );
-    when(() => mockProductsBloc.add(any())).thenAnswer((_) async {});
 
-    await tester.pumpWidget(
-      EasyLocalization(
-        supportedLocales: const [Locale('en'), Locale('ru')],
-        path: 'assets/translations',
-        fallbackLocale: const Locale('en'),
-        startLocale: const Locale('en'),
-        saveLocale: false,
-        useOnlyLangCode: true,
-        child: BlocProvider<ProductsBloc>.value(
-          value: mockProductsBloc,
-          child: const MaterialApp(home: ProductsPage()),
+    testWidgets(
+      'ProductsPage displays empty state when no products are available',
+      (WidgetTester tester) async {
+        when(() => mockProductsBloc.state).thenReturn(
+          const ProductsState(products: [], isProductLoading: false),
+        );
+        when(() => mockProductsBloc.stream).thenAnswer(
+          (_) => Stream.value(
+            const ProductsState(products: [], isProductLoading: false),
+          ),
+        );
+
+        await tester.pumpWidget(
+          EasyLocalization(
+            supportedLocales: const [Locale('en'), Locale('ru')],
+            path: 'assets/translations',
+            fallbackLocale: const Locale('en'),
+            startLocale: const Locale('en'),
+            saveLocale: false,
+            useOnlyLangCode: true,
+            child: MaterialApp(
+              home: BlocProvider<ProductsBloc>.value(
+                value: mockProductsBloc,
+                child: const Scaffold(body: ProductsPage()),
+              ),
+            ),
+          ),
+        );
+
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
+
+        expect(find.byType(NoItemsWidget), findsNWidgets(2));
+      },
+    );
+
+    testWidgets('ProductsPage executes search when typing in search bar', (
+      WidgetTester tester,
+    ) async {
+      final testSearchQuery = 'test search';
+      when(
+        () => mockProductsBloc.state,
+      ).thenReturn(const ProductsState(products: [], isProductLoading: false));
+      when(() => mockProductsBloc.stream).thenAnswer(
+        (_) => Stream.value(
+          const ProductsState(products: [], isProductLoading: false),
         ),
-      ),
-    );
+      );
+      when(() => mockProductsBloc.add(any())).thenAnswer((_) async {});
 
-    await tester.pump();
-    await tester.enterText(find.byType(TextField), testSearchQuery);
-    await tester.pump();
-
-    verify(
-      () =>
-          mockProductsBloc.add(ProductsSearchStarted(search: testSearchQuery)),
-    ).called(1);
-  });
-
-  testWidgets('ProductsPage opens filter modal when filter button is tapped', (
-    WidgetTester tester,
-  ) async {
-    when(() => mockProductsBloc.state)
-        .thenReturn(const ProductsState(filters: [], isProductLoading: false));
-    when(() => mockProductsBloc.stream).thenAnswer(
-      (_) => Stream.value(
-        const ProductsState(filters: [], isProductLoading: false),
-      ),
-    );
-    when(() => mockProductsBloc.add(any())).thenAnswer((_) async {});
-
-    await tester.pumpWidget(
-      EasyLocalization(
-        supportedLocales: const [Locale('en'), Locale('ru')],
-        path: 'assets/translations',
-        fallbackLocale: const Locale('en'),
-        startLocale: const Locale('en'),
-        saveLocale: false,
-        useOnlyLangCode: true,
-        child: BlocProvider<ProductsBloc>.value(
-          value: mockProductsBloc,
-          child: const MaterialApp(home: ProductsPage()),
+      await tester.pumpWidget(
+        EasyLocalization(
+          supportedLocales: const [Locale('en'), Locale('ru')],
+          path: 'assets/translations',
+          fallbackLocale: const Locale('en'),
+          startLocale: const Locale('en'),
+          saveLocale: false,
+          useOnlyLangCode: true,
+          child: MaterialApp(
+            home: BlocProvider<ProductsBloc>.value(
+              value: mockProductsBloc,
+              child: const Scaffold(body: ProductsPage()),
+            ),
+          ),
         ),
-      ),
-    );
+      );
 
-    await tester.pump();
-    await tester.tap(find.byIcon(Icons.filter_alt_outlined));
-    await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.enterText(find.byType(SearchBar), testSearchQuery);
+      await tester.pumpAndSettle();
 
-    // Verify that the filter dialog is displayed
-    expect(find.byType(FilterModal), findsOneWidget);
-  });
-
-  testWidgets('ProductsPage handles scroll to load more products', (
-    WidgetTester tester,
-  ) async {
-    final manyProducts = List.generate(
-      20,
-      (i) => ProductEntity(
-        id: i.toString(),
-        title: 'Product $i',
-        slug: 'product-$i',
-        price: i,
-        description: 'Description $i',
-        category: CategoryEntity(
-          id: 'cat$i',
-          name: 'Category $i',
-          slug: 'category-$i',
-          image: 'cat_image.jpg',
+      verify(
+        () => mockProductsBloc.add(
+          ProductsSearchStarted(search: testSearchQuery),
         ),
-        images: const ['image1.jpg'],
-        updatedAt: DateTime(2024, 1, 1),
-      ),
-    );
+      ).called(1);
+    });
 
-    when(() => mockProductsBloc.state).thenReturn(
-      ProductsState(products: manyProducts, isCategoriesLoading: false),
-    );
+    testWidgets('ProductsPage handles scroll to load more products', (
+      WidgetTester tester,
+    ) async {
+      final manyProducts = List.generate(
+        20,
+        (i) => ProductEntity(
+          id: i.toString(),
+          title: 'Product $i',
+          slug: 'product-$i',
+          price: i.toDouble(),
+          description: 'Description $i',
+          category: 'Category $i',
+          images: const ['image1.jpg'],
+          updatedAt: DateTime(2024, 1, 1),
+        ),
+      );
 
-    when(() => mockProductsBloc.stream).thenAnswer(
-      (_) => Stream.value(
+      when(() => mockProductsBloc.state).thenReturn(
         ProductsState(products: manyProducts, isCategoriesLoading: false),
-      ),
-    );
+      );
 
-    when(() => mockProductsBloc.add(any())).thenAnswer((_) async {});
-
-    await tester.pumpWidget(
-      EasyLocalization(
-        supportedLocales: const [Locale('en'), Locale('ru')],
-        path: 'assets/translations',
-        fallbackLocale: const Locale('en'),
-        startLocale: const Locale('en'),
-        saveLocale: false,
-        useOnlyLangCode: true,
-        child: BlocProvider<ProductsBloc>.value(
-          value: mockProductsBloc,
-          child: const MaterialApp(home: ProductsPage()),
+      when(() => mockProductsBloc.stream).thenAnswer(
+        (_) => Stream.value(
+          ProductsState(products: manyProducts, isCategoriesLoading: false),
         ),
-      ),
-    );
+      );
 
-    await tester.pump();
+      when(() => mockProductsBloc.add(any())).thenAnswer((_) async {});
 
-    await tester.dragUntilVisible(
-      find.text('Product 19'),
-      find.byType(CustomScrollView),
-      const Offset(0, -300),
-    );
+      await tester.pumpWidget(
+        EasyLocalization(
+          supportedLocales: const [Locale('en'), Locale('ru')],
+          path: 'assets/translations',
+          fallbackLocale: const Locale('en'),
+          startLocale: const Locale('en'),
+          saveLocale: false,
+          useOnlyLangCode: true,
+          child: MaterialApp(
+            home: BlocProvider<ProductsBloc>.value(
+              value: mockProductsBloc,
+              child: const Scaffold(body: ProductsPage()),
+            ),
+          ),
+        ),
+      );
 
-    await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump();
 
-    verify(() => mockProductsBloc.add(const NextProductsFetched()))
-        .called(greaterThanOrEqualTo(1));
+      await tester.dragUntilVisible(
+        find.text('Product 19'),
+        find.byType(CustomScrollView),
+        const Offset(0, -300),
+      );
+
+      await tester.pump(const Duration(milliseconds: 300));
+
+      verify(() => mockProductsBloc.add(const NextProductsFetched()))
+          .called(greaterThanOrEqualTo(1));
+    });
   });
 }

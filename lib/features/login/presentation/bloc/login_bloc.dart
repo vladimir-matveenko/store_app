@@ -26,7 +26,7 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
     emit(state.copyWith(status: LoginStatus.inProgress));
 
     final result = await _loginUseCase(
-      LoginParams(email: event.email, password: event.password),
+      LoginParams(username: event.username, password: event.password),
     );
     result.fold(
       (l) {
@@ -35,6 +35,10 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
           message = 'errors.wrongEmailOrPassword'.tr();
         } else if (l is ServerFailure) {
           message = 'errors.serverError'.tr();
+        } else if (l is UnknownFailure) {
+          if (l.message?.isNotEmpty == true) {
+            message = l.message!;
+          }
         }
         emit(state.copyWith(error: message, status: LoginStatus.failure));
       },

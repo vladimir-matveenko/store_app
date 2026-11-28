@@ -40,6 +40,8 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
   late ProfileBloc bloc;
   late UsersBloc usersBloc;
   final _formKey = GlobalKey<FormState>();
+  final _firstNameController = TextEditingController();
+  final _lastNameController = TextEditingController();
   final _userNameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -51,7 +53,9 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
     if (_formKey.currentState!.validate()) {
       bloc.add(
         CreateProfileRequested(
-          name: _userNameController.text,
+          firstName: _firstNameController.text,
+          lastName: _lastNameController.text,
+          username: _userNameController.text,
           email: _emailController.text,
           password: _passwordController.text,
           role: _roleController.text,
@@ -66,7 +70,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
     super.initState();
     bloc = context.read<ProfileBloc>();
     usersBloc = context.read<UsersBloc>();
-    _roleController.text = UserRole.customer.name;
+    _roleController.text = UserRole.user.name;
   }
 
   @override
@@ -77,6 +81,8 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
 
   @override
   void dispose() {
+    _firstNameController.clear();
+    _lastNameController.clear();
     _userNameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
@@ -104,6 +110,8 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
               isLoading: isLoading,
               isAvatarLoading: state.isAvatarLoading,
               formKey: _formKey,
+              firstNameController: _firstNameController,
+              lastNameController: _lastNameController,
               userNameController: _userNameController,
               emailController: _emailController,
               passwordController: _passwordController,

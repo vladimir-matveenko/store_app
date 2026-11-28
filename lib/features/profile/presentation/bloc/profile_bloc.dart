@@ -70,7 +70,9 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
     final result = await _createProfileUseCase(
       CreateProfileParams(
-        userName: event.name,
+        firstName: event.firstName,
+        lastName: event.lastName,
+        userName: event.username,
         email: event.email,
         password: event.password,
         role: event.role,
@@ -121,7 +123,9 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     final result = await _updateProfileUseCase(
       UpdateProfileParams(
         userId: event.userId,
-        userName: event.name,
+        firstName: event.firstName,
+        lastName: event.lastName,
+        userName: event.username,
         email: event.email,
         password: event.password,
         role: event.role,

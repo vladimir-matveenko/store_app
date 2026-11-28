@@ -57,12 +57,8 @@ import 'package:store_app/features/products/data/repository/products_repository_
     as _i1027;
 import 'package:store_app/features/products/domain/repository/products_repository.dart'
     as _i891;
-import 'package:store_app/features/products/domain/usecases/create_category_usecase.dart'
-    as _i959;
 import 'package:store_app/features/products/domain/usecases/create_product_usecase.dart'
     as _i100;
-import 'package:store_app/features/products/domain/usecases/delete_category_usecase.dart'
-    as _i778;
 import 'package:store_app/features/products/domain/usecases/delete_product_usecase.dart'
     as _i422;
 import 'package:store_app/features/products/domain/usecases/fetch_categories_usecase.dart'
@@ -71,8 +67,6 @@ import 'package:store_app/features/products/domain/usecases/fetch_product_usecas
     as _i696;
 import 'package:store_app/features/products/domain/usecases/fetch_products_usecase.dart'
     as _i895;
-import 'package:store_app/features/products/domain/usecases/fetch_related_by_id_usecase.dart'
-    as _i997;
 import 'package:store_app/features/products/domain/usecases/upload_image_usecase.dart'
     as _i577;
 import 'package:store_app/features/products/presentation/bloc/products_bloc.dart'
@@ -212,14 +206,8 @@ extension GetItInjectableX on _i174.GetIt {
         authRemoteDataSource: gh<_i934.AuthRemoteDataSource>(),
       ),
     );
-    gh.lazySingleton<_i959.CreateCategoryUseCase>(
-      () => _i959.CreateCategoryUseCase(gh<_i891.ProductsRepository>()),
-    );
     gh.lazySingleton<_i100.CreateProductUseCase>(
       () => _i100.CreateProductUseCase(gh<_i891.ProductsRepository>()),
-    );
-    gh.lazySingleton<_i778.DeleteCategoryUseCase>(
-      () => _i778.DeleteCategoryUseCase(gh<_i891.ProductsRepository>()),
     );
     gh.lazySingleton<_i422.DeleteProductUseCase>(
       () => _i422.DeleteProductUseCase(gh<_i891.ProductsRepository>()),
@@ -233,28 +221,21 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i895.FetchProductsUseCase>(
       () => _i895.FetchProductsUseCase(gh<_i891.ProductsRepository>()),
     );
-    gh.lazySingleton<_i997.FetchRelatedByIdUseCase>(
-      () => _i997.FetchRelatedByIdUseCase(gh<_i891.ProductsRepository>()),
-    );
     gh.lazySingleton<_i577.UploadImageUseCase>(
       () => _i577.UploadImageUseCase(gh<_i891.ProductsRepository>()),
-    );
-    gh.lazySingleton<_i558.ProfileRepository>(
-      () => _i40.ProfileRepositoryImpl(
-        dataSource: gh<_i465.ProfileRemoteDataSource>(),
-      ),
     );
     gh.lazySingleton<_i287.ProductsBloc>(
       () => _i287.ProductsBloc(
         gh<_i895.FetchProductsUseCase>(),
         gh<_i657.FetchCategoriesUseCase>(),
         gh<_i696.FetchProductUseCase>(),
-        gh<_i997.FetchRelatedByIdUseCase>(),
-        gh<_i577.UploadImageUseCase>(),
         gh<_i100.CreateProductUseCase>(),
         gh<_i422.DeleteProductUseCase>(),
-        gh<_i959.CreateCategoryUseCase>(),
-        gh<_i778.DeleteCategoryUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i558.ProfileRepository>(
+      () => _i40.ProfileRepositoryImpl(
+        dataSource: gh<_i465.ProfileRemoteDataSource>(),
       ),
     );
     gh.lazySingleton<_i218.CreateProfileUseCase>(
@@ -290,6 +271,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i654.LoginUseCase>(
       () => _i654.LoginUseCase(gh<_i415.AuthRepository>()),
     );
+    gh.lazySingleton<_i1011.UsersBloc>(
+      () => _i1011.UsersBloc(
+        gh<_i623.FetchUsersUseCase>(),
+        gh<_i617.FetchUserUseCase>(),
+      ),
+    );
     gh.factory<_i370.LoginBloc>(
       () => _i370.LoginBloc(gh<_i654.LoginUseCase>()),
     );
@@ -300,12 +287,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i577.UploadImageUseCase>(),
         gh<_i243.UpdateProfileUseCase>(),
         gh<_i955.AuthSessionManager>(),
-      ),
-    );
-    gh.lazySingleton<_i1011.UsersBloc>(
-      () => _i1011.UsersBloc(
-        fetchUsersUseCase: gh<_i623.FetchUsersUseCase>(),
-        fetchUserUseCase: gh<_i617.FetchUserUseCase>(),
       ),
     );
     gh.lazySingleton<_i706.AuthBloc>(

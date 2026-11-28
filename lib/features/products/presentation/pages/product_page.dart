@@ -11,7 +11,6 @@ import 'package:store_app/features/products/presentation/widgets/carousel_slider
 
 import '../../../../core/presentation/widgets/app_loader.dart';
 import '../bloc/products_state.dart';
-import '../widgets/related_by_id_list.dart';
 
 class ProductPage extends StatefulWidget {
   const ProductPage({super.key, required this.id});
@@ -28,7 +27,6 @@ class _ProductPageState extends State<ProductPage> {
   @override
   void initState() {
     context.read<ProductsBloc>().add(ProductFetched(widget.id));
-    context.read<ProductsBloc>().add(RelatedByIdFetched(widget.id));
     super.initState();
   }
 
@@ -83,14 +81,6 @@ class _ProductPageState extends State<ProductPage> {
                         '${'updatedAt'.tr()} ${context.dateFormatter.format(state.product?.updatedAt ?? DateTime.now())}',
                         style: textTheme.bodySmall,
                       ),
-                      if (state.relatedById.isNotEmpty) ...[
-                        const SizedBox(height: 32.0),
-                        Text(
-                          'productScreen.relatedProducts'.tr(),
-                          style: textTheme.bodyLarge,
-                        ),
-                        const RelatedByIdList(),
-                      ],
                     ],
                   ),
                 ),

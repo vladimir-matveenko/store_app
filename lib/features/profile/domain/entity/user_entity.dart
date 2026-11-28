@@ -9,11 +9,13 @@ part 'user_entity.g.dart';
 abstract class UserEntity with _$UserEntity {
   const factory UserEntity({
     required int id,
-    required String name,
+    required String firstName,
+    required String lastName,
+    required String username,
     required String email,
     required String password,
     required UserRole role,
-    required String avatar,
+    required String image,
   }) = _UserEntity;
 
   factory UserEntity.fromJson(Map<String, dynamic> json) =>

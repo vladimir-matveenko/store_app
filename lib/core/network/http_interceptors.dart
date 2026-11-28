@@ -19,7 +19,7 @@ class AuthInterceptor extends Interceptor {
   );
 
   static const _loginPath = 'auth/login';
-  static const _refreshPath = 'auth/refresh-token';
+  static const _refreshPath = 'auth/refresh';
 
   final AuthLocalDataSource localDataSource;
   final AuthSessionManager sessionManager;
@@ -175,8 +175,8 @@ class AuthInterceptor extends Interceptor {
       options: Options(extra: {'skipAuth': true}),
     );
 
-    final accessToken = response.data['access_token'] as String;
-    final refreshToken = response.data['refresh_token'] as String;
+    final accessToken = response.data['accessToken'] as String;
+    final refreshToken = response.data['refreshToken'] as String;
 
     await localDataSource.cacheToken(
       AuthTokenModel(accessToken: accessToken, refreshToken: refreshToken),

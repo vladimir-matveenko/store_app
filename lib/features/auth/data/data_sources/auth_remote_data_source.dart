@@ -4,7 +4,7 @@ import 'package:store_app/core/network/base_remote_data_source.dart';
 import 'package:store_app/features/auth/data/models/auth_token_model.dart';
 
 abstract class AuthRemoteDataSource {
-  Future<AuthTokenModel?> login(String email, String password);
+  Future<AuthTokenModel?> login(String username, String password);
 
   Future<void> logout();
 }
@@ -17,11 +17,11 @@ class AuthRemoteDataSourceImpl extends BaseRemoteDataSource
   final Dio dio;
 
   @override
-  Future<AuthTokenModel?> login(String email, String password) async {
+  Future<AuthTokenModel?> login(String username, String password) async {
     return makeRequest<AuthTokenModel?>(() async {
       final response = await dio.post(
         'auth/login',
-        queryParameters: {'email': email, 'password': password},
+        data: {'username': username, 'password': password},
         options: Options(extra: {'skipAuth': true}),
       );
       if (response.data != null) {

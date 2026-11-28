@@ -33,8 +33,8 @@ class ProductsList extends StatelessWidget {
                     context,
                     title: 'productsScreen.deleteProduct'.tr(),
                     text: 'productsScreen.areYouSureProduct'.tr(),
-                    cancelText: 'productsScreen.cancelText'.tr(),
-                    okText: 'productsScreen.okText'.tr(),
+                    cancelText: 'cancelText'.tr(),
+                    okText: 'okText'.tr(),
                     okButtonColor: colorScheme.error,
                   );
                   if (result) {

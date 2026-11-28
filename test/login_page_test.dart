@@ -148,7 +148,7 @@ void main() {
         () => mockBloc.add(
           any(
             that: isA<LoginRequested>()
-                .having((e) => e.email, 'email', 'john@mail.com')
+                .having((e) => e.username, 'email', 'john@mail.com')
                 .having((e) => e.password, 'password', 'changeme'),
           ),
         ),

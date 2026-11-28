@@ -23,7 +23,7 @@ class _RoleSelectorState extends State<RoleSelector> {
   @override
   void initState() {
     super.initState();
-    initialValue = widget.initialRole ?? UserRole.customer;
+    initialValue = widget.initialRole ?? UserRole.user;
   }
 
   @override
@@ -52,11 +52,20 @@ class _RoleSelectorState extends State<RoleSelector> {
       },
       entries: <DropdownMenuEntry<UserRole>>[
         DropdownMenuEntry<UserRole>(
-          value: UserRole.customer,
-          label: 'createProfileScreen.userRoles.customer'.tr(),
-          leadingIcon: ProfileUtils.getRoleIcon(UserRole.customer),
+          value: UserRole.user,
+          label: 'createProfileScreen.userRoles.user'.tr(),
+          leadingIcon: ProfileUtils.getRoleIcon(UserRole.user),
           labelWidget: Text(
-            'createProfileScreen.userRoles.customer'.tr(),
+            'createProfileScreen.userRoles.user'.tr(),
+            style: textTheme.bodyMedium,
+          ),
+        ),
+        DropdownMenuEntry<UserRole>(
+          value: UserRole.moderator,
+          label: 'createProfileScreen.userRoles.moderator'.tr(),
+          leadingIcon: ProfileUtils.getRoleIcon(UserRole.moderator),
+          labelWidget: Text(
+            'createProfileScreen.userRoles.moderator'.tr(),
             style: textTheme.bodyMedium,
           ),
         ),

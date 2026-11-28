@@ -1,59 +1,36 @@
-import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:store_app/core/presentation/widgets/no_items_widget.dart';
 import 'package:store_app/features/products/domain/entity/category_entity.dart';
-
-import '../../../../core/presentation/widgets/image_box.dart';
 
 class CategoriesList extends StatelessWidget {
   const CategoriesList({
     super.key,
     required this.categories,
-    required this.selectedCategoryId,
+    this.selectedCategory,
     required this.onTap,
-    this.onDeleteTap,
   });
 
   final List<CategoryEntity> categories;
-  final String selectedCategoryId;
+  final String? selectedCategory;
   final Function(CategoryEntity) onTap;
-  final Function(String)? onDeleteTap;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 170.0,
-      child: categories.isNotEmpty
-          ? ScrollConfiguration(
-              behavior: ScrollConfiguration.of(context).copyWith(
-                dragDevices: {PointerDeviceKind.touch, PointerDeviceKind.mouse},
-              ),
-              child: ListView.separated(
-                itemCount: categories.length,
-                physics: const ClampingScrollPhysics(),
-                scrollDirection: Axis.horizontal,
-                padding: EdgeInsets.zero,
-                itemBuilder: (context, index) {
-                  final category = categories[index];
-                  final isSelected = selectedCategoryId == category.id;
-                  return ListItem(
-                    key: ValueKey(category.id),
-                    isSelected: isSelected,
-                    onTap: () {
-                      onTap(category);
-                    },
-                    onDeleteTap: () {
-                      onDeleteTap?.call(category.id);
-                    },
-                    category: category,
-                  );
-                },
-                separatorBuilder: (context, index) =>
-                    const SizedBox(width: 8.0),
-              ),
-            )
-          : const NoItemsWidget(),
-    );
+    if (categories.isEmpty) {
+      return const NoItemsWidget();
+    }
+    final items = categories.map((category) {
+      final isSelected = selectedCategory == category.slug;
+      return ListItem(
+        key: ValueKey(category.slug),
+        isSelected: isSelected,
+        onTap: () {
+          onTap(category);
+        },
+        category: category,
+      );
+    }).toList();
+    return Wrap(spacing: 8.0, runSpacing: 8.0, children: items);
   }
 }
 
@@ -63,13 +40,11 @@ class ListItem extends StatelessWidget {
     required this.category,
     this.isSelected = false,
     required this.onTap,
-    this.onDeleteTap,
   });
 
   final CategoryEntity category;
   final bool isSelected;
   final VoidCallback onTap;
-  final VoidCallback? onDeleteTap;
 
   @override
   Widget build(BuildContext context) {
@@ -77,27 +52,17 @@ class ListItem extends StatelessWidget {
 
     return GestureDetector(
       onTap: onTap,
-      onLongPress: onDeleteTap,
       child: Container(
         padding: const EdgeInsets.all(8.0),
         decoration: BoxDecoration(
-          borderRadius: isSelected ? .circular(8.0) : null,
-          color: isSelected ? theme.unselectedWidgetColor : null,
+          borderRadius: .circular(8.0),
+          color: isSelected ? theme.unselectedWidgetColor : theme.cardColor,
         ),
-        width: 120.0,
         child: Column(
           spacing: 8.0,
           mainAxisAlignment: .start,
           crossAxisAlignment: .start,
           children: [
-            ClipRRect(
-              borderRadius: .circular(8.0),
-              child: SizedBox(
-                height: 104.0,
-                width: 104.0,
-                child: ImageBox(imageUrl: category.image, fit: BoxFit.cover),
-              ),
-            ),
             Text(
               category.name,
               style: theme.textTheme.bodyMedium?.copyWith(

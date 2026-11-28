@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 mixin _$UsersState {
 
  bool get isInitialized; bool get isLoading; bool get isUserLoading;/// pagination
- bool get isShowUsersLoader; bool get hasReachedMaxUsers; String? get error; List<UserEntity> get users; UserEntity? get user;
+ bool get isShowUsersLoader; bool get hasReachedMaxUsers; String? get error; String? get search; Sorting? get sorting; List<UserEntity> get users; UserEntity? get user;
 /// Create a copy of UsersState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,20 +28,20 @@ $UsersStateCopyWith<UsersState> get copyWith => _$UsersStateCopyWithImpl<UsersSt
 @override
 bool operator ==(Object other) {
   final _this = this as UsersState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UsersState&&(identical(other.isInitialized, _this.isInitialized) || other.isInitialized == _this.isInitialized)&&(identical(other.isLoading, _this.isLoading) || other.isLoading == _this.isLoading)&&(identical(other.isUserLoading, _this.isUserLoading) || other.isUserLoading == _this.isUserLoading)&&(identical(other.isShowUsersLoader, _this.isShowUsersLoader) || other.isShowUsersLoader == _this.isShowUsersLoader)&&(identical(other.hasReachedMaxUsers, _this.hasReachedMaxUsers) || other.hasReachedMaxUsers == _this.hasReachedMaxUsers)&&(identical(other.error, _this.error) || other.error == _this.error)&&const DeepCollectionEquality().equals(other.users, _this.users)&&(identical(other.user, _this.user) || other.user == _this.user));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UsersState&&(identical(other.isInitialized, _this.isInitialized) || other.isInitialized == _this.isInitialized)&&(identical(other.isLoading, _this.isLoading) || other.isLoading == _this.isLoading)&&(identical(other.isUserLoading, _this.isUserLoading) || other.isUserLoading == _this.isUserLoading)&&(identical(other.isShowUsersLoader, _this.isShowUsersLoader) || other.isShowUsersLoader == _this.isShowUsersLoader)&&(identical(other.hasReachedMaxUsers, _this.hasReachedMaxUsers) || other.hasReachedMaxUsers == _this.hasReachedMaxUsers)&&(identical(other.error, _this.error) || other.error == _this.error)&&(identical(other.search, _this.search) || other.search == _this.search)&&(identical(other.sorting, _this.sorting) || other.sorting == _this.sorting)&&const DeepCollectionEquality().equals(other.users, _this.users)&&(identical(other.user, _this.user) || other.user == _this.user));
 }
 
 
 @override
 int get hashCode {
   final _this = this as UsersState;
-  return Object.hash(runtimeType,_this.isInitialized,_this.isLoading,_this.isUserLoading,_this.isShowUsersLoader,_this.hasReachedMaxUsers,_this.error,const DeepCollectionEquality().hash(_this.users),_this.user);
+  return Object.hash(runtimeType,_this.isInitialized,_this.isLoading,_this.isUserLoading,_this.isShowUsersLoader,_this.hasReachedMaxUsers,_this.error,_this.search,_this.sorting,const DeepCollectionEquality().hash(_this.users),_this.user);
 }
 
 @override
 String toString() {
   final _this = this as UsersState;
-  return 'UsersState(isInitialized: ${_this.isInitialized}, isLoading: ${_this.isLoading}, isUserLoading: ${_this.isUserLoading}, isShowUsersLoader: ${_this.isShowUsersLoader}, hasReachedMaxUsers: ${_this.hasReachedMaxUsers}, error: ${_this.error}, users: ${_this.users}, user: ${_this.user})';
+  return 'UsersState(isInitialized: ${_this.isInitialized}, isLoading: ${_this.isLoading}, isUserLoading: ${_this.isUserLoading}, isShowUsersLoader: ${_this.isShowUsersLoader}, hasReachedMaxUsers: ${_this.hasReachedMaxUsers}, error: ${_this.error}, search: ${_this.search}, sorting: ${_this.sorting}, users: ${_this.users}, user: ${_this.user})';
 }
 
 
@@ -52,7 +52,7 @@ abstract mixin class $UsersStateCopyWith<$Res>  {
   factory $UsersStateCopyWith(UsersState value, $Res Function(UsersState) _then) = _$UsersStateCopyWithImpl;
 @useResult
 $Res call({
- bool isInitialized, bool isLoading, bool isUserLoading, bool isShowUsersLoader, bool hasReachedMaxUsers, String? error, List<UserEntity> users, UserEntity? user
+ bool isInitialized, bool isLoading, bool isUserLoading, bool isShowUsersLoader, bool hasReachedMaxUsers, String? error, String? search, Sorting? sorting, List<UserEntity> users, UserEntity? user
 });
 
 
@@ -69,7 +69,7 @@ class _$UsersStateCopyWithImpl<$Res>
 
 /// Create a copy of UsersState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? isInitialized = null,Object? isLoading = null,Object? isUserLoading = null,Object? isShowUsersLoader = null,Object? hasReachedMaxUsers = null,Object? error = freezed,Object? users = null,Object? user = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? isInitialized = null,Object? isLoading = null,Object? isUserLoading = null,Object? isShowUsersLoader = null,Object? hasReachedMaxUsers = null,Object? error = freezed,Object? search = freezed,Object? sorting = freezed,Object? users = null,Object? user = freezed,}) {
   return _then(UsersState(
 isInitialized: null == isInitialized ? _self.isInitialized : isInitialized // ignore: cast_nullable_to_non_nullable
 as bool,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
@@ -77,7 +77,9 @@ as bool,isUserLoading: null == isUserLoading ? _self.isUserLoading : isUserLoadi
 as bool,isShowUsersLoader: null == isShowUsersLoader ? _self.isShowUsersLoader : isShowUsersLoader // ignore: cast_nullable_to_non_nullable
 as bool,hasReachedMaxUsers: null == hasReachedMaxUsers ? _self.hasReachedMaxUsers : hasReachedMaxUsers // ignore: cast_nullable_to_non_nullable
 as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
-as String?,users: null == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
+as String?,search: freezed == search ? _self.search : search // ignore: cast_nullable_to_non_nullable
+as String?,sorting: freezed == sorting ? _self.sorting : sorting // ignore: cast_nullable_to_non_nullable
+as Sorting?,users: null == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
 as List<UserEntity>,user: freezed == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
 as UserEntity?,
   ));
@@ -176,10 +178,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isInitialized,  bool isLoading,  bool isUserLoading,  bool isShowUsersLoader,  bool hasReachedMaxUsers,  String? error,  List<UserEntity> users,  UserEntity? user)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isInitialized,  bool isLoading,  bool isUserLoading,  bool isShowUsersLoader,  bool hasReachedMaxUsers,  String? error,  String? search,  Sorting? sorting,  List<UserEntity> users,  UserEntity? user)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UsersState() when $default != null:
-return $default(_that.isInitialized,_that.isLoading,_that.isUserLoading,_that.isShowUsersLoader,_that.hasReachedMaxUsers,_that.error,_that.users,_that.user);case _:
+return $default(_that.isInitialized,_that.isLoading,_that.isUserLoading,_that.isShowUsersLoader,_that.hasReachedMaxUsers,_that.error,_that.search,_that.sorting,_that.users,_that.user);case _:
   return orElse();
 
 }
@@ -197,10 +199,10 @@ return $default(_that.isInitialized,_that.isLoading,_that.isUserLoading,_that.is
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isInitialized,  bool isLoading,  bool isUserLoading,  bool isShowUsersLoader,  bool hasReachedMaxUsers,  String? error,  List<UserEntity> users,  UserEntity? user)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isInitialized,  bool isLoading,  bool isUserLoading,  bool isShowUsersLoader,  bool hasReachedMaxUsers,  String? error,  String? search,  Sorting? sorting,  List<UserEntity> users,  UserEntity? user)  $default,) {final _that = this;
 switch (_that) {
 case _UsersState():
-return $default(_that.isInitialized,_that.isLoading,_that.isUserLoading,_that.isShowUsersLoader,_that.hasReachedMaxUsers,_that.error,_that.users,_that.user);case _:
+return $default(_that.isInitialized,_that.isLoading,_that.isUserLoading,_that.isShowUsersLoader,_that.hasReachedMaxUsers,_that.error,_that.search,_that.sorting,_that.users,_that.user);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -217,10 +219,10 @@ return $default(_that.isInitialized,_that.isLoading,_that.isUserLoading,_that.is
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isInitialized,  bool isLoading,  bool isUserLoading,  bool isShowUsersLoader,  bool hasReachedMaxUsers,  String? error,  List<UserEntity> users,  UserEntity? user)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isInitialized,  bool isLoading,  bool isUserLoading,  bool isShowUsersLoader,  bool hasReachedMaxUsers,  String? error,  String? search,  Sorting? sorting,  List<UserEntity> users,  UserEntity? user)?  $default,) {final _that = this;
 switch (_that) {
 case _UsersState() when $default != null:
-return $default(_that.isInitialized,_that.isLoading,_that.isUserLoading,_that.isShowUsersLoader,_that.hasReachedMaxUsers,_that.error,_that.users,_that.user);case _:
+return $default(_that.isInitialized,_that.isLoading,_that.isUserLoading,_that.isShowUsersLoader,_that.hasReachedMaxUsers,_that.error,_that.search,_that.sorting,_that.users,_that.user);case _:
   return null;
 
 }
@@ -232,7 +234,7 @@ return $default(_that.isInitialized,_that.isLoading,_that.isUserLoading,_that.is
 
 
 class _UsersState implements UsersState {
-  const _UsersState({this.isInitialized = false, this.isLoading = false, this.isUserLoading = false, this.isShowUsersLoader = false, this.hasReachedMaxUsers = false, this.error,  List<UserEntity> users = const [], this.user}): _users = users;
+  const _UsersState({this.isInitialized = false, this.isLoading = false, this.isUserLoading = false, this.isShowUsersLoader = false, this.hasReachedMaxUsers = false, this.error, this.search, this.sorting,  List<UserEntity> users = const [], this.user}): _users = users;
   
 
 @override@JsonKey() final  bool isInitialized;
@@ -242,6 +244,8 @@ class _UsersState implements UsersState {
 @override@JsonKey() final  bool isShowUsersLoader;
 @override@JsonKey() final  bool hasReachedMaxUsers;
 @override final  String? error;
+@override final  String? search;
+@override final  Sorting? sorting;
  final  List<UserEntity> _users;
 @override@JsonKey() List<UserEntity> get users {
   if (_users is EqualUnmodifiableListView) return _users;
@@ -261,18 +265,18 @@ _$UsersStateCopyWith<_UsersState> get copyWith => __$UsersStateCopyWithImpl<_Use
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UsersState&&(identical(other.isInitialized, isInitialized) || other.isInitialized == isInitialized)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isUserLoading, isUserLoading) || other.isUserLoading == isUserLoading)&&(identical(other.isShowUsersLoader, isShowUsersLoader) || other.isShowUsersLoader == isShowUsersLoader)&&(identical(other.hasReachedMaxUsers, hasReachedMaxUsers) || other.hasReachedMaxUsers == hasReachedMaxUsers)&&(identical(other.error, error) || other.error == error)&&const DeepCollectionEquality().equals(other.users, _users)&&(identical(other.user, user) || other.user == user));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UsersState&&(identical(other.isInitialized, isInitialized) || other.isInitialized == isInitialized)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isUserLoading, isUserLoading) || other.isUserLoading == isUserLoading)&&(identical(other.isShowUsersLoader, isShowUsersLoader) || other.isShowUsersLoader == isShowUsersLoader)&&(identical(other.hasReachedMaxUsers, hasReachedMaxUsers) || other.hasReachedMaxUsers == hasReachedMaxUsers)&&(identical(other.error, error) || other.error == error)&&(identical(other.search, search) || other.search == search)&&(identical(other.sorting, sorting) || other.sorting == sorting)&&const DeepCollectionEquality().equals(other.users, _users)&&(identical(other.user, user) || other.user == user));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,isInitialized,isLoading,isUserLoading,isShowUsersLoader,hasReachedMaxUsers,error,const DeepCollectionEquality().hash(_users),user);
+    return Object.hash(runtimeType,isInitialized,isLoading,isUserLoading,isShowUsersLoader,hasReachedMaxUsers,error,search,sorting,const DeepCollectionEquality().hash(_users),user);
 }
 
 @override
 String toString() {
-    return 'UsersState(isInitialized: $isInitialized, isLoading: $isLoading, isUserLoading: $isUserLoading, isShowUsersLoader: $isShowUsersLoader, hasReachedMaxUsers: $hasReachedMaxUsers, error: $error, users: $users, user: $user)';
+    return 'UsersState(isInitialized: $isInitialized, isLoading: $isLoading, isUserLoading: $isUserLoading, isShowUsersLoader: $isShowUsersLoader, hasReachedMaxUsers: $hasReachedMaxUsers, error: $error, search: $search, sorting: $sorting, users: $users, user: $user)';
 }
 
 
@@ -283,7 +287,7 @@ abstract mixin class _$UsersStateCopyWith<$Res> implements $UsersStateCopyWith<$
   factory _$UsersStateCopyWith(_UsersState value, $Res Function(_UsersState) _then) = __$UsersStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool isInitialized, bool isLoading, bool isUserLoading, bool isShowUsersLoader, bool hasReachedMaxUsers, String? error, List<UserEntity> users, UserEntity? user
+ bool isInitialized, bool isLoading, bool isUserLoading, bool isShowUsersLoader, bool hasReachedMaxUsers, String? error, String? search, Sorting? sorting, List<UserEntity> users, UserEntity? user
 });
 
 
@@ -300,7 +304,7 @@ class __$UsersStateCopyWithImpl<$Res>
 
 /// Create a copy of UsersState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? isInitialized = null,Object? isLoading = null,Object? isUserLoading = null,Object? isShowUsersLoader = null,Object? hasReachedMaxUsers = null,Object? error = freezed,Object? users = null,Object? user = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? isInitialized = null,Object? isLoading = null,Object? isUserLoading = null,Object? isShowUsersLoader = null,Object? hasReachedMaxUsers = null,Object? error = freezed,Object? search = freezed,Object? sorting = freezed,Object? users = null,Object? user = freezed,}) {
   return _then(_UsersState(
 isInitialized: null == isInitialized ? _self.isInitialized : isInitialized // ignore: cast_nullable_to_non_nullable
 as bool,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
@@ -308,7 +312,9 @@ as bool,isUserLoading: null == isUserLoading ? _self.isUserLoading : isUserLoadi
 as bool,isShowUsersLoader: null == isShowUsersLoader ? _self.isShowUsersLoader : isShowUsersLoader // ignore: cast_nullable_to_non_nullable
 as bool,hasReachedMaxUsers: null == hasReachedMaxUsers ? _self.hasReachedMaxUsers : hasReachedMaxUsers // ignore: cast_nullable_to_non_nullable
 as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
-as String?,users: null == users ? _self._users : users // ignore: cast_nullable_to_non_nullable
+as String?,search: freezed == search ? _self.search : search // ignore: cast_nullable_to_non_nullable
+as String?,sorting: freezed == sorting ? _self.sorting : sorting // ignore: cast_nullable_to_non_nullable
+as Sorting?,users: null == users ? _self._users : users // ignore: cast_nullable_to_non_nullable
 as List<UserEntity>,user: freezed == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
 as UserEntity?,
   ));

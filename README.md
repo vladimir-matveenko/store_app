@@ -12,9 +12,9 @@ A demo Flutter application built using **Clean Architecture** principles and pow
 
 ## API
 
-This project uses the Platzi Fake Store API:
+This project uses the DummyJSON Server:
 
-https://fakeapi.platzi.com/
+https://dummyjson.com/
 
 ## Live Demo
 

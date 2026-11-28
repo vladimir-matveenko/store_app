@@ -56,12 +56,14 @@ extension UsersEventPatterns on UsersEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( UsersFetched value)?  usersFetched,TResult Function( MoreUsersLoaded value)?  moreUsersLoaded,TResult Function( UserFetched value)?  userFetched,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( UsersFetched value)?  usersFetched,TResult Function( NextUsersFetched value)?  nextUsersFetched,TResult Function( UsersSortingChanged value)?  usersSortingChanged,TResult Function( UsersSearchStarted value)?  usersSearchStarted,TResult Function( UserFetched value)?  userFetched,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case UsersFetched() when usersFetched != null:
-return usersFetched(_that);case MoreUsersLoaded() when moreUsersLoaded != null:
-return moreUsersLoaded(_that);case UserFetched() when userFetched != null:
+return usersFetched(_that);case NextUsersFetched() when nextUsersFetched != null:
+return nextUsersFetched(_that);case UsersSortingChanged() when usersSortingChanged != null:
+return usersSortingChanged(_that);case UsersSearchStarted() when usersSearchStarted != null:
+return usersSearchStarted(_that);case UserFetched() when userFetched != null:
 return userFetched(_that);case _:
   return orElse();
 
@@ -80,12 +82,14 @@ return userFetched(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( UsersFetched value)  usersFetched,required TResult Function( MoreUsersLoaded value)  moreUsersLoaded,required TResult Function( UserFetched value)  userFetched,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( UsersFetched value)  usersFetched,required TResult Function( NextUsersFetched value)  nextUsersFetched,required TResult Function( UsersSortingChanged value)  usersSortingChanged,required TResult Function( UsersSearchStarted value)  usersSearchStarted,required TResult Function( UserFetched value)  userFetched,}){
 final _that = this;
 switch (_that) {
 case UsersFetched():
-return usersFetched(_that);case MoreUsersLoaded():
-return moreUsersLoaded(_that);case UserFetched():
+return usersFetched(_that);case NextUsersFetched():
+return nextUsersFetched(_that);case UsersSortingChanged():
+return usersSortingChanged(_that);case UsersSearchStarted():
+return usersSearchStarted(_that);case UserFetched():
 return userFetched(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -103,12 +107,14 @@ return userFetched(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( UsersFetched value)?  usersFetched,TResult? Function( MoreUsersLoaded value)?  moreUsersLoaded,TResult? Function( UserFetched value)?  userFetched,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( UsersFetched value)?  usersFetched,TResult? Function( NextUsersFetched value)?  nextUsersFetched,TResult? Function( UsersSortingChanged value)?  usersSortingChanged,TResult? Function( UsersSearchStarted value)?  usersSearchStarted,TResult? Function( UserFetched value)?  userFetched,}){
 final _that = this;
 switch (_that) {
 case UsersFetched() when usersFetched != null:
-return usersFetched(_that);case MoreUsersLoaded() when moreUsersLoaded != null:
-return moreUsersLoaded(_that);case UserFetched() when userFetched != null:
+return usersFetched(_that);case NextUsersFetched() when nextUsersFetched != null:
+return nextUsersFetched(_that);case UsersSortingChanged() when usersSortingChanged != null:
+return usersSortingChanged(_that);case UsersSearchStarted() when usersSearchStarted != null:
+return usersSearchStarted(_that);case UserFetched() when userFetched != null:
 return userFetched(_that);case _:
   return null;
 
@@ -126,11 +132,13 @@ return userFetched(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( bool? loadSilent)?  usersFetched,TResult Function()?  moreUsersLoaded,TResult Function( String id)?  userFetched,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( bool? loadSilent)?  usersFetched,TResult Function()?  nextUsersFetched,TResult Function( Sorting? sorting)?  usersSortingChanged,TResult Function( String? search)?  usersSearchStarted,TResult Function( String id)?  userFetched,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case UsersFetched() when usersFetched != null:
-return usersFetched(_that.loadSilent);case MoreUsersLoaded() when moreUsersLoaded != null:
-return moreUsersLoaded();case UserFetched() when userFetched != null:
+return usersFetched(_that.loadSilent);case NextUsersFetched() when nextUsersFetched != null:
+return nextUsersFetched();case UsersSortingChanged() when usersSortingChanged != null:
+return usersSortingChanged(_that.sorting);case UsersSearchStarted() when usersSearchStarted != null:
+return usersSearchStarted(_that.search);case UserFetched() when userFetched != null:
 return userFetched(_that.id);case _:
   return orElse();
 
@@ -149,11 +157,13 @@ return userFetched(_that.id);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( bool? loadSilent)  usersFetched,required TResult Function()  moreUsersLoaded,required TResult Function( String id)  userFetched,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( bool? loadSilent)  usersFetched,required TResult Function()  nextUsersFetched,required TResult Function( Sorting? sorting)  usersSortingChanged,required TResult Function( String? search)  usersSearchStarted,required TResult Function( String id)  userFetched,}) {final _that = this;
 switch (_that) {
 case UsersFetched():
-return usersFetched(_that.loadSilent);case MoreUsersLoaded():
-return moreUsersLoaded();case UserFetched():
+return usersFetched(_that.loadSilent);case NextUsersFetched():
+return nextUsersFetched();case UsersSortingChanged():
+return usersSortingChanged(_that.sorting);case UsersSearchStarted():
+return usersSearchStarted(_that.search);case UserFetched():
 return userFetched(_that.id);case _:
   throw StateError('Unexpected subclass');
 
@@ -171,11 +181,13 @@ return userFetched(_that.id);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( bool? loadSilent)?  usersFetched,TResult? Function()?  moreUsersLoaded,TResult? Function( String id)?  userFetched,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( bool? loadSilent)?  usersFetched,TResult? Function()?  nextUsersFetched,TResult? Function( Sorting? sorting)?  usersSortingChanged,TResult? Function( String? search)?  usersSearchStarted,TResult? Function( String id)?  userFetched,}) {final _that = this;
 switch (_that) {
 case UsersFetched() when usersFetched != null:
-return usersFetched(_that.loadSilent);case MoreUsersLoaded() when moreUsersLoaded != null:
-return moreUsersLoaded();case UserFetched() when userFetched != null:
+return usersFetched(_that.loadSilent);case NextUsersFetched() when nextUsersFetched != null:
+return nextUsersFetched();case UsersSortingChanged() when usersSortingChanged != null:
+return usersSortingChanged(_that.sorting);case UsersSearchStarted() when usersSearchStarted != null:
+return usersSearchStarted(_that.search);case UserFetched() when userFetched != null:
 return userFetched(_that.id);case _:
   return null;
 
@@ -255,8 +267,8 @@ as bool?,
 /// @nodoc
 
 
-class MoreUsersLoaded implements UsersEvent {
-  const MoreUsersLoaded();
+class NextUsersFetched implements UsersEvent {
+  const NextUsersFetched();
   
 
 
@@ -266,7 +278,7 @@ class MoreUsersLoaded implements UsersEvent {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is MoreUsersLoaded);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is NextUsersFetched);
 }
 
 
@@ -275,25 +287,161 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'UsersEvent.moreUsersLoaded()';
+    return 'UsersEvent.nextUsersFetched()';
 }
 
 
 }
 
 /// @nodoc
-class $MoreUsersLoadedCopyWith<$Res> implements $UsersEventCopyWith<$Res> {
-$MoreUsersLoadedCopyWith(MoreUsersLoaded _, $Res Function(MoreUsersLoaded) __);
+class $NextUsersFetchedCopyWith<$Res> implements $UsersEventCopyWith<$Res> {
+$NextUsersFetchedCopyWith(NextUsersFetched _, $Res Function(NextUsersFetched) __);
 }
 /// @nodoc
-class _$MoreUsersLoadedCopyWithImpl<$Res>
-    implements $MoreUsersLoadedCopyWith<$Res> {
-  _$MoreUsersLoadedCopyWithImpl(this._self, this._then);
+class _$NextUsersFetchedCopyWithImpl<$Res>
+    implements $NextUsersFetchedCopyWith<$Res> {
+  _$NextUsersFetchedCopyWithImpl(this._self, this._then);
 
-  final MoreUsersLoaded _self;
-  final $Res Function(MoreUsersLoaded) _then;
+  final NextUsersFetched _self;
+  final $Res Function(NextUsersFetched) _then;
 
 
+
+
+}
+
+/// @nodoc
+
+
+class UsersSortingChanged implements UsersEvent {
+  const UsersSortingChanged({this.sorting});
+  
+
+ final  Sorting? sorting;
+
+/// Create a copy of UsersEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UsersSortingChangedCopyWith<UsersSortingChanged> get copyWith => _$UsersSortingChangedCopyWithImpl<UsersSortingChanged>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UsersSortingChanged&&(identical(other.sorting, sorting) || other.sorting == sorting));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,sorting);
+}
+
+@override
+String toString() {
+    return 'UsersEvent.usersSortingChanged(sorting: $sorting)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $UsersSortingChangedCopyWith<$Res> implements $UsersEventCopyWith<$Res> {
+  factory $UsersSortingChangedCopyWith(UsersSortingChanged value, $Res Function(UsersSortingChanged) _then) = _$UsersSortingChangedCopyWithImpl;
+@useResult
+$Res call({
+ Sorting? sorting
+});
+
+
+
+
+}
+/// @nodoc
+class _$UsersSortingChangedCopyWithImpl<$Res>
+    implements $UsersSortingChangedCopyWith<$Res> {
+  _$UsersSortingChangedCopyWithImpl(this._self, this._then);
+
+  final UsersSortingChanged _self;
+  final $Res Function(UsersSortingChanged) _then;
+
+/// Create a copy of UsersEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? sorting = freezed,}) {
+  return _then(UsersSortingChanged(
+sorting: freezed == sorting ? _self.sorting : sorting // ignore: cast_nullable_to_non_nullable
+as Sorting?,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class UsersSearchStarted implements UsersEvent {
+  const UsersSearchStarted({this.search});
+  
+
+ final  String? search;
+
+/// Create a copy of UsersEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UsersSearchStartedCopyWith<UsersSearchStarted> get copyWith => _$UsersSearchStartedCopyWithImpl<UsersSearchStarted>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UsersSearchStarted&&(identical(other.search, search) || other.search == search));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,search);
+}
+
+@override
+String toString() {
+    return 'UsersEvent.usersSearchStarted(search: $search)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $UsersSearchStartedCopyWith<$Res> implements $UsersEventCopyWith<$Res> {
+  factory $UsersSearchStartedCopyWith(UsersSearchStarted value, $Res Function(UsersSearchStarted) _then) = _$UsersSearchStartedCopyWithImpl;
+@useResult
+$Res call({
+ String? search
+});
+
+
+
+
+}
+/// @nodoc
+class _$UsersSearchStartedCopyWithImpl<$Res>
+    implements $UsersSearchStartedCopyWith<$Res> {
+  _$UsersSearchStartedCopyWithImpl(this._self, this._then);
+
+  final UsersSearchStarted _self;
+  final $Res Function(UsersSearchStarted) _then;
+
+/// Create a copy of UsersEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? search = freezed,}) {
+  return _then(UsersSearchStarted(
+search: freezed == search ? _self.search : search // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
 
 
 }

@@ -70,9 +70,11 @@ void main() {
         id: 1,
         email: 'john@example.com',
         password: 'changeme',
-        name: 'John Doe',
+        firstName: 'John',
+        lastName: 'Doe',
+        username: 'john_doe',
         role: UserRole.admin,
-        avatar: '',
+        image: '',
       );
 
       when(() => usersBloc.state)
@@ -94,7 +96,7 @@ void main() {
       expect(find.byType(UserAvatar), findsOneWidget);
 
       expect(find.text(user.email), findsOneWidget);
-      expect(find.text(user.name), findsOneWidget);
+      expect(find.text(user.username), findsOneWidget);
       expect(find.text(user.role.name), findsOneWidget);
     });
   });

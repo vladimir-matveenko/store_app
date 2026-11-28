@@ -15,7 +15,9 @@ class UpdateProfileUseCase implements UseCase<bool, UpdateProfileParams> {
   Future<Either<Failure, bool>> call(params) async {
     return await _repository.updateProfile(
       userId: params.userId,
-      name: params.userName,
+      firstName: params.firstName,
+      lastName: params.lastName,
+      username: params.userName,
       email: params.email,
       password: params.password,
       role: params.role,
@@ -27,6 +29,8 @@ class UpdateProfileUseCase implements UseCase<bool, UpdateProfileParams> {
 class UpdateProfileParams {
   UpdateProfileParams({
     required this.userId,
+    this.firstName,
+    this.lastName,
     this.userName,
     this.email,
     this.password,
@@ -35,6 +39,8 @@ class UpdateProfileParams {
   });
 
   final int userId;
+  final String? firstName;
+  final String? lastName;
   final String? userName;
   final String? email;
   final String? password;

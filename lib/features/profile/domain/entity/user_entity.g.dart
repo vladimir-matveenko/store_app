@@ -8,24 +8,29 @@ part of 'user_entity.dart';
 
 _UserEntity _$UserEntityFromJson(Map<String, dynamic> json) => _UserEntity(
   id: (json['id'] as num).toInt(),
-  name: json['name'] as String,
+  firstName: json['firstName'] as String,
+  lastName: json['lastName'] as String,
+  username: json['username'] as String,
   email: json['email'] as String,
   password: json['password'] as String,
   role: $enumDecode(_$UserRoleEnumMap, json['role']),
-  avatar: json['avatar'] as String,
+  image: json['image'] as String,
 );
 
 Map<String, dynamic> _$UserEntityToJson(_UserEntity instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'name': instance.name,
+      'firstName': instance.firstName,
+      'lastName': instance.lastName,
+      'username': instance.username,
       'email': instance.email,
       'password': instance.password,
       'role': _$UserRoleEnumMap[instance.role]!,
-      'avatar': instance.avatar,
+      'image': instance.image,
     };
 
 const _$UserRoleEnumMap = {
-  UserRole.customer: 'customer',
+  UserRole.moderator: 'moderator',
   UserRole.admin: 'admin',
+  UserRole.user: 'user',
 };

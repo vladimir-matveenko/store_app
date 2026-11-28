@@ -14,15 +14,15 @@ class LoginUseCase implements UseCase<AuthTokenEntity, LoginParams> {
   @override
   Future<Either<Failure, AuthTokenEntity>> call(params) async {
     return await repository.login(
-      email: params.email,
+      username: params.username,
       password: params.password,
     );
   }
 }
 
 class LoginParams {
-  LoginParams({required this.email, required this.password});
+  LoginParams({required this.username, required this.password});
 
-  final String email;
+  final String username;
   final String password;
 }

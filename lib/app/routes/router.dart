@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:injectable/injectable.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:store_app/features/locations/presentation/pages/locations_page.dart';
-import 'package:store_app/features/products/presentation/pages/add_category_page.dart';
 import 'package:store_app/features/products/presentation/pages/add_product_page.dart';
 import 'package:store_app/features/profile/presentation/routes/create_profile_route.dart';
 import 'package:store_app/features/users/presentation/routes/create_user_route.dart';
@@ -107,11 +106,6 @@ class AppRouter {
                     path: Pages.addProduct,
                     pageBuilder: (context, state) =>
                         const NoTransitionPage(child: AddProductPage()),
-                  ),
-                  GoRoute(
-                    path: Pages.addCategory,
-                    pageBuilder: (context, state) =>
-                        const NoTransitionPage(child: AddCategoryPage()),
                   ),
                   GoRoute(
                     path: ':id',

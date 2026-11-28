@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 class AppStrings {
   const AppStrings._();
 
-  static const String baseUrl = 'https://api.escuelajs.co/api/v1/';
+  static const String baseUrl = 'https://dummyjson.com/';
 
   /// filters
   static const String amountsGroupName = 'amounts';
@@ -13,8 +13,8 @@ class AppStrings {
   static const String mapStoreName = 'myMapStore';
 
   /// test users
-  static const testUserEmail = 'john@mail.com';
-  static const testUserPassword = 'changeme';
+  static const testUserName = 'emilys';
+  static const testUserPassword = 'emilyspass';
 
   /// assets
   static const assetTranslationsPath = 'assets/translations';

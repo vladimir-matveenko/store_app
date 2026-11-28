@@ -5,7 +5,7 @@ part 'login_event.freezed.dart';
 @freezed
 abstract class LoginEvent with _$LoginEvent {
   const factory LoginEvent.loginRequested({
-    required String email,
+    required String username,
     required String password,
   }) = LoginRequested;
 }

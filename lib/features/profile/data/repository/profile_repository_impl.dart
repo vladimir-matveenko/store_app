@@ -45,7 +45,9 @@ class ProfileRepositoryImpl implements ProfileRepository {
   @override
   Future<Either<Failure, bool>> updateProfile({
     required int userId,
-    String? name,
+    String? firstName,
+    String? lastName,
+    String? username,
     String? email,
     String? password,
     String? role,
@@ -54,7 +56,9 @@ class ProfileRepositoryImpl implements ProfileRepository {
     try {
       final user = await dataSource.updateProfile(
         userId: userId,
-        name: name,
+        firstName: firstName,
+        lastName: lastName,
+        username: username,
         email: email,
         password: password,
         role: role,

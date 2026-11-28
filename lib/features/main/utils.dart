@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/routes/pages.dart';
-import '../../core/presentation/widgets/fab_menu.dart';
 
 @immutable
 class MainScreenUtils {
@@ -16,9 +15,6 @@ class MainScreenUtils {
       if (location.pathSegments.first == 'products') {
         if (location.pathSegments.last == Pages.addProduct) {
           return 'addProductScreen.screenName'.tr();
-        }
-        if (location.pathSegments.last == Pages.addCategory) {
-          return 'addCategoryScreen.screenName'.tr();
         }
         return 'productScreen.screenName'.tr();
       } else if (location.pathSegments.first == 'users') {
@@ -50,14 +46,11 @@ class MainScreenUtils {
   }) {
     final location = state.uri.path;
     return switch (location) {
-      Pages.products => FabMenu(
-        key: const ValueKey('fab'),
-        onAddProductTap: () {
+      Pages.products => FloatingActionButton(
+        onPressed: () {
           context.go('${Pages.products}/${Pages.addProduct}');
         },
-        onAddCategoryTap: () {
-          context.go('${Pages.products}/${Pages.addCategory}');
-        },
+        child: const Icon(Icons.add_shopping_cart),
       ),
       Pages.users => FloatingActionButton(
         onPressed: () {

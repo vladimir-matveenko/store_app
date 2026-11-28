@@ -3,6 +3,8 @@
   "cancelText": "Отмена",
   "updatedAt": "Обновлено:",
   "you": "Вы",
+  "close": "Закрыть",
+  "retry": "Повторить",
   "bottomNavBar": {
     "homeTab": "Старт",
     "usersTab": "Люди",
@@ -18,13 +20,15 @@
   },
   "createProfileScreen": {
     "screenName": "Создать аккаунт",
-    "fieldUserName": "Имя пользователя",
+    "fieldFirstName": "Имя",
+    "fieldLastName": "Фамилия",
+    "fieldUserName": "Ник",
     "btnCreate": "Создать аккаунт",
-    "created": "Профиль создан успешно",
     "createSuccessMessage": "Поздравляем! Профиль успешно создан. Пожалуйста, войдите, чтобы начать пользоваться приложением.",
     "userRoles": {
-      "customer": "Клиент",
-      "admin": "Админ"
+      "user": "Клиент",
+      "admin": "Админ",
+      "moderator": "Модератор"
     },
     "addAvatar": "Добавьте аватар!",
     "imageSource": {
@@ -35,7 +39,7 @@
   "createUserScreen": {
     "screenName": "Создать пользователя",
     "btnCreate": "Создать пользователя",
-    "created": "Пользователь успеешно создан"
+    "created": "Клиент успеешно создан"
   },
   "editProfileScreen": {
     "screenName": "Редактировать профиль",
@@ -45,22 +49,21 @@
   },
   "productsScreen": {
     "screenName": "Товары",
-    "categories": "Категории",
     "delete": "Удалить",
     "deleteProduct": "Удалить товар",
-    "deleteCategory": "Удалить категорию",
+    "deletedSuccessful": "Товар удален",
     "areYouSureProduct": "Вы уверены, что хотитет удалить товар?",
-    "areYouSureCategory": "Вы уверены, что хотите удалить категорию?",
-    "okText": "Да",
-    "cancelText": "Отмена"
+    "sorting": {
+      "default": "По-умолчанию",
+      "ascending": "От дешевых",
+      "descending": "От дорогих"
+    }
   },
   "productScreen": {
-    "screenName": "Товар",
-    "relatedProducts": "Похожие товары"
+    "screenName": "Товар"
   },
   "addProductScreen": {
     "screenName": "Добавить товар",
-    "selectCategory": "Выберите категорию",
     "addImages": "Добавьте фото (< 3)",
     "fieldTitle": "Заголовок",
     "fieldPrice": "Цена",
@@ -68,23 +71,20 @@
     "createBtn": "Создать",
     "createdSuccess": "Создано успешно"
   },
-  "addCategoryScreen": {
-    "screenName": "Добавить категорию",
-    "addImage": "Добавьте фото",
-    "fieldName": "Имя",
-    "createBtn": "Создать",
-    "createdSuccess": "Создано успешно"
-  },
   "usersScreen": {
-    "screenName": "Пользователи"
+    "screenName": "Клиенты",
+    "sorting": {
+      "default": "По-умолчанию",
+      "ascending": "Имя А-Я",
+      "descending": "Имя Я-А"
+    }
   },
   "userScreen": {
-    "screenName": "Пользователь"
+    "screenName": "Клиент"
   },
   "profileScreen": {
     "screenName": "Профиль",
     "btnLogout": "Выход",
-    "changeLang": "Сменить язык",
     "langEn": "Английский",
     "langRu": "Русский",
     "themeDark": "Темная тема",
@@ -101,20 +101,12 @@
     "modalText": "Открыть настройки чтобы включить ее?",
     "kmFromYou": "км от Вас"
   },
-  "filtersModal": {
-    "modalName": "Фильтры",
-    "amount": "Сумма",
-    "from": "От",
-    "to": "До",
-    "btnConfirm": "Подтвердить",
-    "btnReset": "Сбросить фильтры"
-  },
   "fieldValidation": {
     "fieldIsRequired": "Это поле обязательно!",
     "enterEmail": "Введите email",
     "enterPassword": "Введите пароль",
     "notEmpty": "Введите значение",
-    "maxAmount": "Max должно быть больше чем min"
+    "minPasLength": "Минимальная длина 8 символов"
   },
   "errors": {
     "authError": "Ошибка авторизации",
@@ -123,7 +115,12 @@
     "accessTokenInvalid": "Access token невалидный",
     "logoutError": "Ошибка при выходе",
     "noItemsAvailable": "Нет элементов для отображения",
-    "cacheError": "Cache error",
-    "unknownError": "Unknown error"
+    "unknownError": "Unknown error",
+    "camera": {
+      "unableInitialize": "Проблема инициализации камеры",
+      "cameraAccessDenied": "Доступ к камере запрещен.",
+      "cameraAccessDeniedWithoutPrompt": "Доступ к камере был запрещен. Пожалуйста, разрешите доступ к камере в системных настройках.",
+      "cameraAccessRestricted": "Доступ к камере на этом устройстве ограничен."
+    }
   }
 }

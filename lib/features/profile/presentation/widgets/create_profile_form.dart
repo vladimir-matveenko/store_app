@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:store_app/features/profile/presentation/widgets/role_selector.dart';
 
@@ -16,6 +17,8 @@ class CreateProfileForm extends StatelessWidget {
     required this.isLoading,
     required this.isAvatarLoading,
     required this.formKey,
+    required this.firstNameController,
+    required this.lastNameController,
     required this.userNameController,
     required this.emailController,
     required this.passwordController,
@@ -35,6 +38,8 @@ class CreateProfileForm extends StatelessWidget {
   final bool isLoading;
   final bool isAvatarLoading;
   final GlobalKey<FormState> formKey;
+  final TextEditingController firstNameController;
+  final TextEditingController lastNameController;
   final TextEditingController userNameController;
   final TextEditingController emailController;
   final TextEditingController passwordController;
@@ -70,6 +75,16 @@ class CreateProfileForm extends StatelessWidget {
             crossAxisAlignment: .stretch,
             spacing: 16.0,
             children: [
+              UsernameTextField(
+                enabled: isFormActive,
+                userNameController: firstNameController,
+                hintText: 'createProfileScreen.fieldFirstName'.tr(),
+              ),
+              UsernameTextField(
+                enabled: isFormActive,
+                userNameController: lastNameController,
+                hintText: 'createProfileScreen.fieldLastName'.tr(),
+              ),
               UsernameTextField(
                 enabled: isFormActive,
                 userNameController: userNameController,

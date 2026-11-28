@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:store_app/app/constants/app_enums.dart';
 
 import '../../../profile/domain/entity/user_entity.dart';
 
@@ -16,6 +17,8 @@ abstract class UsersState with _$UsersState {
     @Default(false) bool hasReachedMaxUsers,
 
     String? error,
+    String? search,
+    Sorting? sorting,
     @Default([]) List<UserEntity> users,
     UserEntity? user,
   }) = _UsersState;

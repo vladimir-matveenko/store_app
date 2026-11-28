@@ -30,11 +30,11 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<Either<Failure, AuthTokenEntity>> login({
-    required String email,
+    required String username,
     required String password,
   }) async {
     try {
-      final token = await authRemoteDataSource.login(email, password);
+      final token = await authRemoteDataSource.login(username, password);
       await authLocalDataSource.cacheToken(
         const AuthTokenModel(accessToken: '', refreshToken: ''),
       );
