@@ -7,7 +7,6 @@ import 'package:store_app/features/products/domain/entity/product_entity.dart';
 import '../../../../app/utils/utils.dart';
 
 part 'product_model.freezed.dart';
-
 part 'product_model.g.dart';
 
 @freezed

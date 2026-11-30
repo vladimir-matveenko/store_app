@@ -2,7 +2,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:store_app/features/products/domain/entity/dimensions_entity.dart';
 
 part 'dimensions_model.freezed.dart';
-
 part 'dimensions_model.g.dart';
 
 @freezed

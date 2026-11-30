@@ -23,29 +23,27 @@ class ProductInCartEntity extends Equatable {
   final String? thumbnail;
 
   @override
-  List<Object?> get props =>
-      [
-        id,
-        title,
-        price,
-        quantity,
-        total,
-        discountPercentage,
-        discountedTotal,
-        thumbnail,
-      ];
+  List<Object?> get props => [
+    id,
+    title,
+    price,
+    quantity,
+    total,
+    discountPercentage,
+    discountedTotal,
+    thumbnail,
+  ];
 }
 
 extension ProductInCartEntityExt on ProductInCartEntity {
-  ProductInCartModel toModel() =>
-      ProductInCartModel(
-        id: id,
-        title: title,
-        price: price,
-        quantity: quantity,
-        total: total,
-        discountPercentage: discountPercentage,
-        discountedTotal: discountedTotal,
-        thumbnail: thumbnail,
-      );
+  ProductInCartModel toModel() => ProductInCartModel(
+    id: id,
+    title: title,
+    price: price,
+    quantity: quantity,
+    total: total,
+    discountPercentage: discountPercentage,
+    discountedTotal: discountedTotal,
+    thumbnail: thumbnail,
+  );
 }

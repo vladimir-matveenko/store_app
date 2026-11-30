@@ -1,12 +1,10 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:store_app/features/cart/data/models/product_in_cart_model.dart';
 import 'package:store_app/features/cart/domain/entity/cart_entity.dart';
-import 'package:store_app/features/products/data/models/product_model.dart';
 
 import '../../../../app/utils/utils.dart';
 
 part 'cart_model.freezed.dart';
-
 part 'cart_model.g.dart';
 
 @freezed

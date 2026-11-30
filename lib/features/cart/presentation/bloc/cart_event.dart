@@ -1,6 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:store_app/features/cart/domain/entity/product_in_cart_entity.dart';
-import 'package:store_app/features/products/domain/entity/product_entity.dart';
 
 part 'cart_event.freezed.dart';
 

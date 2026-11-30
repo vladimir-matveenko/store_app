@@ -2,7 +2,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:store_app/features/products/domain/entity/meta_entity.dart';
 
 part 'meta_model.freezed.dart';
-
 part 'meta_model.g.dart';
 
 @freezed

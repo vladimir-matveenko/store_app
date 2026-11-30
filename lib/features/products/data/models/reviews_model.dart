@@ -1,9 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:store_app/features/products/domain/entity/image_entity.dart';
 import 'package:store_app/features/products/domain/entity/reviews_entity.dart';
 
 part 'reviews_model.freezed.dart';
-
 part 'reviews_model.g.dart';
 
 @freezed
@@ -21,12 +19,11 @@ abstract class ReviewsModel with _$ReviewsModel {
 }
 
 extension ReviewsModelExt on ReviewsModel {
-  ReviewsEntity toEntity() =>
-      ReviewsEntity(
-        rating: rating,
-        comment: comment,
-        date: date,
-        reviewerName: reviewerName,
-        reviewerEmail: reviewerEmail,
-      );
+  ReviewsEntity toEntity() => ReviewsEntity(
+    rating: rating,
+    comment: comment,
+    date: date,
+    reviewerName: reviewerName,
+    reviewerEmail: reviewerEmail,
+  );
 }

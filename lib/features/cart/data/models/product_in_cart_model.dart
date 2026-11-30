@@ -4,7 +4,6 @@ import 'package:store_app/features/cart/domain/entity/product_in_cart_entity.dar
 import '../../../../app/utils/utils.dart';
 
 part 'product_in_cart_model.freezed.dart';
-
 part 'product_in_cart_model.g.dart';
 
 @freezed
