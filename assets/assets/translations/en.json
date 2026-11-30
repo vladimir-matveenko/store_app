@@ -89,9 +89,15 @@
   },
   "okText": "OK",
   "productScreen": {
+    "screenName": "Product",
     "brand": "Brand",
     "category": "Category",
-    "screenName": "Product"
+    "reviews": {
+      "zero": "no reviews",
+      "one": "{} review",
+      "many": "{} reviews",
+      "other": "{} reviews"
+    }
   },
   "productsScreen": {
     "areYouSureProduct": "Are you sure you want to delete product?",

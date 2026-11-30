@@ -89,9 +89,17 @@
   },
   "okText": "ОК",
   "productScreen": {
+    "screenName": "Товар",
     "brand": "Бренд",
     "category": "Категория",
-    "screenName": "Товар"
+    "reviews": {
+      "zero": "{} отзывов",
+      "one": "{} отзыв",
+      "two": "{} отзыва",
+      "few": "{} отзыва",
+      "many": "{} отзывов",
+      "other": "{} отзывов"
+    }
   },
   "productsScreen": {
     "areYouSureProduct": "Вы уверены, что хотитет удалить товар?",
