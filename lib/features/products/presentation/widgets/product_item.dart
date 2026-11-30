@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:store_app/core/presentation/widgets/image_box.dart';
 import 'package:store_app/features/products/presentation/widgets/price_widget.dart';
+import 'package:store_app/features/products/presentation/widgets/product_rating_widget.dart';
 
 import '../../../../app/routes/pages.dart';
 import '../../domain/entity/product_entity.dart';
@@ -13,7 +14,11 @@ class ProductItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final textTheme = theme.textTheme;
+    final reviewsColor = product.reviews?.isNotEmpty == true
+        ? theme.colorScheme.primary
+        : theme.disabledColor;
     return GestureDetector(
       onTap: () {
         context.go('${Pages.products}/${product.id}');
@@ -56,6 +61,19 @@ class ProductItem extends StatelessWidget {
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
+                    ),
+                    Row(
+                      spacing: 4.0,
+                      children: [
+                        ProductRatingWidget(product: product),
+                        Icon(Icons.comment, size: 16.0, color: reviewsColor),
+                        Text(
+                          (product.reviews?.length ?? 0).toString(),
+                          style: textTheme.bodyMedium?.copyWith(
+                            color: reviewsColor,
+                          ),
+                        ),
+                      ],
                     ),
                     PriceWidget(
                       price: product.price,

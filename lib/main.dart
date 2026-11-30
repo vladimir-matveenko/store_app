@@ -22,6 +22,7 @@ void main() async {
       supportedLocales: const [Locale('en'), Locale('ru')],
       path: AppStrings.assetTranslationsPath,
       fallbackLocale: const Locale('en'),
+      ignorePluralRules: false,
       child: const MyApp(),
     ),
   );

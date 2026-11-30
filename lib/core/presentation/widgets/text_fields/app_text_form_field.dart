@@ -20,6 +20,7 @@ class AppTextFormField extends StatelessWidget {
     this.maxLines,
     this.minLines,
     this.onChanged,
+    this.textAlign = TextAlign.start,
   });
 
   final TextEditingController controller;
@@ -38,6 +39,7 @@ class AppTextFormField extends StatelessWidget {
   final int? maxLines;
   final int? minLines;
   final Function(String)? onChanged;
+  final TextAlign textAlign;
 
   @override
   Widget build(BuildContext context) {
@@ -55,6 +57,7 @@ class AppTextFormField extends StatelessWidget {
       maxLines: maxLines,
       minLines: minLines,
       onChanged: onChanged,
+      textAlign: textAlign,
       decoration:
           decoration ??
           InputDecoration(
