@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:store_app/features/products/domain/entity/product_entity.dart';
 import 'package:store_app/features/products/presentation/bloc/products_bloc.dart';
 import 'package:store_app/features/products/presentation/bloc/products_event.dart';
@@ -14,12 +15,17 @@ class FakeProductsEvent extends Fake implements ProductsEvent {}
 
 class MockProductsBloc extends Mock implements ProductsBloc {}
 
-void main() {
+void main() async {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  SharedPreferences.setMockInitialValues({});
+  await EasyLocalization.ensureInitialized();
+
+  late MockProductsBloc mockProductsBloc;
+
   setUpAll(() async {
     registerFallbackValue(FakeProductsEvent());
     await initializeDateFormatting('en', null);
   });
-  late MockProductsBloc mockProductsBloc;
 
   setUp(() {
     mockProductsBloc = MockProductsBloc();
@@ -38,83 +44,92 @@ void main() {
     mockProductsBloc.close();
   });
 
-  testWidgets('ProductPage displays product information when loaded', (
-    WidgetTester tester,
-  ) async {
-    final testProduct = const ProductEntity(
-      id: 1,
-      title: 'Test Product',
-      price: 20,
-      description: 'This is a test product description.',
-      category: 'Test Category',
-      images: ['image1.jpg', 'image2.jpg'],
-    );
+  group('ProductPage Tests', () {
+    testWidgets('ProductPage displays product information when loaded', (
+      WidgetTester tester,
+    ) async {
+      final testProduct = const ProductEntity(
+        id: 1,
+        title: 'Test Product',
+        price: 20,
+        description: 'This is a test product description.',
+        category: 'Test Category',
+        images: ['image1.jpg', 'image2.jpg'],
+      );
 
-    // Set up the state to return the loaded product
-    when(
-      () => mockProductsBloc.state,
-    ).thenReturn(ProductsState(product: testProduct, isProductLoading: false));
-    // Make the bloc emit the state when listened to
-    when(() => mockProductsBloc.stream).thenAnswer(
-      (_) => Stream.value(
+      // Set up the state to return the loaded product
+      when(() => mockProductsBloc.state).thenReturn(
         ProductsState(product: testProduct, isProductLoading: false),
-      ),
-    );
+      );
+      // Make the bloc emit the state when listened to
+      when(() => mockProductsBloc.stream).thenAnswer(
+        (_) => Stream.value(
+          ProductsState(product: testProduct, isProductLoading: false),
+        ),
+      );
 
-    await tester.pumpWidget(
-      EasyLocalization(
-        supportedLocales: const [Locale('en'), Locale('ru')],
-        path: 'assets/translations',
-        fallbackLocale: const Locale('en'),
-        startLocale: const Locale('en'),
-        saveLocale: false,
-        useOnlyLangCode: true,
-        child: MaterialApp(
-          home: BlocProvider<ProductsBloc>.value(
-            value: mockProductsBloc,
-            child: const ProductPage(id: '1'),
+      await tester.pumpWidget(
+        EasyLocalization(
+          supportedLocales: const [Locale('en'), Locale('ru')],
+          path: 'assets/translations',
+          fallbackLocale: const Locale('en'),
+          startLocale: const Locale('en'),
+          saveLocale: false,
+          useOnlyLangCode: true,
+          ignorePluralRules: false,
+          child: Builder(
+            builder: (context) => MaterialApp(
+              locale: context.locale,
+              supportedLocales: context.supportedLocales,
+              localizationsDelegates: context.localizationDelegates,
+              home: BlocProvider<ProductsBloc>.value(
+                value: mockProductsBloc,
+                child: const ProductPage(id: '1'),
+              ),
+            ),
           ),
         ),
-      ),
-    );
+      );
 
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump(const Duration(milliseconds: 100));
 
-    expect(find.text(testProduct.title), findsOneWidget);
-    expect(find.text('\$${testProduct.price}'), findsOneWidget);
-    expect(find.text(testProduct.description ?? ''), findsOneWidget);
-  });
+      expect(find.text(testProduct.title), findsOneWidget);
+      expect(find.text('\$${testProduct.price}'), findsOneWidget);
+      expect(find.text(testProduct.description ?? ''), findsOneWidget);
+    });
 
-  testWidgets('ProductPage shows loading indicator when product is loading', (
-    WidgetTester tester,
-  ) async {
-    when(() => mockProductsBloc.state)
-        .thenReturn(const ProductsState(isProductLoading: true));
-    when(() => mockProductsBloc.stream).thenAnswer(
-      (_) => Stream.value(const ProductsState(isProductLoading: true)),
-    );
+    testWidgets('ProductPage shows loading indicator when product is loading', (
+      WidgetTester tester,
+    ) async {
+      when(() => mockProductsBloc.state)
+          .thenReturn(const ProductsState(isProductLoading: true));
+      when(() => mockProductsBloc.stream).thenAnswer(
+        (_) => Stream.value(const ProductsState(isProductLoading: true)),
+      );
 
-    await tester.pumpWidget(
-      EasyLocalization(
-        supportedLocales: const [Locale('en'), Locale('ru')],
-        path: 'assets/translations',
-        fallbackLocale: const Locale('en'),
-        startLocale: const Locale('en'),
-        saveLocale: false,
-        useOnlyLangCode: true,
-        child: MaterialApp(
-          home: BlocProvider<ProductsBloc>.value(
-            value: mockProductsBloc,
-            child: const ProductPage(id: '1'),
+      await tester.pumpWidget(
+        EasyLocalization(
+          supportedLocales: const [Locale('en'), Locale('ru')],
+          path: 'assets/translations',
+          fallbackLocale: const Locale('en'),
+          startLocale: const Locale('en'),
+          saveLocale: false,
+          useOnlyLangCode: true,
+          child: MaterialApp(
+            home: BlocProvider<ProductsBloc>.value(
+              value: mockProductsBloc,
+              child: const ProductPage(id: '1'),
+            ),
           ),
         ),
-      ),
-    );
+      );
 
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
 
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    });
   });
 }

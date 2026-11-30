@@ -27,8 +27,8 @@ class _ProductPageState extends State<ProductPage> {
 
   @override
   void initState() {
-    context.read<ProductsBloc>().add(ProductFetched(widget.id));
     super.initState();
+    context.read<ProductsBloc>().add(ProductFetched(widget.id));
   }
 
   @override
