@@ -1,6 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:store_app/app/routes/pages.dart';
 import 'package:store_app/core/presentation/widgets/app_loader.dart';
 import 'package:store_app/core/presentation/widgets/app_message.dart';
 import 'package:store_app/core/presentation/widgets/no_items_widget.dart';
@@ -96,6 +98,15 @@ class _ProductsPageState extends State<ProductsPage> {
                                       ProductsSearchStarted(search: search),
                                     );
                                   },
+                                ),
+                              ),
+                              IconButton(
+                                onPressed: () {
+                                  context.push(Pages.cart);
+                                },
+                                icon: const Icon(
+                                  Icons.shopping_cart_checkout,
+                                  size: 24.0,
                                 ),
                               ),
                             ],

@@ -60,7 +60,9 @@
     }
   },
   "productScreen": {
-    "screenName": "Product"
+    "screenName": "Product",
+    "brand": "Brand",
+    "category": "Category"
   },
   "addProductScreen": {
     "screenName": "Add product",
@@ -100,6 +102,10 @@
     "modalTitle": "Geolocation is not available",
     "modalText": "Open the Settings to allow it?",
     "kmFromYou": "km from you"
+  },
+  "cartScreen": {
+    "screenName": "Cart",
+    "buy": "Buy"
   },
   "fieldValidation": {
     "fieldIsRequired": "This field is required!",

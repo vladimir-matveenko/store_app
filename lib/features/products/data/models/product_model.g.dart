@@ -6,36 +6,61 @@ part of 'product_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_ProductModel _$ProductModelFromJson(Map<String, dynamic> json) =>
-    _ProductModel(
-      id: (json['id'] as num?)?.toInt(),
-      title: json['title'] as String,
-      slug: json['slug'] as String?,
-      price: (json['price'] as num).toDouble(),
-      description: json['description'] as String,
-      discountPercentage: (json['discountPercentage'] as num?)?.toDouble(),
-      category: json['category'] as String?,
-      images:
-          (json['images'] as List<dynamic>?)
-              ?.map((e) => e as String)
-              .toList() ??
-          [],
-      creationAt: json['creationAt'] == null
-          ? null
-          : DateTime.parse(json['creationAt'] as String),
-      updatedAt: json['updatedAt'] == null
-          ? null
-          : DateTime.parse(json['updatedAt'] as String),
-    );
+_ProductModel _$ProductModelFromJson(
+  Map<String, dynamic> json,
+) => _ProductModel(
+  id: (json['id'] as num?)?.toInt(),
+  title: json['title'] as String?,
+  description: json['description'] as String?,
+  category: json['category'] as String?,
+  price: (json['price'] as num?)?.toDouble(),
+  discountPercentage: (json['discountPercentage'] as num?)?.toDouble(),
+  rating: (json['rating'] as num?)?.toDouble(),
+  stock: (json['stock'] as num?)?.toInt(),
+  tags: (json['tags'] as List<dynamic>?)?.map((e) => e as String).toList(),
+  brand: json['brand'] as String?,
+  sku: json['sku'] as String?,
+  weight: (json['weight'] as num?)?.toInt(),
+  dimensions: json['dimensions'] == null
+      ? null
+      : DimensionsModel.fromJson(json['dimensions'] as Map<String, dynamic>),
+  warrantyInformation: json['warrantyInformation'] as String?,
+  shippingInformation: json['shippingInformation'] as String?,
+  availabilityStatus: json['availabilityStatus'] as String?,
+  reviews: (json['reviews'] as List<dynamic>?)
+      ?.map((e) => ReviewsModel.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  returnPolicy: json['returnPolicy'] as String?,
+  minimumOrderQuantity: (json['minimumOrderQuantity'] as num?)?.toInt(),
+  meta: json['meta'] == null
+      ? null
+      : MetaModel.fromJson(json['meta'] as Map<String, dynamic>),
+  images: (json['images'] as List<dynamic>?)?.map((e) => e as String).toList(),
+  thumbnail: json['thumbnail'] as String?,
+);
 
 Map<String, dynamic> _$ProductModelToJson(_ProductModel instance) =>
     <String, dynamic>{
-      'title': instance.title,
-      'price': instance.price,
-      'description': instance.description,
+      'id': ?instance.id,
+      'title': ?instance.title,
+      'description': ?instance.description,
+      'category': ?instance.category,
+      'price': ?instance.price,
       'discountPercentage': ?instance.discountPercentage,
-      'categoryId': ?instance.categoryId,
-      'images': instance.images,
-      'creationAt': ?instance.creationAt?.toIso8601String(),
-      'updatedAt': ?instance.updatedAt?.toIso8601String(),
+      'rating': ?instance.rating,
+      'stock': ?instance.stock,
+      'tags': ?instance.tags,
+      'brand': ?instance.brand,
+      'sku': ?instance.sku,
+      'weight': ?instance.weight,
+      'dimensions': ?instance.dimensions?.toJson(),
+      'warrantyInformation': ?instance.warrantyInformation,
+      'shippingInformation': ?instance.shippingInformation,
+      'availabilityStatus': ?instance.availabilityStatus,
+      'reviews': ?instance.reviews?.map((e) => e.toJson()).toList(),
+      'returnPolicy': ?instance.returnPolicy,
+      'minimumOrderQuantity': ?instance.minimumOrderQuantity,
+      'meta': ?instance.meta?.toJson(),
+      'images': ?instance.images,
+      'thumbnail': ?instance.thumbnail,
     };

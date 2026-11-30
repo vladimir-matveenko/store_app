@@ -8,10 +8,14 @@ part of 'category_model.dart';
 
 _CategoryModel _$CategoryModelFromJson(Map<String, dynamic> json) =>
     _CategoryModel(
-      id: (json['id'] as num?)?.toInt(),
-      name: json['name'] as String,
+      name: json['name'] as String?,
       slug: json['slug'] as String?,
+      url: json['url'] as String?,
     );
 
 Map<String, dynamic> _$CategoryModelToJson(_CategoryModel instance) =>
-    <String, dynamic>{'name': instance.name};
+    <String, dynamic>{
+      'name': ?instance.name,
+      'slug': ?instance.slug,
+      'url': ?instance.url,
+    };

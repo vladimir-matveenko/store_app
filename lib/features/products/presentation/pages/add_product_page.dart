@@ -28,6 +28,7 @@ class _AddProductPageState extends State<AddProductPage> {
   late ThemeData theme;
   late TextTheme textTheme;
   late ProductModel product;
+  final _selectedCategory = ValueNotifier<String>('');
   final _formKey = GlobalKey<FormState>();
   final _titleController = TextEditingController();
   final _priceController = TextEditingController();
@@ -35,13 +36,14 @@ class _AddProductPageState extends State<AddProductPage> {
 
   void handleCreateProduct(ProductsState state) {
     if (_formKey.currentState!.validate()) {
-      if (state.createdProductCategoryId?.isNotEmpty == true &&
+      if (_selectedCategory.value.isNotEmpty &&
           state.pickedImages?.isNotEmpty == true) {
         bloc.add(
           ProductCreated(
             title: _titleController.text,
             description: _descriptionController.text,
             price: double.tryParse(_priceController.text) ?? 0,
+            category: _selectedCategory.value,
           ),
         );
       } else {
@@ -102,6 +104,7 @@ class _AddProductPageState extends State<AddProductPage> {
           _titleController.text = '';
           _descriptionController.text = '';
           _priceController.text = '';
+          _selectedCategory.value = '';
         }
         if (state.error?.isNotEmpty == true) {
           AppMessage.error(context, message: state.error!);
@@ -118,17 +121,18 @@ class _AddProductPageState extends State<AddProductPage> {
               spacing: 16.0,
               crossAxisAlignment: .start,
               children: [
-                CategoriesList(
-                  categories: state.categories,
-                  selectedCategory: state.createdProductCategoryId,
-                  onTap: (category) {
-                    if (!isLoading) {
-                      bloc.add(
-                        CreatedProductCategorySelected(
-                          categoryId: category.slug,
-                        ),
-                      );
-                    }
+                ValueListenableBuilder(
+                  valueListenable: _selectedCategory,
+                  builder: (context, value, child) {
+                    return CategoriesList(
+                      categories: state.categories,
+                      selectedCategory: value,
+                      onTap: (category) {
+                        if (!isLoading) {
+                          _selectedCategory.value = category.slug;
+                        }
+                      },
+                    );
                   },
                 ),
                 Text(

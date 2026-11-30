@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CategoryModel {
 
-@JsonKey(includeFromJson: true, includeToJson: false) int? get id; String get name;@JsonKey(includeFromJson: true, includeToJson: false) String? get slug;
+ String? get name; String? get slug; String? get url;
 /// Create a copy of CategoryModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $CategoryModelCopyWith<CategoryModel> get copyWith => _$CategoryModelCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as CategoryModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CategoryModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.slug, _this.slug) || other.slug == _this.slug));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CategoryModel&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.slug, _this.slug) || other.slug == _this.slug)&&(identical(other.url, _this.url) || other.url == _this.url));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as CategoryModel;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.slug);
+  return Object.hash(runtimeType,_this.name,_this.slug,_this.url);
 }
 
 @override
 String toString() {
   final _this = this as CategoryModel;
-  return 'CategoryModel(id: ${_this.id}, name: ${_this.name}, slug: ${_this.slug})';
+  return 'CategoryModel(name: ${_this.name}, slug: ${_this.slug}, url: ${_this.url})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $CategoryModelCopyWith<$Res>  {
   factory $CategoryModelCopyWith(CategoryModel value, $Res Function(CategoryModel) _then) = _$CategoryModelCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(includeFromJson: true, includeToJson: false) int? id, String name,@JsonKey(includeFromJson: true, includeToJson: false) String? slug
+ String? name, String? slug, String? url
 });
 
 
@@ -71,11 +71,11 @@ class _$CategoryModelCopyWithImpl<$Res>
 
 /// Create a copy of CategoryModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? name = null,Object? slug = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = freezed,Object? slug = freezed,Object? url = freezed,}) {
   return _then(CategoryModel(
-id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int?,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,slug: freezed == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
+name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String?,slug: freezed == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
+as String?,url: freezed == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -161,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(includeFromJson: true, includeToJson: false)  int? id,  String name, @JsonKey(includeFromJson: true, includeToJson: false)  String? slug)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? name,  String? slug,  String? url)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CategoryModel() when $default != null:
-return $default(_that.id,_that.name,_that.slug);case _:
+return $default(_that.name,_that.slug,_that.url);case _:
   return orElse();
 
 }
@@ -182,10 +182,10 @@ return $default(_that.id,_that.name,_that.slug);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(includeFromJson: true, includeToJson: false)  int? id,  String name, @JsonKey(includeFromJson: true, includeToJson: false)  String? slug)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? name,  String? slug,  String? url)  $default,) {final _that = this;
 switch (_that) {
 case _CategoryModel():
-return $default(_that.id,_that.name,_that.slug);case _:
+return $default(_that.name,_that.slug,_that.url);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -202,10 +202,10 @@ return $default(_that.id,_that.name,_that.slug);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(includeFromJson: true, includeToJson: false)  int? id,  String name, @JsonKey(includeFromJson: true, includeToJson: false)  String? slug)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? name,  String? slug,  String? url)?  $default,) {final _that = this;
 switch (_that) {
 case _CategoryModel() when $default != null:
-return $default(_that.id,_that.name,_that.slug);case _:
+return $default(_that.name,_that.slug,_that.url);case _:
   return null;
 
 }
@@ -217,12 +217,12 @@ return $default(_that.id,_that.name,_that.slug);case _:
 @JsonSerializable()
 
 class _CategoryModel extends CategoryModel {
-  const _CategoryModel({@JsonKey(includeFromJson: true, includeToJson: false) this.id, required this.name, @JsonKey(includeFromJson: true, includeToJson: false) this.slug}): super._();
+  const _CategoryModel({this.name, this.slug, this.url}): super._();
   factory _CategoryModel.fromJson(Map<String, dynamic> json) => _$CategoryModelFromJson(json);
 
-@override@JsonKey(includeFromJson: true, includeToJson: false) final  int? id;
-@override final  String name;
-@override@JsonKey(includeFromJson: true, includeToJson: false) final  String? slug;
+@override final  String? name;
+@override final  String? slug;
+@override final  String? url;
 
 /// Create a copy of CategoryModel
 /// with the given fields replaced by the non-null parameter values.
@@ -237,18 +237,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CategoryModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.slug, slug) || other.slug == slug));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CategoryModel&&(identical(other.name, name) || other.name == name)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.url, url) || other.url == url));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,slug);
+    return Object.hash(runtimeType,name,slug,url);
 }
 
 @override
 String toString() {
-    return 'CategoryModel(id: $id, name: $name, slug: $slug)';
+    return 'CategoryModel(name: $name, slug: $slug, url: $url)';
 }
 
 
@@ -259,7 +259,7 @@ abstract mixin class _$CategoryModelCopyWith<$Res> implements $CategoryModelCopy
   factory _$CategoryModelCopyWith(_CategoryModel value, $Res Function(_CategoryModel) _then) = __$CategoryModelCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(includeFromJson: true, includeToJson: false) int? id, String name,@JsonKey(includeFromJson: true, includeToJson: false) String? slug
+ String? name, String? slug, String? url
 });
 
 
@@ -276,11 +276,11 @@ class __$CategoryModelCopyWithImpl<$Res>
 
 /// Create a copy of CategoryModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? name = null,Object? slug = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = freezed,Object? slug = freezed,Object? url = freezed,}) {
   return _then(_CategoryModel(
-id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int?,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,slug: freezed == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
+name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String?,slug: freezed == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
+as String?,url: freezed == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

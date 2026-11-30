@@ -4,17 +4,15 @@ import 'package:store_app/features/products/domain/entity/category_entity.dart';
 import '../../../../app/utils/utils.dart';
 
 part 'category_model.freezed.dart';
+
 part 'category_model.g.dart';
 
 @freezed
 abstract class CategoryModel with _$CategoryModel {
   const CategoryModel._();
 
-  const factory CategoryModel({
-    @JsonKey(includeFromJson: true, includeToJson: false) int? id,
-    required String name,
-    @JsonKey(includeFromJson: true, includeToJson: false) String? slug,
-  }) = _CategoryModel;
+  const factory CategoryModel({String? name, String? slug, String? url}) =
+      _CategoryModel;
 
   factory CategoryModel.fromJson(Map<String, dynamic> json) =>
       _$CategoryModelFromJson(json);
@@ -26,5 +24,5 @@ abstract class CategoryModel with _$CategoryModel {
 
 extension CategoryModelExt on CategoryModel {
   CategoryEntity toEntity() =>
-      CategoryEntity(id: (id ?? 0).toString(), name: name, slug: slug ?? '');
+      CategoryEntity(name: name ?? '', slug: slug ?? '', url: url ?? '');
 }

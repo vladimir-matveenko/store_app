@@ -1,9 +1,13 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:store_app/features/products/data/models/dimensions_model.dart';
+import 'package:store_app/features/products/data/models/meta_model.dart';
+import 'package:store_app/features/products/data/models/reviews_model.dart';
 import 'package:store_app/features/products/domain/entity/product_entity.dart';
 
 import '../../../../app/utils/utils.dart';
 
 part 'product_model.freezed.dart';
+
 part 'product_model.g.dart';
 
 @freezed
@@ -11,17 +15,28 @@ abstract class ProductModel with _$ProductModel {
   const ProductModel._();
 
   const factory ProductModel({
-    @JsonKey(includeToJson: false, includeFromJson: true) int? id,
-    required String title,
-    @JsonKey(includeToJson: false, includeFromJson: true) String? slug,
-    required double price,
-    required String description,
+    int? id,
+    String? title,
+    String? description,
+    String? category,
+    double? price,
     double? discountPercentage,
-    @JsonKey(includeToJson: false, includeFromJson: true) String? category,
-    @JsonKey(includeToJson: true, includeFromJson: false) int? categoryId,
-    @JsonKey(defaultValue: []) required List<String> images,
-    DateTime? creationAt,
-    DateTime? updatedAt,
+    double? rating,
+    int? stock,
+    List<String>? tags,
+    String? brand,
+    String? sku,
+    int? weight,
+    DimensionsModel? dimensions,
+    String? warrantyInformation,
+    String? shippingInformation,
+    String? availabilityStatus,
+    List<ReviewsModel>? reviews,
+    String? returnPolicy,
+    int? minimumOrderQuantity,
+    MetaModel? meta,
+    List<String>? images,
+    String? thumbnail,
   }) = _ProductModel;
 
   factory ProductModel.fromJson(Map<String, dynamic> json) =>
@@ -34,15 +49,27 @@ abstract class ProductModel with _$ProductModel {
 
 extension ProductModelExt on ProductModel {
   ProductEntity toEntity() => ProductEntity(
-    id: id.toString(),
-    title: title,
-    slug: slug ?? '',
-    price: price,
-    discountPercentage: discountPercentage,
+    id: id,
+    title: title ?? '',
     description: description,
     category: category ?? '',
+    price: price ?? 0,
+    discountPercentage: discountPercentage,
+    rating: rating,
+    stock: stock,
+    tags: tags,
+    brand: brand,
+    sku: sku,
+    weight: weight,
+    dimensions: dimensions?.toEntity(),
+    warrantyInformation: warrantyInformation,
+    shippingInformation: shippingInformation,
+    availabilityStatus: availabilityStatus,
+    reviews: reviews?.map((e) => e.toEntity()).toList(),
+    returnPolicy: returnPolicy,
+    minimumOrderQuantity: minimumOrderQuantity,
+    meta: meta?.toEntity(),
     images: images,
-    creationAt: creationAt,
-    updatedAt: updatedAt,
+    thumbnail: thumbnail,
   );
 }

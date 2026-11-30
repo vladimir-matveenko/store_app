@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:store_app/features/cart/presentation/bloc/cart_bloc.dart';
 
 import '../app/routes/router.dart';
 import '../core/data/services/auth_session_manager.dart';
@@ -37,6 +38,7 @@ class _MyAppState extends State<MyApp> {
   final productsBloc = getIt<ProductsBloc>();
   final usersBloc = getIt<UsersBloc>();
   final locationsBloc = getIt<LocationsBloc>();
+  final cartBloc = getIt<CartBloc>();
 
   @override
   void initState() {
@@ -65,6 +67,7 @@ class _MyAppState extends State<MyApp> {
         BlocProvider(create: (_) => productsBloc),
         BlocProvider(create: (_) => usersBloc),
         BlocProvider(create: (_) => locationsBloc),
+        BlocProvider(create: (_) => cartBloc),
       ],
       child: BlocBuilder<ThemeCubit, ThemeState>(
         builder: (context, state) {

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:go_router/go_router.dart';
 import 'package:injectable/injectable.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:store_app/features/cart/presentation/pages/cart_page.dart';
 import 'package:store_app/features/locations/presentation/pages/locations_page.dart';
 import 'package:store_app/features/products/presentation/pages/add_product_page.dart';
 import 'package:store_app/features/profile/presentation/routes/create_profile_route.dart';
@@ -89,6 +90,11 @@ class AppRouter {
         path: Pages.camera,
         pageBuilder: (context, state) =>
             const NoTransitionPage(child: CameraPage()),
+      ),
+      GoRoute(
+        path: Pages.cart,
+        pageBuilder: (context, state) =>
+            const NoTransitionPage(child: CartPage()),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
