@@ -1,131 +1,131 @@
 {
-  "okText": "OK",
-  "cancelText": "Cancel",
-  "updatedAt": "Updated at:",
-  "you": "You",
-  "close": "Close",
-  "retry": "Retry",
+  "addProductScreen": {
+    "addImages": "Add images (< 3)",
+    "createBtn": "Create",
+    "createdSuccess": "Created successful",
+    "fieldDescription": "Description",
+    "fieldPrice": "Price",
+    "fieldTitle": "Title",
+    "screenName": "Add product"
+  },
   "bottomNavBar": {
     "homeTab": "Home",
-    "usersTab": "Users",
     "locationsTab": "Locations",
-    "profileTab": "Profile"
+    "profileTab": "Profile",
+    "usersTab": "Users"
   },
-  "loginScreen": {
-    "screenName": "Login",
-    "fieldNameEmail": "Email",
-    "fieldNamePassword": "Password",
-    "btnLogin": "Login",
-    "dontHaveAccount": "Don't have an account?"
+  "cancelText": "Cancel",
+  "cartScreen": {
+    "buy": "Buy",
+    "screenName": "Cart"
   },
+  "close": "Close",
   "createProfileScreen": {
-    "screenName": "Create account",
+    "addAvatar": "Add avatar!",
+    "btnCreate": "Create profile",
+    "createSuccessMessage": "Your profile has been successfully created. Please log in to start using the app.",
     "fieldFirstName": "First name",
     "fieldLastName": "Last name",
     "fieldUserName": "Nickname",
-    "btnCreate": "Create profile",
-    "createSuccessMessage": "Your profile has been successfully created. Please log in to start using the app.",
-    "userRoles": {
-      "user": "User",
-      "admin": "Admin",
-      "moderator": "Moderator"
-    },
-    "addAvatar": "Add avatar!",
     "imageSource": {
       "camera": "Camera",
       "gallery": "Gallery"
+    },
+    "screenName": "Create account",
+    "userRoles": {
+      "admin": "Admin",
+      "moderator": "Moderator",
+      "user": "User"
     }
   },
   "createUserScreen": {
-    "screenName": "Create user",
     "btnCreate": "Create user",
-    "created": "User created successful"
+    "created": "User created successful",
+    "screenName": "Create user"
   },
   "editProfileScreen": {
-    "screenName": "Edit profile",
     "btnSave": "Save changes",
-    "updated": "Profile changed successful",
-    "notAvailable": "This feature isn't available for the test user. Create the own one to get access to the feature"
+    "notAvailable": "This feature isn't available for the test user. Create the own one to get access to the feature",
+    "screenName": "Edit profile",
+    "updated": "Profile changed successful"
+  },
+  "errors": {
+    "camera": {
+      "cameraAccessDenied": "Camera permission was denied.",
+      "cameraAccessDeniedWithoutPrompt": "Camera permission was previously denied. Please allow camera access in system settings.",
+      "cameraAccessRestricted": "Camera access is restricted on this device.",
+      "unableInitialize": "Unable to initialize camera"
+    },
+    "logoutError": "Logout error",
+    "noItemsAvailable": "No items available",
+    "serverError": "Server error",
+    "unauthorizedError": "Unauthorized error",
+    "unknownError": "Unknown error",
+    "wrongEmailOrPassword": "Wrong email or password"
+  },
+  "fieldValidation": {
+    "enterEmail": "Enter email",
+    "enterPassword": "Enter password",
+    "fieldIsRequired": "This field is required!",
+    "minPasLength": "Min length is 8 chars",
+    "notEmpty": "Must be not empty"
+  },
+  "locationsScreen": {
+    "kmFromYou": "km from you",
+    "latitude": "latitude:",
+    "list": "List",
+    "longitude": "longitude:",
+    "map": "Map",
+    "modalText": "Open the Settings to allow it?",
+    "modalTitle": "Geolocation is not available",
+    "screenName": "Locations"
+  },
+  "loginScreen": {
+    "btnLogin": "Login",
+    "dontHaveAccount": "Don't have an account?",
+    "fieldNameEmail": "Email",
+    "fieldNamePassword": "Password",
+    "screenName": "Login"
+  },
+  "okText": "OK",
+  "productScreen": {
+    "brand": "Brand",
+    "category": "Category",
+    "screenName": "Product"
   },
   "productsScreen": {
-    "screenName": "Products",
+    "areYouSureProduct": "Are you sure you want to delete product?",
     "delete": "Delete",
     "deleteProduct": "Delete product",
     "deletedSuccessful": "Product deleted successful",
-    "areYouSureProduct": "Are you sure you want to delete product?",
+    "screenName": "Products",
     "sorting": {
-      "default": "Default",
       "ascending": "From low price",
+      "default": "Default",
       "descending": "From high price"
     }
   },
-  "productScreen": {
-    "screenName": "Product",
-    "brand": "Brand",
-    "category": "Category"
+  "profileScreen": {
+    "btnLogout": "Logout",
+    "langEn": "English",
+    "langRu": "Russian",
+    "role": "Role",
+    "screenName": "Profile",
+    "themeDark": "Dark theme",
+    "themeLight": "Light theme"
   },
-  "addProductScreen": {
-    "screenName": "Add product",
-    "addImages": "Add images (< 3)",
-    "fieldTitle": "Title",
-    "fieldPrice": "Price",
-    "fieldDescription": "Description",
-    "createBtn": "Create",
-    "createdSuccess": "Created successful"
+  "retry": "Retry",
+  "updatedAt": "Updated at:",
+  "userScreen": {
+    "screenName": "User"
   },
   "usersScreen": {
     "screenName": "Users",
     "sorting": {
-      "default": "Default",
       "ascending": "First name A-Z",
+      "default": "Default",
       "descending": "First name Z-A"
     }
   },
-  "userScreen": {
-    "screenName": "User"
-  },
-  "profileScreen": {
-    "screenName": "Profile",
-    "btnLogout": "Logout",
-    "langEn": "English",
-    "langRu": "Russian",
-    "themeDark": "Dark theme",
-    "themeLight": "Light theme",
-    "role": "Role"
-  },
-  "locationsScreen": {
-    "screenName": "Locations",
-    "latitude": "latitude:",
-    "longitude": "longitude:",
-    "list": "List",
-    "map": "Map",
-    "modalTitle": "Geolocation is not available",
-    "modalText": "Open the Settings to allow it?",
-    "kmFromYou": "km from you"
-  },
-  "cartScreen": {
-    "screenName": "Cart",
-    "buy": "Buy"
-  },
-  "fieldValidation": {
-    "fieldIsRequired": "This field is required!",
-    "enterEmail": "Enter email",
-    "enterPassword": "Enter password",
-    "notEmpty": "Must be not empty",
-    "minPasLength": "Min length is 8 chars"
-  },
-  "errors": {
-    "wrongEmailOrPassword": "Wrong email or password",
-    "serverError": "Server error",
-    "unauthorizedError": "Unauthorized error",
-    "logoutError": "Logout error",
-    "noItemsAvailable": "No items available",
-    "unknownError": "Unknown error",
-    "camera": {
-      "unableInitialize": "Unable to initialize camera",
-      "cameraAccessDenied": "Camera permission was denied.",
-      "cameraAccessDeniedWithoutPrompt": "Camera permission was previously denied. Please allow camera access in system settings.",
-      "cameraAccessRestricted": "Camera access is restricted on this device."
-    }
-  }
+  "you": "You"
 }
