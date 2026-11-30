@@ -55,7 +55,7 @@ class _CartPageState extends State<CartPage> {
                         mainAxisAlignment: .end,
                         children: [
                           Text(
-                            '\$${state.cart?.total}',
+                            '\$${state.cart?.total.toStringAsFixed(2)}',
                             style: textTheme.titleLarge?.copyWith(
                               fontWeight: FontWeight.w600,
                             ),

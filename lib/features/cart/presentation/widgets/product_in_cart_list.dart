@@ -1,7 +1,11 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:store_app/core/presentation/widgets/image_box.dart';
 import 'package:store_app/core/presentation/widgets/scroll_up_wrapper.dart';
+import 'package:store_app/core/presentation/widgets/value_counter.dart';
 import 'package:store_app/features/cart/domain/entity/product_in_cart_entity.dart';
+import 'package:store_app/features/cart/presentation/bloc/cart_bloc.dart';
+import 'package:store_app/features/cart/presentation/bloc/cart_event.dart';
 import 'package:store_app/features/products/presentation/widgets/price_widget.dart';
 
 class ProductInCartList extends StatelessWidget {
@@ -17,6 +21,7 @@ class ProductInCartList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final bloc = context.read<CartBloc>();
     return ScrollUpWrapper(
       controller: scrollController,
       child: ListView.separated(
@@ -27,7 +32,20 @@ class ProductInCartList extends StatelessWidget {
         shrinkWrap: true,
         itemBuilder: (context, index) {
           final product = products[index];
-          return ListItem(key: ValueKey(product.id), product: product);
+          return ListItem(
+            key: ValueKey(product.id),
+            product: product,
+            onQuantityChanged: (quantity) {
+              bloc.add(
+                CartUpdated(
+                  cartId: bloc.state.cart?.id ?? 0,
+                  products: [
+                    ProductInCartEntity(id: product.id, quantity: quantity),
+                  ],
+                ),
+              );
+            },
+          );
         },
         separatorBuilder: (context, index) => Divider(
           height: 16.0,
@@ -40,9 +58,14 @@ class ProductInCartList extends StatelessWidget {
 }
 
 class ListItem extends StatelessWidget {
-  const ListItem({super.key, required this.product});
+  const ListItem({
+    super.key,
+    required this.product,
+    required this.onQuantityChanged,
+  });
 
   final ProductInCartEntity product;
+  final Function(int) onQuantityChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -70,10 +93,21 @@ class ListItem extends StatelessWidget {
             ),
           ],
         ),
-        PriceWidget(
-          useBlackText: false,
-          price: product.price ?? 0,
-          discountPercentage: product.discountPercentage,
+        Row(
+          spacing: 12.0,
+          mainAxisAlignment: .start,
+          children: [
+            ValueCounter(
+              initialValue: product.quantity ?? 1,
+              minValue: 1,
+              onChanged: onQuantityChanged,
+            ),
+            PriceWidget(
+              useBlackText: false,
+              price: product.price ?? 0,
+              discountPercentage: product.discountPercentage,
+            ),
+          ],
         ),
       ],
     );

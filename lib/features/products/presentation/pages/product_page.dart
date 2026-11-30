@@ -8,6 +8,7 @@ import 'package:store_app/features/products/presentation/bloc/products_bloc.dart
 import 'package:store_app/features/products/presentation/bloc/products_event.dart';
 import 'package:store_app/features/products/presentation/widgets/carousel_slider_item.dart';
 import 'package:store_app/features/products/presentation/widgets/price_widget.dart';
+import 'package:store_app/features/products/presentation/widgets/product_rating_widget.dart';
 
 import '../../../../core/presentation/widgets/app_loader.dart';
 import '../bloc/products_state.dart';
@@ -26,15 +27,20 @@ class _ProductPageState extends State<ProductPage> {
 
   @override
   void initState() {
-    context.read<ProductsBloc>().add(ProductFetched(widget.id));
     super.initState();
+    context.read<ProductsBloc>().add(ProductFetched(widget.id));
   }
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final textTheme = theme.textTheme;
     return BlocBuilder<ProductsBloc, ProductsState>(
       builder: (context, state) {
+        final reviews = state.product?.reviews?.length ?? 0;
+        final reviewsColor = reviews > 0
+            ? theme.colorScheme.primary
+            : theme.disabledColor;
         return state.isProductLoading
             ? const AppLoader()
             : Padding(
@@ -80,6 +86,19 @@ class _ProductPageState extends State<ProductPage> {
                               price: state.product?.price ?? 0,
                               discountPercentage:
                                   state.product?.discountPercentage,
+                            ),
+                            Row(
+                              spacing: 4.0,
+                              children: [
+                                if (state.product != null)
+                                  ProductRatingWidget(product: state.product!),
+                                Text(
+                                  'productScreen.reviews'.plural(reviews),
+                                  style: textTheme.bodyMedium?.copyWith(
+                                    color: reviewsColor,
+                                  ),
+                                ),
+                              ],
                             ),
                             Text(
                               '${state.product?.title}',

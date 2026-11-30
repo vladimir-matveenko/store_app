@@ -55,7 +55,10 @@ class CartRemoteDataSourceImpl extends BaseRemoteDataSource
     return makeRequest<CartModel?>(() async {
       final response = await dio.put(
         'carts/$cartId',
-        data: {'products': products},
+        data: {
+          'merge': true,
+          'products': products.map((e) => e.toJson()).toList(),
+        },
       );
       if (response.data != null) {
         return CartModel.fromJson(response.data);
