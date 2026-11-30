@@ -2,12 +2,12 @@ import 'package:carousel_slider/carousel_controller.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:store_app/app/utils/extensions.dart';
 import 'package:store_app/core/presentation/widgets/carousel_slider.dart';
 import 'package:store_app/core/presentation/widgets/full_screen_image.dart';
 import 'package:store_app/features/products/presentation/bloc/products_bloc.dart';
 import 'package:store_app/features/products/presentation/bloc/products_event.dart';
 import 'package:store_app/features/products/presentation/widgets/carousel_slider_item.dart';
+import 'package:store_app/features/products/presentation/widgets/price_widget.dart';
 
 import '../../../../core/presentation/widgets/app_loader.dart';
 import '../bloc/products_state.dart';
@@ -46,10 +46,10 @@ class _ProductPageState extends State<ProductPage> {
                     spacing: 8.0,
                     children: [
                       CarouselSliderWidget(
-                        itemCount: state.product?.images.length ?? 0,
+                        itemCount: state.product?.images?.length ?? 0,
                         initialPage: 0,
                         itemBuilder: (context, index, x) {
-                          final image = state.product?.images[index];
+                          final image = state.product?.images?[index];
                           return GestureDetector(
                             onTap: () {
                               FullScreenImage.show(context, imageUrl: image!);
@@ -57,29 +57,56 @@ class _ProductPageState extends State<ProductPage> {
                             child: CarouselSliderItem(
                               image: image,
                               current: index,
-                              total: state.product?.images.length,
+                              total: state.product?.images?.length,
                             ),
                           );
                         },
                         controller: controller,
                       ),
-                      Text(
-                        '\$${state.product?.price}',
-                        style: textTheme.bodyLarge?.copyWith(
-                          fontWeight: FontWeight.w600,
+                      Container(
+                        padding: const EdgeInsets.all(16.0),
+                        decoration: BoxDecoration(
+                          color: Colors.white24.withValues(alpha: 0.7),
+                          borderRadius: const BorderRadius.only(
+                            bottomLeft: Radius.circular(12.0),
+                            bottomRight: Radius.circular(12.0),
+                          ),
                         ),
-                      ),
-                      Text(
-                        '${state.product?.title}',
-                        style: textTheme.bodyLarge,
-                      ),
-                      Text(
-                        '${state.product?.description}',
-                        style: textTheme.bodyMedium,
-                      ),
-                      Text(
-                        '${'updatedAt'.tr()} ${context.dateFormatter.format(state.product?.updatedAt ?? DateTime.now())}',
-                        style: textTheme.bodySmall,
+                        child: Column(
+                          spacing: 8.0,
+                          crossAxisAlignment: .start,
+                          children: [
+                            PriceWidget(
+                              price: state.product?.price ?? 0,
+                              discountPercentage:
+                                  state.product?.discountPercentage,
+                            ),
+                            Text(
+                              '${state.product?.title}',
+                              style: textTheme.bodyLarge?.copyWith(
+                                color: Colors.black,
+                              ),
+                            ),
+                            Text(
+                              '${'productScreen.brand'.tr()}: ${state.product?.brand}',
+                              style: textTheme.bodyLarge?.copyWith(
+                                color: Colors.black,
+                              ),
+                            ),
+                            Text(
+                              '${'productScreen.category'.tr()}: ${state.product?.category}',
+                              style: textTheme.bodyLarge?.copyWith(
+                                color: Colors.black,
+                              ),
+                            ),
+                            Text(
+                              '${state.product?.description}',
+                              style: textTheme.bodyMedium?.copyWith(
+                                color: Colors.black,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),

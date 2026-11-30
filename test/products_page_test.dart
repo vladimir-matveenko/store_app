@@ -49,15 +49,13 @@ void main() async {
     testWidgets('ProductsPage displays product information when loaded', (
       WidgetTester tester,
     ) async {
-      final testProduct = ProductEntity(
-        id: '1',
+      final testProduct = const ProductEntity(
+        id: 1,
         title: 'Test Product',
-        slug: 'test-product',
         price: 20.0,
         description: 'This is a test product description.',
         category: 'Test Category',
-        images: const ['image1.jpg', 'image2.jpg'],
-        updatedAt: DateTime(2024, 1, 1),
+        images: ['image1.jpg', 'image2.jpg'],
       );
 
       // Set up the state to return the loaded product
@@ -216,14 +214,12 @@ void main() async {
       final manyProducts = List.generate(
         20,
         (i) => ProductEntity(
-          id: i.toString(),
+          id: i,
           title: 'Product $i',
-          slug: 'product-$i',
           price: i.toDouble(),
           description: 'Description $i',
           category: 'Category $i',
           images: const ['image1.jpg'],
-          updatedAt: DateTime(2024, 1, 1),
         ),
       );
 

@@ -32,13 +32,10 @@ class ProductsEvent with _$ProductsEvent {
 
   const factory ProductsEvent.productFetched(String id) = ProductFetched;
 
-  const factory ProductsEvent.createdProductCategorySelected({
-    required String categoryId,
-  }) = CreatedProductCategorySelected;
-
   const factory ProductsEvent.productCreated({
     required String title,
     required String description,
+    required String category,
     required double price,
   }) = ProductCreated;
 

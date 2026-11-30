@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ProductModel {
 
-@JsonKey(includeToJson: false, includeFromJson: true) int? get id; String get title;@JsonKey(includeToJson: false, includeFromJson: true) String? get slug; double get price; String get description; double? get discountPercentage;@JsonKey(includeToJson: false, includeFromJson: true) String? get category;@JsonKey(includeToJson: true, includeFromJson: false) int? get categoryId;@JsonKey(defaultValue: []) List<String> get images; DateTime? get creationAt; DateTime? get updatedAt;
+ int? get id; String? get title; String? get description; String? get category; double? get price; double? get discountPercentage; double? get rating; int? get stock; List<String>? get tags; String? get brand; String? get sku; int? get weight; DimensionsModel? get dimensions; String? get warrantyInformation; String? get shippingInformation; String? get availabilityStatus; List<ReviewsModel>? get reviews; String? get returnPolicy; int? get minimumOrderQuantity; MetaModel? get meta; List<String>? get images; String? get thumbnail;
 /// Create a copy of ProductModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $ProductModelCopyWith<ProductModel> get copyWith => _$ProductModelCopyWithImpl<P
 @override
 bool operator ==(Object other) {
   final _this = this as ProductModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.slug, _this.slug) || other.slug == _this.slug)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.discountPercentage, _this.discountPercentage) || other.discountPercentage == _this.discountPercentage)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&const DeepCollectionEquality().equals(other.images, _this.images)&&(identical(other.creationAt, _this.creationAt) || other.creationAt == _this.creationAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.discountPercentage, _this.discountPercentage) || other.discountPercentage == _this.discountPercentage)&&(identical(other.rating, _this.rating) || other.rating == _this.rating)&&(identical(other.stock, _this.stock) || other.stock == _this.stock)&&const DeepCollectionEquality().equals(other.tags, _this.tags)&&(identical(other.brand, _this.brand) || other.brand == _this.brand)&&(identical(other.sku, _this.sku) || other.sku == _this.sku)&&(identical(other.weight, _this.weight) || other.weight == _this.weight)&&(identical(other.dimensions, _this.dimensions) || other.dimensions == _this.dimensions)&&(identical(other.warrantyInformation, _this.warrantyInformation) || other.warrantyInformation == _this.warrantyInformation)&&(identical(other.shippingInformation, _this.shippingInformation) || other.shippingInformation == _this.shippingInformation)&&(identical(other.availabilityStatus, _this.availabilityStatus) || other.availabilityStatus == _this.availabilityStatus)&&const DeepCollectionEquality().equals(other.reviews, _this.reviews)&&(identical(other.returnPolicy, _this.returnPolicy) || other.returnPolicy == _this.returnPolicy)&&(identical(other.minimumOrderQuantity, _this.minimumOrderQuantity) || other.minimumOrderQuantity == _this.minimumOrderQuantity)&&(identical(other.meta, _this.meta) || other.meta == _this.meta)&&const DeepCollectionEquality().equals(other.images, _this.images)&&(identical(other.thumbnail, _this.thumbnail) || other.thumbnail == _this.thumbnail));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ProductModel;
-  return Object.hash(runtimeType,_this.id,_this.title,_this.slug,_this.price,_this.description,_this.discountPercentage,_this.category,_this.categoryId,const DeepCollectionEquality().hash(_this.images),_this.creationAt,_this.updatedAt);
+  return Object.hashAll([runtimeType,_this.id,_this.title,_this.description,_this.category,_this.price,_this.discountPercentage,_this.rating,_this.stock,const DeepCollectionEquality().hash(_this.tags),_this.brand,_this.sku,_this.weight,_this.dimensions,_this.warrantyInformation,_this.shippingInformation,_this.availabilityStatus,const DeepCollectionEquality().hash(_this.reviews),_this.returnPolicy,_this.minimumOrderQuantity,_this.meta,const DeepCollectionEquality().hash(_this.images),_this.thumbnail]);
 }
 
 @override
 String toString() {
   final _this = this as ProductModel;
-  return 'ProductModel(id: ${_this.id}, title: ${_this.title}, slug: ${_this.slug}, price: ${_this.price}, description: ${_this.description}, discountPercentage: ${_this.discountPercentage}, category: ${_this.category}, categoryId: ${_this.categoryId}, images: ${_this.images}, creationAt: ${_this.creationAt}, updatedAt: ${_this.updatedAt})';
+  return 'ProductModel(id: ${_this.id}, title: ${_this.title}, description: ${_this.description}, category: ${_this.category}, price: ${_this.price}, discountPercentage: ${_this.discountPercentage}, rating: ${_this.rating}, stock: ${_this.stock}, tags: ${_this.tags}, brand: ${_this.brand}, sku: ${_this.sku}, weight: ${_this.weight}, dimensions: ${_this.dimensions}, warrantyInformation: ${_this.warrantyInformation}, shippingInformation: ${_this.shippingInformation}, availabilityStatus: ${_this.availabilityStatus}, reviews: ${_this.reviews}, returnPolicy: ${_this.returnPolicy}, minimumOrderQuantity: ${_this.minimumOrderQuantity}, meta: ${_this.meta}, images: ${_this.images}, thumbnail: ${_this.thumbnail})';
 }
 
 
@@ -54,11 +54,11 @@ abstract mixin class $ProductModelCopyWith<$Res>  {
   factory $ProductModelCopyWith(ProductModel value, $Res Function(ProductModel) _then) = _$ProductModelCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(includeToJson: false, includeFromJson: true) int? id, String title,@JsonKey(includeToJson: false, includeFromJson: true) String? slug, double price, String description, double? discountPercentage,@JsonKey(includeToJson: false, includeFromJson: true) String? category,@JsonKey(includeToJson: true, includeFromJson: false) int? categoryId,@JsonKey(defaultValue: []) List<String> images, DateTime? creationAt, DateTime? updatedAt
+ int? id, String? title, String? description, String? category, double? price, double? discountPercentage, double? rating, int? stock, List<String>? tags, String? brand, String? sku, int? weight, DimensionsModel? dimensions, String? warrantyInformation, String? shippingInformation, String? availabilityStatus, List<ReviewsModel>? reviews, String? returnPolicy, int? minimumOrderQuantity, MetaModel? meta, List<String>? images, String? thumbnail
 });
 
 
-
+$DimensionsModelCopyWith<$Res>? get dimensions;$MetaModelCopyWith<$Res>? get meta;
 
 }
 /// @nodoc
@@ -71,23 +71,58 @@ class _$ProductModelCopyWithImpl<$Res>
 
 /// Create a copy of ProductModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? title = null,Object? slug = freezed,Object? price = null,Object? description = null,Object? discountPercentage = freezed,Object? category = freezed,Object? categoryId = freezed,Object? images = null,Object? creationAt = freezed,Object? updatedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? title = freezed,Object? description = freezed,Object? category = freezed,Object? price = freezed,Object? discountPercentage = freezed,Object? rating = freezed,Object? stock = freezed,Object? tags = freezed,Object? brand = freezed,Object? sku = freezed,Object? weight = freezed,Object? dimensions = freezed,Object? warrantyInformation = freezed,Object? shippingInformation = freezed,Object? availabilityStatus = freezed,Object? reviews = freezed,Object? returnPolicy = freezed,Object? minimumOrderQuantity = freezed,Object? meta = freezed,Object? images = freezed,Object? thumbnail = freezed,}) {
   return _then(ProductModel(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int?,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
-as String,slug: freezed == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
-as String?,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
-as double,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String,discountPercentage: freezed == discountPercentage ? _self.discountPercentage : discountPercentage // ignore: cast_nullable_to_non_nullable
-as double?,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
-as String?,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
-as int?,images: null == images ? _self.images : images // ignore: cast_nullable_to_non_nullable
-as List<String>,creationAt: freezed == creationAt ? _self.creationAt : creationAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as int?,title: freezed == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as String?,price: freezed == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as double?,discountPercentage: freezed == discountPercentage ? _self.discountPercentage : discountPercentage // ignore: cast_nullable_to_non_nullable
+as double?,rating: freezed == rating ? _self.rating : rating // ignore: cast_nullable_to_non_nullable
+as double?,stock: freezed == stock ? _self.stock : stock // ignore: cast_nullable_to_non_nullable
+as int?,tags: freezed == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
+as List<String>?,brand: freezed == brand ? _self.brand : brand // ignore: cast_nullable_to_non_nullable
+as String?,sku: freezed == sku ? _self.sku : sku // ignore: cast_nullable_to_non_nullable
+as String?,weight: freezed == weight ? _self.weight : weight // ignore: cast_nullable_to_non_nullable
+as int?,dimensions: freezed == dimensions ? _self.dimensions : dimensions // ignore: cast_nullable_to_non_nullable
+as DimensionsModel?,warrantyInformation: freezed == warrantyInformation ? _self.warrantyInformation : warrantyInformation // ignore: cast_nullable_to_non_nullable
+as String?,shippingInformation: freezed == shippingInformation ? _self.shippingInformation : shippingInformation // ignore: cast_nullable_to_non_nullable
+as String?,availabilityStatus: freezed == availabilityStatus ? _self.availabilityStatus : availabilityStatus // ignore: cast_nullable_to_non_nullable
+as String?,reviews: freezed == reviews ? _self.reviews : reviews // ignore: cast_nullable_to_non_nullable
+as List<ReviewsModel>?,returnPolicy: freezed == returnPolicy ? _self.returnPolicy : returnPolicy // ignore: cast_nullable_to_non_nullable
+as String?,minimumOrderQuantity: freezed == minimumOrderQuantity ? _self.minimumOrderQuantity : minimumOrderQuantity // ignore: cast_nullable_to_non_nullable
+as int?,meta: freezed == meta ? _self.meta : meta // ignore: cast_nullable_to_non_nullable
+as MetaModel?,images: freezed == images ? _self.images : images // ignore: cast_nullable_to_non_nullable
+as List<String>?,thumbnail: freezed == thumbnail ? _self.thumbnail : thumbnail // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
+/// Create a copy of ProductModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$DimensionsModelCopyWith<$Res>? get dimensions {
+    if (_self.dimensions == null) {
+    return null;
+  }
 
+  return $DimensionsModelCopyWith<$Res>(_self.dimensions!, (value) {
+    return _then(_self.copyWith(dimensions: value));
+  });
+}/// Create a copy of ProductModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$MetaModelCopyWith<$Res>? get meta {
+    if (_self.meta == null) {
+    return null;
+  }
+
+  return $MetaModelCopyWith<$Res>(_self.meta!, (value) {
+    return _then(_self.copyWith(meta: value));
+  });
+}
 }
 
 
@@ -169,10 +204,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(includeToJson: false, includeFromJson: true)  int? id,  String title, @JsonKey(includeToJson: false, includeFromJson: true)  String? slug,  double price,  String description,  double? discountPercentage, @JsonKey(includeToJson: false, includeFromJson: true)  String? category, @JsonKey(includeToJson: true, includeFromJson: false)  int? categoryId, @JsonKey(defaultValue: [])  List<String> images,  DateTime? creationAt,  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? id,  String? title,  String? description,  String? category,  double? price,  double? discountPercentage,  double? rating,  int? stock,  List<String>? tags,  String? brand,  String? sku,  int? weight,  DimensionsModel? dimensions,  String? warrantyInformation,  String? shippingInformation,  String? availabilityStatus,  List<ReviewsModel>? reviews,  String? returnPolicy,  int? minimumOrderQuantity,  MetaModel? meta,  List<String>? images,  String? thumbnail)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProductModel() when $default != null:
-return $default(_that.id,_that.title,_that.slug,_that.price,_that.description,_that.discountPercentage,_that.category,_that.categoryId,_that.images,_that.creationAt,_that.updatedAt);case _:
+return $default(_that.id,_that.title,_that.description,_that.category,_that.price,_that.discountPercentage,_that.rating,_that.stock,_that.tags,_that.brand,_that.sku,_that.weight,_that.dimensions,_that.warrantyInformation,_that.shippingInformation,_that.availabilityStatus,_that.reviews,_that.returnPolicy,_that.minimumOrderQuantity,_that.meta,_that.images,_that.thumbnail);case _:
   return orElse();
 
 }
@@ -190,10 +225,10 @@ return $default(_that.id,_that.title,_that.slug,_that.price,_that.description,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(includeToJson: false, includeFromJson: true)  int? id,  String title, @JsonKey(includeToJson: false, includeFromJson: true)  String? slug,  double price,  String description,  double? discountPercentage, @JsonKey(includeToJson: false, includeFromJson: true)  String? category, @JsonKey(includeToJson: true, includeFromJson: false)  int? categoryId, @JsonKey(defaultValue: [])  List<String> images,  DateTime? creationAt,  DateTime? updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? id,  String? title,  String? description,  String? category,  double? price,  double? discountPercentage,  double? rating,  int? stock,  List<String>? tags,  String? brand,  String? sku,  int? weight,  DimensionsModel? dimensions,  String? warrantyInformation,  String? shippingInformation,  String? availabilityStatus,  List<ReviewsModel>? reviews,  String? returnPolicy,  int? minimumOrderQuantity,  MetaModel? meta,  List<String>? images,  String? thumbnail)  $default,) {final _that = this;
 switch (_that) {
 case _ProductModel():
-return $default(_that.id,_that.title,_that.slug,_that.price,_that.description,_that.discountPercentage,_that.category,_that.categoryId,_that.images,_that.creationAt,_that.updatedAt);case _:
+return $default(_that.id,_that.title,_that.description,_that.category,_that.price,_that.discountPercentage,_that.rating,_that.stock,_that.tags,_that.brand,_that.sku,_that.weight,_that.dimensions,_that.warrantyInformation,_that.shippingInformation,_that.availabilityStatus,_that.reviews,_that.returnPolicy,_that.minimumOrderQuantity,_that.meta,_that.images,_that.thumbnail);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -210,10 +245,10 @@ return $default(_that.id,_that.title,_that.slug,_that.price,_that.description,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(includeToJson: false, includeFromJson: true)  int? id,  String title, @JsonKey(includeToJson: false, includeFromJson: true)  String? slug,  double price,  String description,  double? discountPercentage, @JsonKey(includeToJson: false, includeFromJson: true)  String? category, @JsonKey(includeToJson: true, includeFromJson: false)  int? categoryId, @JsonKey(defaultValue: [])  List<String> images,  DateTime? creationAt,  DateTime? updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? id,  String? title,  String? description,  String? category,  double? price,  double? discountPercentage,  double? rating,  int? stock,  List<String>? tags,  String? brand,  String? sku,  int? weight,  DimensionsModel? dimensions,  String? warrantyInformation,  String? shippingInformation,  String? availabilityStatus,  List<ReviewsModel>? reviews,  String? returnPolicy,  int? minimumOrderQuantity,  MetaModel? meta,  List<String>? images,  String? thumbnail)?  $default,) {final _that = this;
 switch (_that) {
 case _ProductModel() when $default != null:
-return $default(_that.id,_that.title,_that.slug,_that.price,_that.description,_that.discountPercentage,_that.category,_that.categoryId,_that.images,_that.creationAt,_that.updatedAt);case _:
+return $default(_that.id,_that.title,_that.description,_that.category,_that.price,_that.discountPercentage,_that.rating,_that.stock,_that.tags,_that.brand,_that.sku,_that.weight,_that.dimensions,_that.warrantyInformation,_that.shippingInformation,_that.availabilityStatus,_that.reviews,_that.returnPolicy,_that.minimumOrderQuantity,_that.meta,_that.images,_that.thumbnail);case _:
   return null;
 
 }
@@ -225,26 +260,55 @@ return $default(_that.id,_that.title,_that.slug,_that.price,_that.description,_t
 @JsonSerializable()
 
 class _ProductModel extends ProductModel {
-  const _ProductModel({@JsonKey(includeToJson: false, includeFromJson: true) this.id, required this.title, @JsonKey(includeToJson: false, includeFromJson: true) this.slug, required this.price, required this.description, this.discountPercentage, @JsonKey(includeToJson: false, includeFromJson: true) this.category, @JsonKey(includeToJson: true, includeFromJson: false) this.categoryId, @JsonKey(defaultValue: []) required  List<String> images, this.creationAt, this.updatedAt}): _images = images,super._();
+  const _ProductModel({this.id, this.title, this.description, this.category, this.price, this.discountPercentage, this.rating, this.stock,  List<String>? tags, this.brand, this.sku, this.weight, this.dimensions, this.warrantyInformation, this.shippingInformation, this.availabilityStatus,  List<ReviewsModel>? reviews, this.returnPolicy, this.minimumOrderQuantity, this.meta,  List<String>? images, this.thumbnail}): _tags = tags,_reviews = reviews,_images = images,super._();
   factory _ProductModel.fromJson(Map<String, dynamic> json) => _$ProductModelFromJson(json);
 
-@override@JsonKey(includeToJson: false, includeFromJson: true) final  int? id;
-@override final  String title;
-@override@JsonKey(includeToJson: false, includeFromJson: true) final  String? slug;
-@override final  double price;
-@override final  String description;
+@override final  int? id;
+@override final  String? title;
+@override final  String? description;
+@override final  String? category;
+@override final  double? price;
 @override final  double? discountPercentage;
-@override@JsonKey(includeToJson: false, includeFromJson: true) final  String? category;
-@override@JsonKey(includeToJson: true, includeFromJson: false) final  int? categoryId;
- final  List<String> _images;
-@override@JsonKey(defaultValue: []) List<String> get images {
-  if (_images is EqualUnmodifiableListView) return _images;
+@override final  double? rating;
+@override final  int? stock;
+ final  List<String>? _tags;
+@override List<String>? get tags {
+  final value = _tags;
+  if (value == null) return null;
+  if (_tags is EqualUnmodifiableListView) return _tags;
   // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_images);
+  return EqualUnmodifiableListView(value);
 }
 
-@override final  DateTime? creationAt;
-@override final  DateTime? updatedAt;
+@override final  String? brand;
+@override final  String? sku;
+@override final  int? weight;
+@override final  DimensionsModel? dimensions;
+@override final  String? warrantyInformation;
+@override final  String? shippingInformation;
+@override final  String? availabilityStatus;
+ final  List<ReviewsModel>? _reviews;
+@override List<ReviewsModel>? get reviews {
+  final value = _reviews;
+  if (value == null) return null;
+  if (_reviews is EqualUnmodifiableListView) return _reviews;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
+}
+
+@override final  String? returnPolicy;
+@override final  int? minimumOrderQuantity;
+@override final  MetaModel? meta;
+ final  List<String>? _images;
+@override List<String>? get images {
+  final value = _images;
+  if (value == null) return null;
+  if (_images is EqualUnmodifiableListView) return _images;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
+}
+
+@override final  String? thumbnail;
 
 /// Create a copy of ProductModel
 /// with the given fields replaced by the non-null parameter values.
@@ -259,18 +323,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductModel&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.price, price) || other.price == price)&&(identical(other.description, description) || other.description == description)&&(identical(other.discountPercentage, discountPercentage) || other.discountPercentage == discountPercentage)&&(identical(other.category, category) || other.category == category)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&const DeepCollectionEquality().equals(other.images, _images)&&(identical(other.creationAt, creationAt) || other.creationAt == creationAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductModel&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.price, price) || other.price == price)&&(identical(other.discountPercentage, discountPercentage) || other.discountPercentage == discountPercentage)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.stock, stock) || other.stock == stock)&&const DeepCollectionEquality().equals(other.tags, _tags)&&(identical(other.brand, brand) || other.brand == brand)&&(identical(other.sku, sku) || other.sku == sku)&&(identical(other.weight, weight) || other.weight == weight)&&(identical(other.dimensions, dimensions) || other.dimensions == dimensions)&&(identical(other.warrantyInformation, warrantyInformation) || other.warrantyInformation == warrantyInformation)&&(identical(other.shippingInformation, shippingInformation) || other.shippingInformation == shippingInformation)&&(identical(other.availabilityStatus, availabilityStatus) || other.availabilityStatus == availabilityStatus)&&const DeepCollectionEquality().equals(other.reviews, _reviews)&&(identical(other.returnPolicy, returnPolicy) || other.returnPolicy == returnPolicy)&&(identical(other.minimumOrderQuantity, minimumOrderQuantity) || other.minimumOrderQuantity == minimumOrderQuantity)&&(identical(other.meta, meta) || other.meta == meta)&&const DeepCollectionEquality().equals(other.images, _images)&&(identical(other.thumbnail, thumbnail) || other.thumbnail == thumbnail));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,title,slug,price,description,discountPercentage,category,categoryId,const DeepCollectionEquality().hash(_images),creationAt,updatedAt);
+    return Object.hashAll([runtimeType,id,title,description,category,price,discountPercentage,rating,stock,const DeepCollectionEquality().hash(_tags),brand,sku,weight,dimensions,warrantyInformation,shippingInformation,availabilityStatus,const DeepCollectionEquality().hash(_reviews),returnPolicy,minimumOrderQuantity,meta,const DeepCollectionEquality().hash(_images),thumbnail]);
 }
 
 @override
 String toString() {
-    return 'ProductModel(id: $id, title: $title, slug: $slug, price: $price, description: $description, discountPercentage: $discountPercentage, category: $category, categoryId: $categoryId, images: $images, creationAt: $creationAt, updatedAt: $updatedAt)';
+    return 'ProductModel(id: $id, title: $title, description: $description, category: $category, price: $price, discountPercentage: $discountPercentage, rating: $rating, stock: $stock, tags: $tags, brand: $brand, sku: $sku, weight: $weight, dimensions: $dimensions, warrantyInformation: $warrantyInformation, shippingInformation: $shippingInformation, availabilityStatus: $availabilityStatus, reviews: $reviews, returnPolicy: $returnPolicy, minimumOrderQuantity: $minimumOrderQuantity, meta: $meta, images: $images, thumbnail: $thumbnail)';
 }
 
 
@@ -281,11 +345,11 @@ abstract mixin class _$ProductModelCopyWith<$Res> implements $ProductModelCopyWi
   factory _$ProductModelCopyWith(_ProductModel value, $Res Function(_ProductModel) _then) = __$ProductModelCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(includeToJson: false, includeFromJson: true) int? id, String title,@JsonKey(includeToJson: false, includeFromJson: true) String? slug, double price, String description, double? discountPercentage,@JsonKey(includeToJson: false, includeFromJson: true) String? category,@JsonKey(includeToJson: true, includeFromJson: false) int? categoryId,@JsonKey(defaultValue: []) List<String> images, DateTime? creationAt, DateTime? updatedAt
+ int? id, String? title, String? description, String? category, double? price, double? discountPercentage, double? rating, int? stock, List<String>? tags, String? brand, String? sku, int? weight, DimensionsModel? dimensions, String? warrantyInformation, String? shippingInformation, String? availabilityStatus, List<ReviewsModel>? reviews, String? returnPolicy, int? minimumOrderQuantity, MetaModel? meta, List<String>? images, String? thumbnail
 });
 
 
-
+@override $DimensionsModelCopyWith<$Res>? get dimensions;@override $MetaModelCopyWith<$Res>? get meta;
 
 }
 /// @nodoc
@@ -298,24 +362,59 @@ class __$ProductModelCopyWithImpl<$Res>
 
 /// Create a copy of ProductModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? title = null,Object? slug = freezed,Object? price = null,Object? description = null,Object? discountPercentage = freezed,Object? category = freezed,Object? categoryId = freezed,Object? images = null,Object? creationAt = freezed,Object? updatedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? title = freezed,Object? description = freezed,Object? category = freezed,Object? price = freezed,Object? discountPercentage = freezed,Object? rating = freezed,Object? stock = freezed,Object? tags = freezed,Object? brand = freezed,Object? sku = freezed,Object? weight = freezed,Object? dimensions = freezed,Object? warrantyInformation = freezed,Object? shippingInformation = freezed,Object? availabilityStatus = freezed,Object? reviews = freezed,Object? returnPolicy = freezed,Object? minimumOrderQuantity = freezed,Object? meta = freezed,Object? images = freezed,Object? thumbnail = freezed,}) {
   return _then(_ProductModel(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int?,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
-as String,slug: freezed == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
-as String?,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
-as double,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String,discountPercentage: freezed == discountPercentage ? _self.discountPercentage : discountPercentage // ignore: cast_nullable_to_non_nullable
-as double?,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
-as String?,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
-as int?,images: null == images ? _self._images : images // ignore: cast_nullable_to_non_nullable
-as List<String>,creationAt: freezed == creationAt ? _self.creationAt : creationAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as int?,title: freezed == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as String?,price: freezed == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as double?,discountPercentage: freezed == discountPercentage ? _self.discountPercentage : discountPercentage // ignore: cast_nullable_to_non_nullable
+as double?,rating: freezed == rating ? _self.rating : rating // ignore: cast_nullable_to_non_nullable
+as double?,stock: freezed == stock ? _self.stock : stock // ignore: cast_nullable_to_non_nullable
+as int?,tags: freezed == tags ? _self._tags : tags // ignore: cast_nullable_to_non_nullable
+as List<String>?,brand: freezed == brand ? _self.brand : brand // ignore: cast_nullable_to_non_nullable
+as String?,sku: freezed == sku ? _self.sku : sku // ignore: cast_nullable_to_non_nullable
+as String?,weight: freezed == weight ? _self.weight : weight // ignore: cast_nullable_to_non_nullable
+as int?,dimensions: freezed == dimensions ? _self.dimensions : dimensions // ignore: cast_nullable_to_non_nullable
+as DimensionsModel?,warrantyInformation: freezed == warrantyInformation ? _self.warrantyInformation : warrantyInformation // ignore: cast_nullable_to_non_nullable
+as String?,shippingInformation: freezed == shippingInformation ? _self.shippingInformation : shippingInformation // ignore: cast_nullable_to_non_nullable
+as String?,availabilityStatus: freezed == availabilityStatus ? _self.availabilityStatus : availabilityStatus // ignore: cast_nullable_to_non_nullable
+as String?,reviews: freezed == reviews ? _self._reviews : reviews // ignore: cast_nullable_to_non_nullable
+as List<ReviewsModel>?,returnPolicy: freezed == returnPolicy ? _self.returnPolicy : returnPolicy // ignore: cast_nullable_to_non_nullable
+as String?,minimumOrderQuantity: freezed == minimumOrderQuantity ? _self.minimumOrderQuantity : minimumOrderQuantity // ignore: cast_nullable_to_non_nullable
+as int?,meta: freezed == meta ? _self.meta : meta // ignore: cast_nullable_to_non_nullable
+as MetaModel?,images: freezed == images ? _self._images : images // ignore: cast_nullable_to_non_nullable
+as List<String>?,thumbnail: freezed == thumbnail ? _self.thumbnail : thumbnail // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
+/// Create a copy of ProductModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$DimensionsModelCopyWith<$Res>? get dimensions {
+    if (_self.dimensions == null) {
+    return null;
+  }
 
+  return $DimensionsModelCopyWith<$Res>(_self.dimensions!, (value) {
+    return _then(_self.copyWith(dimensions: value));
+  });
+}/// Create a copy of ProductModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$MetaModelCopyWith<$Res>? get meta {
+    if (_self.meta == null) {
+    return null;
+  }
+
+  return $MetaModelCopyWith<$Res>(_self.meta!, (value) {
+    return _then(_self.copyWith(meta: value));
+  });
+}
 }
 
 // dart format on

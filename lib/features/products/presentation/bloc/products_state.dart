@@ -25,7 +25,6 @@ abstract class ProductsState with _$ProductsState {
     ProductEntity? product,
     @Default([]) List<CategoryEntity> categories,
     String? selectedCategory,
-    String? createdProductCategoryId,
     List<AppImageEntity>? pickedImages,
     List<String>? uploadedImages,
     Sorting? sorting,

@@ -11,6 +11,7 @@ class Pages {
   static const createUser = '/create-user';
   static const editProfile = 'edit-profile';
   static const camera = '/camera';
+  static const cart = '/cart';
 
   /// Shell routes
   static const products = '/products';

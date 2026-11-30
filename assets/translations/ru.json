@@ -1,125 +1,131 @@
 {
-  "okText": "ОК",
-  "cancelText": "Отмена",
-  "updatedAt": "Обновлено:",
-  "you": "Вы",
-  "close": "Закрыть",
-  "retry": "Повторить",
+  "addProductScreen": {
+    "addImages": "Добавьте фото (< 3)",
+    "createBtn": "Создать",
+    "createdSuccess": "Создано успешно",
+    "fieldDescription": "Описание",
+    "fieldPrice": "Цена",
+    "fieldTitle": "Заголовок",
+    "screenName": "Добавить товар"
+  },
   "bottomNavBar": {
     "homeTab": "Старт",
-    "usersTab": "Люди",
     "locationsTab": "Места",
-    "profileTab": "Профиль"
+    "profileTab": "Профиль",
+    "usersTab": "Люди"
   },
-  "loginScreen": {
-    "screenName": "Вход",
-    "fieldNameEmail": "Email",
-    "fieldNamePassword": "Пароль",
-    "btnLogin": "Войти",
-    "dontHaveAccount": "Еще нет акаунта?"
+  "cancelText": "Отмена",
+  "cartScreen": {
+    "buy": "Купить",
+    "screenName": "Корзина"
   },
+  "close": "Закрыть",
   "createProfileScreen": {
-    "screenName": "Создать аккаунт",
+    "addAvatar": "Добавьте аватар!",
+    "btnCreate": "Создать аккаунт",
+    "createSuccessMessage": "Поздравляем! Профиль успешно создан. Пожалуйста, войдите, чтобы начать пользоваться приложением.",
     "fieldFirstName": "Имя",
     "fieldLastName": "Фамилия",
     "fieldUserName": "Ник",
-    "btnCreate": "Создать аккаунт",
-    "createSuccessMessage": "Поздравляем! Профиль успешно создан. Пожалуйста, войдите, чтобы начать пользоваться приложением.",
-    "userRoles": {
-      "user": "Клиент",
-      "admin": "Админ",
-      "moderator": "Модератор"
-    },
-    "addAvatar": "Добавьте аватар!",
     "imageSource": {
       "camera": "Камера",
       "gallery": "Галлерея"
+    },
+    "screenName": "Создать аккаунт",
+    "userRoles": {
+      "admin": "Админ",
+      "moderator": "Модератор",
+      "user": "Клиент"
     }
   },
   "createUserScreen": {
-    "screenName": "Создать пользователя",
     "btnCreate": "Создать пользователя",
-    "created": "Клиент успеешно создан"
+    "created": "Клиент успеешно создан",
+    "screenName": "Создать пользователя"
   },
   "editProfileScreen": {
-    "screenName": "Редактировать профиль",
     "btnSave": "Сохранить изменения",
-    "updated": "Профиль изменен успешно",
-    "notAvailable": "Эта функция недоступна для тестового пользователя. Создайте собственного пользователя, чтобы получить к ней доступ."
+    "notAvailable": "Эта функция недоступна для тестового пользователя. Создайте собственного пользователя, чтобы получить к ней доступ.",
+    "screenName": "Редактировать профиль",
+    "updated": "Профиль изменен успешно"
+  },
+  "errors": {
+    "camera": {
+      "cameraAccessDenied": "Доступ к камере запрещен.",
+      "cameraAccessDeniedWithoutPrompt": "Доступ к камере был запрещен. Пожалуйста, разрешите доступ к камере в системных настройках.",
+      "cameraAccessRestricted": "Доступ к камере на этом устройстве ограничен.",
+      "unableInitialize": "Проблема инициализации камеры"
+    },
+    "logoutError": "Ошибка при выходе",
+    "noItemsAvailable": "Нет элементов для отображения",
+    "serverError": "Ошибка сервера",
+    "unauthorizedError": "Не авторизован",
+    "unknownError": "Unknown error",
+    "wrongEmailOrPassword": "Неверный email или пароль"
+  },
+  "fieldValidation": {
+    "enterEmail": "Введите email",
+    "enterPassword": "Введите пароль",
+    "fieldIsRequired": "Это поле обязательно!",
+    "minPasLength": "Минимальная длина 8 символов",
+    "notEmpty": "Введите значение"
+  },
+  "locationsScreen": {
+    "kmFromYou": "км от Вас",
+    "latitude": "широта:",
+    "list": "Список",
+    "longitude": "долгота:",
+    "map": "Карта",
+    "modalText": "Открыть настройки чтобы включить ее?",
+    "modalTitle": "Геолокация недоступна",
+    "screenName": "Места"
+  },
+  "loginScreen": {
+    "btnLogin": "Войти",
+    "dontHaveAccount": "Еще нет акаунта?",
+    "fieldNameEmail": "Email",
+    "fieldNamePassword": "Пароль",
+    "screenName": "Вход"
+  },
+  "okText": "ОК",
+  "productScreen": {
+    "brand": "Бренд",
+    "category": "Категория",
+    "screenName": "Товар"
   },
   "productsScreen": {
-    "screenName": "Товары",
+    "areYouSureProduct": "Вы уверены, что хотитет удалить товар?",
     "delete": "Удалить",
     "deleteProduct": "Удалить товар",
     "deletedSuccessful": "Товар удален",
-    "areYouSureProduct": "Вы уверены, что хотитет удалить товар?",
+    "screenName": "Товары",
     "sorting": {
-      "default": "По-умолчанию",
       "ascending": "От дешевых",
+      "default": "По-умолчанию",
       "descending": "От дорогих"
     }
   },
-  "productScreen": {
-    "screenName": "Товар"
+  "profileScreen": {
+    "btnLogout": "Выход",
+    "langEn": "Английский",
+    "langRu": "Русский",
+    "role": "Роль",
+    "screenName": "Профиль",
+    "themeDark": "Темная тема",
+    "themeLight": "Светлая тема"
   },
-  "addProductScreen": {
-    "screenName": "Добавить товар",
-    "addImages": "Добавьте фото (< 3)",
-    "fieldTitle": "Заголовок",
-    "fieldPrice": "Цена",
-    "fieldDescription": "Описание",
-    "createBtn": "Создать",
-    "createdSuccess": "Создано успешно"
+  "retry": "Повторить",
+  "updatedAt": "Обновлено:",
+  "userScreen": {
+    "screenName": "Клиент"
   },
   "usersScreen": {
     "screenName": "Клиенты",
     "sorting": {
-      "default": "По-умолчанию",
       "ascending": "Имя А-Я",
+      "default": "По-умолчанию",
       "descending": "Имя Я-А"
     }
   },
-  "userScreen": {
-    "screenName": "Клиент"
-  },
-  "profileScreen": {
-    "screenName": "Профиль",
-    "btnLogout": "Выход",
-    "langEn": "Английский",
-    "langRu": "Русский",
-    "themeDark": "Темная тема",
-    "themeLight": "Светлая тема",
-    "role": "Роль"
-  },
-  "locationsScreen": {
-    "screenName": "Места",
-    "latitude": "широта:",
-    "longitude": "долгота:",
-    "list": "Список",
-    "map": "Карта",
-    "modalTitle": "Геолокация недоступна",
-    "modalText": "Открыть настройки чтобы включить ее?",
-    "kmFromYou": "км от Вас"
-  },
-  "fieldValidation": {
-    "fieldIsRequired": "Это поле обязательно!",
-    "enterEmail": "Введите email",
-    "enterPassword": "Введите пароль",
-    "notEmpty": "Введите значение",
-    "minPasLength": "Минимальная длина 8 символов"
-  },
-  "errors": {
-    "wrongEmailOrPassword": "Неверный email или пароль",
-    "serverError": "Ошибка сервера",
-    "unauthorizedError": "Не авторизован",
-    "logoutError": "Ошибка при выходе",
-    "noItemsAvailable": "Нет элементов для отображения",
-    "unknownError": "Unknown error",
-    "camera": {
-      "unableInitialize": "Проблема инициализации камеры",
-      "cameraAccessDenied": "Доступ к камере запрещен.",
-      "cameraAccessDeniedWithoutPrompt": "Доступ к камере был запрещен. Пожалуйста, разрешите доступ к камере в системных настройках.",
-      "cameraAccessRestricted": "Доступ к камере на этом устройстве ограничен."
-    }
-  }
+  "you": "Вы"
 }

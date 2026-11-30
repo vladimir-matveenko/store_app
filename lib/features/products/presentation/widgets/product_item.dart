@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:store_app/core/presentation/widgets/image_box.dart';
+import 'package:store_app/features/products/presentation/widgets/price_widget.dart';
 
 import '../../../../app/routes/pages.dart';
 import '../../domain/entity/product_entity.dart';
@@ -25,7 +26,7 @@ class ProductItem extends StatelessWidget {
               child: ClipRRect(
                 borderRadius: .circular(12.0),
                 child: ImageBox(
-                  imageUrl: product.images.first,
+                  imageUrl: product.images?.first ?? product.thumbnail ?? '',
                   fit: BoxFit.cover,
                 ),
               ),
@@ -56,12 +57,9 @@ class ProductItem extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    Text(
-                      '\$${product.price}',
-                      style: textTheme.bodyLarge?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: Colors.black,
-                      ),
+                    PriceWidget(
+                      price: product.price,
+                      discountPercentage: product.discountPercentage,
                     ),
                   ],
                 ),

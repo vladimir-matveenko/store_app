@@ -37,8 +37,6 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
         productsCategorySelected: (e) => _onProductsCategorySelected(e, emit),
         productFetched: (e) => _onProductFetched(e, emit),
         categoriesFetched: (e) => _onCategoriesFetched(e, emit),
-        createdProductCategorySelected: (e) =>
-            _onCreatedProductCategorySelected(e, emit),
         imagePicked: (e) => _onImagePicked(e, emit),
         imageRemoved: (e) => _onImageRemoved(e, emit),
         productCreated: (e) => _onProductCreated(e, emit),
@@ -235,19 +233,6 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
     );
   }
 
-  /// Select category ID when the new product is creating
-  Future<void> _onCreatedProductCategorySelected(
-    CreatedProductCategorySelected event,
-    Emitter<ProductsState> emit,
-  ) async {
-    emit(
-      state.copyWith(
-        createdProductCategoryId: event.categoryId,
-        hasReachedMaxProducts: false,
-      ),
-    );
-  }
-
   Future<void> _onImagePicked(
     ImagePicked event,
     Emitter<ProductsState> emit,
@@ -288,7 +273,7 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
           title: event.title,
           price: event.price,
           description: event.description,
-          categoryId: int.tryParse(state.createdProductCategoryId ?? ''),
+          category: event.category,
           images: [],
         ),
       ),
@@ -337,8 +322,7 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
         isCreating: false,
         createdSuccessful: false,
         deletedSuccessful: false,
-        createdProductCategoryId: '',
-        error: '',
+        error: null,
         uploadedImages: [],
         pickedImages: [],
       ),

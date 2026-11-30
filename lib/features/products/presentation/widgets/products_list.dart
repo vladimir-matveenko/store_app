@@ -38,7 +38,7 @@ class ProductsList extends StatelessWidget {
                     okButtonColor: colorScheme.error,
                   );
                   if (result) {
-                    final id = int.tryParse(item.id) ?? 0;
+                    final id = item.id ?? 0;
                     bloc.add(ProductDeleted(id: id));
                   }
                 },

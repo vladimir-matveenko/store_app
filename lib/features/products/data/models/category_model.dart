@@ -10,11 +10,8 @@ part 'category_model.g.dart';
 abstract class CategoryModel with _$CategoryModel {
   const CategoryModel._();
 
-  const factory CategoryModel({
-    @JsonKey(includeFromJson: true, includeToJson: false) int? id,
-    required String name,
-    @JsonKey(includeFromJson: true, includeToJson: false) String? slug,
-  }) = _CategoryModel;
+  const factory CategoryModel({String? name, String? slug, String? url}) =
+      _CategoryModel;
 
   factory CategoryModel.fromJson(Map<String, dynamic> json) =>
       _$CategoryModelFromJson(json);
@@ -26,5 +23,5 @@ abstract class CategoryModel with _$CategoryModel {
 
 extension CategoryModelExt on CategoryModel {
   CategoryEntity toEntity() =>
-      CategoryEntity(id: (id ?? 0).toString(), name: name, slug: slug ?? '');
+      CategoryEntity(name: name ?? '', slug: slug ?? '', url: url ?? '');
 }

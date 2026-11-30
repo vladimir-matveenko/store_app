@@ -41,15 +41,13 @@ void main() {
   testWidgets('ProductPage displays product information when loaded', (
     WidgetTester tester,
   ) async {
-    final testProduct = ProductEntity(
-      id: '1',
+    final testProduct = const ProductEntity(
+      id: 1,
       title: 'Test Product',
-      slug: 'test-product',
       price: 20,
       description: 'This is a test product description.',
       category: 'Test Category',
-      images: const ['image1.jpg', 'image2.jpg'],
-      updatedAt: DateTime(2024, 1, 1),
+      images: ['image1.jpg', 'image2.jpg'],
     );
 
     // Set up the state to return the loaded product
@@ -85,7 +83,7 @@ void main() {
 
     expect(find.text(testProduct.title), findsOneWidget);
     expect(find.text('\$${testProduct.price}'), findsOneWidget);
-    expect(find.text(testProduct.description), findsOneWidget);
+    expect(find.text(testProduct.description ?? ''), findsOneWidget);
   });
 
   testWidgets('ProductPage shows loading indicator when product is loading', (
