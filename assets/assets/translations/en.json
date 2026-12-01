@@ -98,7 +98,11 @@
       "many": "{} reviews",
       "other": "{} reviews"
     },
-    "warranty": "Warranty"
+    "warranty": "Warranty",
+    "tabs": {
+      "aboutProduct": "About product",
+      "reviews": "Reviews"
+    }
   },
   "productsScreen": {
     "areYouSureProduct": "Are you sure you want to delete product?",
