@@ -1,7 +1,9 @@
+import 'dart:convert';
 import 'dart:developer';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:store_app/core/error/failure.dart';
@@ -124,5 +126,14 @@ class AppUtils {
         onDone?.call();
       }
     }
+  }
+
+  static Future<dynamic> loadJsonFromAssets(String jsonPath) async {
+    final String jsonString = await rootBundle.loadString(jsonPath);
+    final decoded = jsonDecode(jsonString);
+    if (decoded.runtimeType == List) {
+      return decoded as List<dynamic>;
+    }
+    return decoded as Map<String, dynamic>;
   }
 }

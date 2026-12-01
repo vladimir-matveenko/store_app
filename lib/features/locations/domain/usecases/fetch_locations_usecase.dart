@@ -17,16 +17,12 @@ class FetchLocationsUseCase
   Future<Either<Failure, List<LocationEntity>>> call(
     FetchLocationsParams params,
   ) async {
-    return await repository.fetchLocations(
-      origin: params.origin,
-      radius: params.radius,
-    );
+    return await repository.fetchLocations(params.jsonPath);
   }
 }
 
 class FetchLocationsParams {
-  FetchLocationsParams({this.origin, this.radius});
+  FetchLocationsParams({required this.jsonPath});
 
-  final List<double>? origin;
-  final int? radius;
+  final String jsonPath;
 }
