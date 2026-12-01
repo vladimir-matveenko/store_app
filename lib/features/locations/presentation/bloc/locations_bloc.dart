@@ -7,6 +7,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:injectable/injectable.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:store_app/app/constants/app_strings.dart';
 import 'package:store_app/features/locations/utils.dart';
 
 import '../../../../core/data/services/geolocation_service_interface.dart';
@@ -63,7 +64,7 @@ class LocationsBloc extends Bloc<LocationsEvent, LocationsState>
       locationAsked = true;
     }
     final result = await _fetchLocationsUseCase(
-      FetchLocationsParams(origin: event.origin, radius: event.radius),
+      FetchLocationsParams(jsonPath: AppStrings.assetLocationsPath),
     );
 
     result.fold(

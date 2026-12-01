@@ -49,8 +49,8 @@ import 'package:store_app/features/cart/domain/usecases/update_cart_usecase.dart
     as _i406;
 import 'package:store_app/features/cart/presentation/bloc/cart_bloc.dart'
     as _i899;
-import 'package:store_app/features/locations/data/data_sources/locations_remote_data_source.dart'
-    as _i253;
+import 'package:store_app/features/locations/data/data_sources/locations_local_data_source.dart'
+    as _i648;
 import 'package:store_app/features/locations/data/repository/locations_repository_impl.dart'
     as _i1007;
 import 'package:store_app/features/locations/domain/repository/locations_repository.dart'
@@ -170,6 +170,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i456.ProductsRemoteDataSource>(
       () => _i456.ProductsRemoteDataSourceImpl(gh<_i361.Dio>()),
     );
+    gh.lazySingleton<_i648.LocationsLocalDataSource>(
+      () => _i648.LocationsLocalDataSourceImpl(gh<_i361.Dio>()),
+    );
     gh.lazySingleton<_i689.GetThemeUseCase>(
       () => _i689.GetThemeUseCase(gh<_i892.ThemeRepository>()),
     );
@@ -182,19 +185,11 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i12.SetThemeUseCase>(),
       ),
     );
-    gh.lazySingleton<_i253.LocationsRemoteDataSource>(
-      () => _i253.LocationsRemoteDataSourceImpl(gh<_i361.Dio>()),
-    );
     gh.lazySingleton<_i520.CartRemoteDataSource>(
       () => _i520.CartRemoteDataSourceImpl(gh<_i361.Dio>()),
     );
     gh.lazySingleton<_i933.UsersRemoteDataSource>(
       () => _i933.UsersRemoteDataSourceImpl(gh<_i361.Dio>()),
-    );
-    gh.lazySingleton<_i192.LocationsRepository>(
-      () => _i1007.LocationsRepositoryImpl(
-        locationsRemoteDataSource: gh<_i253.LocationsRemoteDataSource>(),
-      ),
     );
     gh.lazySingleton<_i891.ProductsRepository>(
       () => _i1027.ProductsRepositoryImpl(
@@ -209,9 +204,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i1004.CartRepository>(
       () => _i683.CartRepositoryImpl(gh<_i520.CartRemoteDataSource>()),
-    );
-    gh.lazySingleton<_i965.FetchLocationsUseCase>(
-      () => _i965.FetchLocationsUseCase(gh<_i192.LocationsRepository>()),
     );
     gh.lazySingleton<_i666.UsersRepository>(
       () => _i294.UsersRepositoryImpl(
@@ -259,11 +251,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i218.CreateProfileUseCase>(
       () => _i218.CreateProfileUseCase(gh<_i666.UsersRepository>()),
     );
-    gh.lazySingleton<_i999.LocationsBloc>(
-      () => _i999.LocationsBloc(
-        gh<_i965.FetchLocationsUseCase>(),
-        gh<_i322.IGeolocationService>(),
-      ),
+    gh.lazySingleton<_i192.LocationsRepository>(
+      () =>
+          _i1007.LocationsRepositoryImpl(gh<_i648.LocationsLocalDataSource>()),
     );
     gh.lazySingleton<_i101.FetchCartUseCase>(
       () => _i101.FetchCartUseCase(gh<_i1004.CartRepository>()),
@@ -286,6 +276,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i243.UpdateProfileUseCase>(
       () => _i243.UpdateProfileUseCase(gh<_i558.ProfileRepository>()),
     );
+    gh.lazySingleton<_i965.FetchLocationsUseCase>(
+      () => _i965.FetchLocationsUseCase(gh<_i192.LocationsRepository>()),
+    );
     gh.lazySingleton<_i660.CheckAuthUseCase>(
       () => _i660.CheckAuthUseCase(gh<_i415.AuthRepository>()),
     );
@@ -306,6 +299,12 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i1011.UsersBloc(
         gh<_i623.FetchUsersUseCase>(),
         gh<_i617.FetchUserUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i999.LocationsBloc>(
+      () => _i999.LocationsBloc(
+        gh<_i965.FetchLocationsUseCase>(),
+        gh<_i322.IGeolocationService>(),
       ),
     );
     gh.factory<_i370.LoginBloc>(

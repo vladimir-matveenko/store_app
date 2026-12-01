@@ -18,6 +18,7 @@ class AppStrings {
 
   /// assets
   static const assetTranslationsPath = 'assets/translations';
+  static const assetLocationsPath = 'assets/locations/locations.json';
   static const String flagUsa = 'assets/svg_icons/flag_us.svg';
   static const String flagRu = 'assets/svg_icons/flag_ru.svg';
   static const String bag = 'assets/svg_icons/bag_plus.svg';

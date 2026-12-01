@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "name": "Sofia Home & Decor",
+    "description": "Магазин за стоки за дома, мебели, интериорни предмети и декоративни аксесоари.",
+    "latitude": 42.6977,
+    "longitude": 23.3219
+  },
+  {
+    "id": 2,
+    "name": "Plovdiv Electronics",
+    "description": "Магазин за домакински уреди, смартфони, компютри и електронни аксесоари.",
+    "latitude": 42.1354,
+    "longitude": 24.7453
+  },
+  {
+    "id": 3,
+    "name": "Varna Fashion Store",
+    "description": "Магазин за дрехи, обувки, чанти и модни аксесоари за мъже и жени.",
+    "latitude": 43.2141,
+    "longitude": 27.9147
+  },
+  {
+    "id": 4,
+    "name": "Burgas Tech Market",
+    "description": "Магазин за електроника, компютърна периферия, аудиотехника и модерни джаджи.",
+    "latitude": 42.5048,
+    "longitude": 27.4626
+  },
+  {
+    "id": 5,
+    "name": "Ruse Furniture House",
+    "description": "Магазин за мебели, осветителни тела и стоки за обзавеждане на дома.",
+    "latitude": 43.8356,
+    "longitude": 25.9657
+  },
+  {
+    "id": 6,
+    "name": "Stara Zagora Sport",
+    "description": "Магазин за спортни дрехи, обувки, фитнес уреди и стоки за активен отдих.",
+    "latitude": 42.4258,
+    "longitude": 25.6345
+  },
+  {
+    "id": 7,
+    "name": "Pleven Book & Stationery",
+    "description": "Магазин за книги, канцеларски материали, пособия за творчество и обучение.",
+    "latitude": 43.4170,
+    "longitude": 24.6067
+  },
+  {
+    "id": 8,
+    "name": "Veliko Tarnovo Decor",
+    "description": "Магазин за стоки за дома, домашен текстил, съдове и декоративни елементи.",
+    "latitude": 43.0757,
+    "longitude": 25.6172
+  },
+  {
+    "id": 9,
+    "name": "Blagoevgrad Auto Parts",
+    "description": "Магазин за автомобилни аксесоари, инструменти, резервни части и продукти за поддръжка на автомобили.",
+    "latitude": 42.0209,
+    "longitude": 23.0943
+  },
+  {
+    "id": 10,
+    "name": "Dobrich Kids & Toys",
+    "description": "Магазин за детски играчки, образователни игри, материали за творчество и детски аксесоари.",
+    "latitude": 43.5726,
+    "longitude": 27.8273
+  }
+]
