@@ -100,7 +100,11 @@
       "many": "{} отзывов",
       "other": "{} отзывов"
     },
-    "warranty": "Гарантия"
+    "warranty": "Гарантия",
+    "tabs": {
+      "aboutProduct": "О товаре",
+      "reviews": "Отзывы"
+    }
   },
   "productsScreen": {
     "areYouSureProduct": "Вы уверены, что хотитет удалить товар?",

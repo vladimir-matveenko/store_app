@@ -11,7 +11,7 @@ class ReviewsEntity extends Equatable {
 
   final int? rating;
   final String? comment;
-  final String? date;
+  final DateTime? date;
   final String? reviewerName;
   final String? reviewerEmail;
 
