@@ -70,10 +70,11 @@ class _ProductsPageState extends State<ProductsPage> {
         );
       },
       builder: (context, state) {
-        final isLoading = state.isCategoriesLoading || state.isProductLoading;
+        final isLoading = state.isCategoriesLoading || state.isProductsLoading;
         if (state.search == null && _searchController.text.isNotEmpty) {
           _searchController.clear();
         }
+
         return isLoading
             ? const AppLoader()
             : ScrollUpWrapper(

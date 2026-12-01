@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:store_app/core/presentation/theme/app_semantic_colors.dart';
 import 'package:store_app/features/products/domain/entity/category_entity.dart';
 
 @immutable
@@ -23,5 +24,15 @@ class ProductsUtils {
     return categories
         .where((category) => category.name.toLowerCase().contains(term))
         .toList();
+  }
+
+  static Color getAvailabilityColor(
+    BuildContext context, {
+    required String availability,
+  }) {
+    if (availability.trim().toLowerCase() == 'in stock') {
+      return Theme.of(context).extension<AppSemanticColors>()!.success;
+    }
+    return Colors.yellow;
   }
 }
