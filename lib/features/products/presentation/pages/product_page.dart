@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:store_app/core/presentation/widgets/custom_tab.dart';
 import 'package:store_app/core/presentation/widgets/custom_tab_bar.dart';
 import 'package:store_app/features/products/presentation/bloc/products_bloc.dart';
 import 'package:store_app/features/products/presentation/bloc/products_event.dart';
@@ -68,31 +69,25 @@ class _ProductPageState extends State<ProductPage>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     return Column(
       children: [
         Builder(
           key: ValueKey(context.locale),
           builder: (context) {
             return Padding(
-              padding: const .symmetric(horizontal: 8.0),
+              padding: const .all(8.0),
               child: CustomTabBar(
                 tabs: [
-                  'productScreen.tabs.aboutProduct'.tr(),
-                  'productScreen.tabs.reviews'.tr(),
+                  CustomTab(
+                    label: 'productScreen.tabs.aboutProduct'.tr(),
+                    isSelected: _tabController.index == 0,
+                  ),
+                  CustomTab(
+                    label: 'productScreen.tabs.reviews'.tr(),
+                    isSelected: _tabController.index == 1,
+                  ),
                 ],
-                selectedIndex: _tabController.index,
-                useDifferentBorderForOuter: true,
                 onTap: (i) => _tabController.animateTo(i),
-                barDecoration: const BoxDecoration(color: Colors.transparent),
-                barPadding: const .symmetric(vertical: 8.0),
-                buttonBorderRadius: 12.0,
-                buttonColor: theme.unselectedWidgetColor,
-                labelColor: theme.disabledColor,
-                selectedButtonColor: theme.colorScheme.primary,
-                selectedLabelColor: Colors.white,
-                separator: const SizedBox(),
-                fontSize: 14.0,
               ),
             );
           },
