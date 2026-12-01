@@ -1,7 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:store_app/app/constants/app_strings.dart';
 
 import '../../app/routes/pages.dart';
 
@@ -50,7 +52,10 @@ class MainScreenUtils {
         onPressed: () {
           context.go('${Pages.products}/${Pages.addProduct}');
         },
-        child: const Icon(Icons.add_shopping_cart),
+        child: SvgPicture.asset(
+          AppStrings.bag,
+          colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+        ),
       ),
       Pages.users => FloatingActionButton(
         onPressed: () {

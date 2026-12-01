@@ -1,14 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:store_app/app/routes/pages.dart';
 import 'package:store_app/core/presentation/widgets/app_loader.dart';
 import 'package:store_app/core/presentation/widgets/app_message.dart';
 import 'package:store_app/core/presentation/widgets/no_items_widget.dart';
 import 'package:store_app/core/presentation/widgets/scroll_up_wrapper.dart';
 import 'package:store_app/features/products/presentation/bloc/products_bloc.dart';
 import 'package:store_app/features/products/presentation/bloc/products_state.dart';
+import 'package:store_app/features/products/presentation/widgets/cart_button.dart';
 import 'package:store_app/features/products/presentation/widgets/categories_list.dart';
 import 'package:store_app/features/products/presentation/widgets/products_list.dart';
 import 'package:store_app/features/products/presentation/widgets/sorting_selector.dart';
@@ -25,20 +24,20 @@ class ProductsPage extends StatefulWidget {
 }
 
 class _ProductsPageState extends State<ProductsPage> {
-  late ProductsBloc bloc;
+  late ProductsBloc productsBloc;
   final _scrollController = ScrollController();
   final _searchController = TextEditingController();
 
   void _onScroll() {
     if (ProductsUtils.isBottom(_scrollController)) {
-      bloc.add(const NextProductsFetched());
+      productsBloc.add(const NextProductsFetched());
     }
   }
 
   @override
   void initState() {
     super.initState();
-    bloc = context.read<ProductsBloc>();
+    productsBloc = context.read<ProductsBloc>();
     _scrollController.addListener(_onScroll);
   }
 
@@ -65,7 +64,7 @@ class _ProductsPageState extends State<ProductsPage> {
           context,
           message: 'productsScreen.deletedSuccessful'.tr(),
           onClose: () {
-            bloc.add(const DataRemoved());
+            productsBloc.add(const DataRemoved());
           },
         );
       },
@@ -95,21 +94,13 @@ class _ProductsPageState extends State<ProductsPage> {
                                 child: AppSearchBar(
                                   controller: _searchController,
                                   onChanged: (search) {
-                                    bloc.add(
+                                    productsBloc.add(
                                       ProductsSearchStarted(search: search),
                                     );
                                   },
                                 ),
                               ),
-                              IconButton(
-                                onPressed: () {
-                                  context.push(Pages.cart);
-                                },
-                                icon: const Icon(
-                                  Icons.shopping_cart_checkout,
-                                  size: 24.0,
-                                ),
-                              ),
+                              const CartButton(),
                             ],
                           ),
                         ),
@@ -123,7 +114,7 @@ class _ProductsPageState extends State<ProductsPage> {
                             onTap: (category) {
                               final isSelected =
                                   category.slug == state.selectedCategory;
-                              bloc.add(
+                              productsBloc.add(
                                 ProductsCategorySelected(
                                   categoryId: isSelected ? '' : category.slug,
                                 ),
@@ -140,7 +131,7 @@ class _ProductsPageState extends State<ProductsPage> {
                             builder: (context) {
                               return SortingSelector(
                                 onChanged: (value) {
-                                  bloc.add(
+                                  productsBloc.add(
                                     ProductsSortingChanged(sorting: value),
                                   );
                                 },

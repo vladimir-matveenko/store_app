@@ -65,7 +65,7 @@ class ProductItem extends StatelessWidget {
                     Row(
                       spacing: 4.0,
                       children: [
-                        ProductRatingWidget(product: product),
+                        ProductRatingWidget(rating: product.rating),
                         Icon(Icons.comment, size: 16.0, color: reviewsColor),
                         Text(
                           (product.reviews?.length ?? 0).toString(),

@@ -9,7 +9,7 @@ abstract class ReviewsModel with _$ReviewsModel {
   const factory ReviewsModel({
     int? rating,
     String? comment,
-    String? date,
+    DateTime? date,
     String? reviewerName,
     String? reviewerEmail,
   }) = _ReviewsModel;

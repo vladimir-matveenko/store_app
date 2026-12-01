@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:store_app/core/presentation/widgets/rating_stars.dart';
-import 'package:store_app/features/products/domain/entity/product_entity.dart';
 
 class ProductRatingWidget extends StatelessWidget {
-  const new({super.key, required this.product});
+  const new({super.key, required this.rating, this.useBlackText = true});
 
-  final ProductEntity product;
+  final double? rating;
+  final bool useBlackText;
 
   @override
   Widget build(BuildContext context) {
@@ -14,14 +14,13 @@ class ProductRatingWidget extends StatelessWidget {
     return Row(
       spacing: 4.0,
       children: [
-        RatingStars(
-          rating: product.rating ?? 0,
-          emptyColor: theme.disabledColor,
-        ),
-        if (product.rating != null)
+        RatingStars(rating: rating ?? 0, emptyColor: theme.disabledColor),
+        if (rating != null)
           Text(
-            product.rating.toString(),
-            style: textTheme.bodyMedium?.copyWith(color: Colors.black),
+            rating.toString(),
+            style: textTheme.bodyMedium?.copyWith(
+              color: useBlackText ? Colors.black : null,
+            ),
           ),
       ],
     );

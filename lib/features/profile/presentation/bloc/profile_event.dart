@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../products/domain/entity/app_image_entity.dart';
 
@@ -8,7 +9,9 @@ part 'profile_event.freezed.dart';
 
 @freezed
 class ProfileEvent with _$ProfileEvent {
-  const factory ProfileEvent.userProfileRequested() = UserProfileRequested;
+  const factory ProfileEvent.userProfileRequested({
+    VoidCallback? onProfileLoaded,
+  }) = UserProfileRequested;
 
   const factory ProfileEvent.createProfileRequested({
     required String firstName,

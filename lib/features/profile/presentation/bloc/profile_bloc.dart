@@ -154,6 +154,9 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       },
       (r) {
         emit(state.copyWith(user: r, isLoading: false));
+        if (r != null) {
+          event.onProfileLoaded?.call();
+        }
       },
     );
   }

@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:store_app/core/presentation/widgets/app_back_button.dart';
 import 'package:store_app/core/presentation/widgets/app_loader.dart';
 import 'package:store_app/features/cart/presentation/bloc/cart_bloc.dart';
-import 'package:store_app/features/cart/presentation/bloc/cart_event.dart';
 import 'package:store_app/features/cart/presentation/widgets/product_in_cart_list.dart';
 
 import '../bloc/cart_state.dart';
@@ -20,9 +19,9 @@ class _CartPageState extends State<CartPage> {
   final _scrollController = ScrollController();
 
   @override
-  void initState() {
-    context.read<CartBloc>().add(const CartFetched());
-    super.initState();
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
   }
 
   @override

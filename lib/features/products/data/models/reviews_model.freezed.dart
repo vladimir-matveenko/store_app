@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ReviewsModel {
 
- int? get rating; String? get comment; String? get date; String? get reviewerName; String? get reviewerEmail;
+ int? get rating; String? get comment; DateTime? get date; String? get reviewerName; String? get reviewerEmail;
 /// Create a copy of ReviewsModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,7 +54,7 @@ abstract mixin class $ReviewsModelCopyWith<$Res>  {
   factory $ReviewsModelCopyWith(ReviewsModel value, $Res Function(ReviewsModel) _then) = _$ReviewsModelCopyWithImpl;
 @useResult
 $Res call({
- int? rating, String? comment, String? date, String? reviewerName, String? reviewerEmail
+ int? rating, String? comment, DateTime? date, String? reviewerName, String? reviewerEmail
 });
 
 
@@ -76,7 +76,7 @@ class _$ReviewsModelCopyWithImpl<$Res>
 rating: freezed == rating ? _self.rating : rating // ignore: cast_nullable_to_non_nullable
 as int?,comment: freezed == comment ? _self.comment : comment // ignore: cast_nullable_to_non_nullable
 as String?,date: freezed == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
-as String?,reviewerName: freezed == reviewerName ? _self.reviewerName : reviewerName // ignore: cast_nullable_to_non_nullable
+as DateTime?,reviewerName: freezed == reviewerName ? _self.reviewerName : reviewerName // ignore: cast_nullable_to_non_nullable
 as String?,reviewerEmail: freezed == reviewerEmail ? _self.reviewerEmail : reviewerEmail // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -163,7 +163,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? rating,  String? comment,  String? date,  String? reviewerName,  String? reviewerEmail)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? rating,  String? comment,  DateTime? date,  String? reviewerName,  String? reviewerEmail)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ReviewsModel() when $default != null:
 return $default(_that.rating,_that.comment,_that.date,_that.reviewerName,_that.reviewerEmail);case _:
@@ -184,7 +184,7 @@ return $default(_that.rating,_that.comment,_that.date,_that.reviewerName,_that.r
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? rating,  String? comment,  String? date,  String? reviewerName,  String? reviewerEmail)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? rating,  String? comment,  DateTime? date,  String? reviewerName,  String? reviewerEmail)  $default,) {final _that = this;
 switch (_that) {
 case _ReviewsModel():
 return $default(_that.rating,_that.comment,_that.date,_that.reviewerName,_that.reviewerEmail);case _:
@@ -204,7 +204,7 @@ return $default(_that.rating,_that.comment,_that.date,_that.reviewerName,_that.r
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? rating,  String? comment,  String? date,  String? reviewerName,  String? reviewerEmail)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? rating,  String? comment,  DateTime? date,  String? reviewerName,  String? reviewerEmail)?  $default,) {final _that = this;
 switch (_that) {
 case _ReviewsModel() when $default != null:
 return $default(_that.rating,_that.comment,_that.date,_that.reviewerName,_that.reviewerEmail);case _:
@@ -224,7 +224,7 @@ class _ReviewsModel implements ReviewsModel {
 
 @override final  int? rating;
 @override final  String? comment;
-@override final  String? date;
+@override final  DateTime? date;
 @override final  String? reviewerName;
 @override final  String? reviewerEmail;
 
@@ -263,7 +263,7 @@ abstract mixin class _$ReviewsModelCopyWith<$Res> implements $ReviewsModelCopyWi
   factory _$ReviewsModelCopyWith(_ReviewsModel value, $Res Function(_ReviewsModel) _then) = __$ReviewsModelCopyWithImpl;
 @override @useResult
 $Res call({
- int? rating, String? comment, String? date, String? reviewerName, String? reviewerEmail
+ int? rating, String? comment, DateTime? date, String? reviewerName, String? reviewerEmail
 });
 
 
@@ -285,7 +285,7 @@ class __$ReviewsModelCopyWithImpl<$Res>
 rating: freezed == rating ? _self.rating : rating // ignore: cast_nullable_to_non_nullable
 as int?,comment: freezed == comment ? _self.comment : comment // ignore: cast_nullable_to_non_nullable
 as String?,date: freezed == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
-as String?,reviewerName: freezed == reviewerName ? _self.reviewerName : reviewerName // ignore: cast_nullable_to_non_nullable
+as DateTime?,reviewerName: freezed == reviewerName ? _self.reviewerName : reviewerName // ignore: cast_nullable_to_non_nullable
 as String?,reviewerEmail: freezed == reviewerEmail ? _self.reviewerEmail : reviewerEmail // ignore: cast_nullable_to_non_nullable
 as String?,
   ));

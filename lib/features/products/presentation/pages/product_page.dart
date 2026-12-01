@@ -1,18 +1,11 @@
-import 'package:carousel_slider/carousel_controller.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:store_app/core/presentation/widgets/carousel_slider.dart';
-import 'package:store_app/core/presentation/widgets/full_screen_image.dart';
+import 'package:store_app/core/presentation/widgets/custom_tab_bar.dart';
 import 'package:store_app/features/products/presentation/bloc/products_bloc.dart';
 import 'package:store_app/features/products/presentation/bloc/products_event.dart';
-import 'package:store_app/features/products/presentation/widgets/carousel_slider_item.dart';
-import 'package:store_app/features/products/presentation/widgets/price_widget.dart';
-import 'package:store_app/features/products/presentation/widgets/product_rating_widget.dart';
-import 'package:store_app/features/products/utils.dart';
-
-import '../../../../core/presentation/widgets/app_loader.dart';
-import '../bloc/products_state.dart';
+import 'package:store_app/features/products/presentation/widgets/about_product.dart';
+import 'package:store_app/features/products/presentation/widgets/reviews_list.dart';
 
 class ProductPage extends StatefulWidget {
   const ProductPage({super.key, required this.id});
@@ -23,152 +16,94 @@ class ProductPage extends StatefulWidget {
   State<ProductPage> createState() => _ProductPageState();
 }
 
-class _ProductPageState extends State<ProductPage> {
-  final controller = CarouselSliderController();
+class _ProductPageState extends State<ProductPage>
+    with SingleTickerProviderStateMixin {
+  late TabController _tabController;
+  int? initialIndex;
+  int _currentIndex = 0;
+  final int tabCount = 2;
+
+  /// Initialized tabs
+  final Map<int, Widget> _builtTabs = {};
+
+  Widget _buildTab(int index) {
+    /// return if already exist
+    if (_builtTabs.containsKey(index)) {
+      return _builtTabs[index]!;
+    }
+
+    late final Widget tab;
+    switch (index) {
+      case 0:
+        tab = const AboutProduct();
+        break;
+      case 1:
+        tab = const ReviewsList();
+        break;
+      default:
+        tab = const SizedBox();
+    }
+
+    _builtTabs[index] = tab;
+    return tab;
+  }
 
   @override
   void initState() {
     super.initState();
+    _tabController = TabController(
+      initialIndex: initialIndex ?? 0,
+      length: tabCount,
+      vsync: this,
+    );
+    _currentIndex = _tabController.index;
+    _tabController.addListener(() {
+      if (_tabController.index != _currentIndex) {
+        _currentIndex = _tabController.index;
+        setState(() {});
+      }
+    });
     context.read<ProductsBloc>().add(ProductFetched(widget.id));
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final textTheme = theme.textTheme;
-    return BlocBuilder<ProductsBloc, ProductsState>(
-      builder: (context, state) {
-        final reviews = state.product?.reviews?.length ?? 0;
-        final reviewsColor = reviews > 0
-            ? theme.colorScheme.primary
-            : theme.disabledColor;
-        return state.isProductLoading
-            ? const AppLoader()
-            : Padding(
-                padding: const .all(16.0),
-                child: SingleChildScrollView(
-                  physics: const ClampingScrollPhysics(),
-                  child: Column(
-                    crossAxisAlignment: .start,
-                    spacing: 8.0,
-                    children: [
-                      CarouselSliderWidget(
-                        itemCount: state.product?.images?.length ?? 0,
-                        initialPage: 0,
-                        itemBuilder: (context, index, x) {
-                          final image = state.product?.images?[index];
-                          return GestureDetector(
-                            onTap: () {
-                              FullScreenImage.show(context, imageUrl: image!);
-                            },
-                            child: CarouselSliderItem(
-                              image: image,
-                              current: index,
-                              total: state.product?.images?.length,
-                            ),
-                          );
-                        },
-                        controller: controller,
-                      ),
-                      Container(
-                        padding: const EdgeInsets.all(16.0),
-                        decoration: BoxDecoration(
-                          color: Colors.white24.withValues(alpha: 0.7),
-                          borderRadius: const BorderRadius.only(
-                            bottomLeft: Radius.circular(12.0),
-                            bottomRight: Radius.circular(12.0),
-                          ),
-                        ),
-                        child: Column(
-                          spacing: 8.0,
-                          crossAxisAlignment: .start,
-                          children: [
-                            Row(
-                              mainAxisAlignment: .spaceBetween,
-                              children: [
-                                Text(
-                                  '${state.product?.title}',
-                                  style: textTheme.bodyLarge?.copyWith(
-                                    color: Colors.black,
-                                    fontWeight: .w600,
-                                  ),
-                                ),
-                                if (state.product?.availabilityStatus != null)
-                                  Text(
-                                    state.product!.availabilityStatus!,
-                                    style: textTheme.bodyLarge?.copyWith(
-                                      color: ProductsUtils.getAvailabilityColor(
-                                        context,
-                                        availability:
-                                            state.product!.availabilityStatus!,
-                                      ),
-                                    ),
-                                  ),
-                              ],
-                            ),
-                            Row(
-                              mainAxisAlignment: .spaceBetween,
-                              children: [
-                                Text(
-                                  '${'productScreen.brand'.tr()}: ${state.product?.brand ?? 'No brand'}',
-                                  style: textTheme.bodyLarge?.copyWith(
-                                    color: Colors.black,
-                                  ),
-                                ),
-                                if (state.product?.shippingInformation != null)
-                                  Text(
-                                    state.product!.shippingInformation!,
-                                    style: textTheme.bodyMedium?.copyWith(
-                                      color: Colors.black,
-                                    ),
-                                  ),
-                              ],
-                            ),
-                            PriceWidget(
-                              price: state.product?.price ?? 0,
-                              discountPercentage:
-                                  state.product?.discountPercentage,
-                            ),
-                            Row(
-                              spacing: 4.0,
-                              children: [
-                                if (state.product != null)
-                                  ProductRatingWidget(product: state.product!),
-                                Text(
-                                  'productScreen.reviews'.plural(reviews),
-                                  style: textTheme.bodyMedium?.copyWith(
-                                    color: reviewsColor,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            Text(
-                              '${'productScreen.category'.tr()}: ${state.product?.category}',
-                              style: textTheme.bodyLarge?.copyWith(
-                                color: Colors.black,
-                              ),
-                            ),
-                            Text(
-                              '${state.product?.description}',
-                              style: textTheme.bodyMedium?.copyWith(
-                                color: Colors.black,
-                              ),
-                            ),
-                            if (state.product?.warrantyInformation != null)
-                              Text(
-                                '${'productScreen.warranty'.tr()}: ${state.product?.warrantyInformation}',
-                                style: textTheme.bodyMedium?.copyWith(
-                                  color: Colors.black,
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              );
-      },
+    return Column(
+      children: [
+        Builder(
+          key: ValueKey(context.locale),
+          builder: (context) {
+            return Padding(
+              padding: const .symmetric(horizontal: 8.0),
+              child: CustomTabBar(
+                tabs: [
+                  'productScreen.tabs.aboutProduct'.tr(),
+                  'productScreen.tabs.reviews'.tr(),
+                ],
+                selectedIndex: _tabController.index,
+                useDifferentBorderForOuter: true,
+                onTap: (i) => _tabController.animateTo(i),
+                barDecoration: const BoxDecoration(color: Colors.transparent),
+                barPadding: const .symmetric(vertical: 8.0),
+                buttonBorderRadius: 12.0,
+                buttonColor: theme.unselectedWidgetColor,
+                labelColor: theme.disabledColor,
+                selectedButtonColor: theme.colorScheme.primary,
+                selectedLabelColor: Colors.white,
+                separator: const SizedBox(),
+                fontSize: 14.0,
+              ),
+            );
+          },
+        ),
+        Expanded(
+          child: IndexedStack(
+            index: _tabController.index,
+            children: List.generate(tabCount, _buildTab),
+          ),
+        ),
+      ],
     );
   }
 }
