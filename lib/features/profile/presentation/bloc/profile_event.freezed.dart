@@ -138,10 +138,10 @@ return disableErrorRequested(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  userProfileRequested,TResult Function( String firstName,  String lastName,  String username,  String email,  String password,  String role,  String avatarUrl)?  createProfileRequested,TResult Function( int userId,  String? firstName,  String? lastName,  String? username,  String? email,  String? password,  String? role)?  updateProfileRequested,TResult Function( Uint8List? bytes)?  imagePicked,TResult Function( AppImageEntity image)?  imageRemoved,TResult Function()?  disableSuccessRequested,TResult Function()?  disableErrorRequested,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( VoidCallback? onProfileLoaded)?  userProfileRequested,TResult Function( String firstName,  String lastName,  String username,  String email,  String password,  String role,  String avatarUrl)?  createProfileRequested,TResult Function( int userId,  String? firstName,  String? lastName,  String? username,  String? email,  String? password,  String? role)?  updateProfileRequested,TResult Function( Uint8List? bytes)?  imagePicked,TResult Function( AppImageEntity image)?  imageRemoved,TResult Function()?  disableSuccessRequested,TResult Function()?  disableErrorRequested,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case UserProfileRequested() when userProfileRequested != null:
-return userProfileRequested();case CreateProfileRequested() when createProfileRequested != null:
+return userProfileRequested(_that.onProfileLoaded);case CreateProfileRequested() when createProfileRequested != null:
 return createProfileRequested(_that.firstName,_that.lastName,_that.username,_that.email,_that.password,_that.role,_that.avatarUrl);case UpdateProfileRequested() when updateProfileRequested != null:
 return updateProfileRequested(_that.userId,_that.firstName,_that.lastName,_that.username,_that.email,_that.password,_that.role);case ImagePicked() when imagePicked != null:
 return imagePicked(_that.bytes);case ImageRemoved() when imageRemoved != null:
@@ -165,10 +165,10 @@ return disableErrorRequested();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  userProfileRequested,required TResult Function( String firstName,  String lastName,  String username,  String email,  String password,  String role,  String avatarUrl)  createProfileRequested,required TResult Function( int userId,  String? firstName,  String? lastName,  String? username,  String? email,  String? password,  String? role)  updateProfileRequested,required TResult Function( Uint8List? bytes)  imagePicked,required TResult Function( AppImageEntity image)  imageRemoved,required TResult Function()  disableSuccessRequested,required TResult Function()  disableErrorRequested,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( VoidCallback? onProfileLoaded)  userProfileRequested,required TResult Function( String firstName,  String lastName,  String username,  String email,  String password,  String role,  String avatarUrl)  createProfileRequested,required TResult Function( int userId,  String? firstName,  String? lastName,  String? username,  String? email,  String? password,  String? role)  updateProfileRequested,required TResult Function( Uint8List? bytes)  imagePicked,required TResult Function( AppImageEntity image)  imageRemoved,required TResult Function()  disableSuccessRequested,required TResult Function()  disableErrorRequested,}) {final _that = this;
 switch (_that) {
 case UserProfileRequested():
-return userProfileRequested();case CreateProfileRequested():
+return userProfileRequested(_that.onProfileLoaded);case CreateProfileRequested():
 return createProfileRequested(_that.firstName,_that.lastName,_that.username,_that.email,_that.password,_that.role,_that.avatarUrl);case UpdateProfileRequested():
 return updateProfileRequested(_that.userId,_that.firstName,_that.lastName,_that.username,_that.email,_that.password,_that.role);case ImagePicked():
 return imagePicked(_that.bytes);case ImageRemoved():
@@ -191,10 +191,10 @@ return disableErrorRequested();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  userProfileRequested,TResult? Function( String firstName,  String lastName,  String username,  String email,  String password,  String role,  String avatarUrl)?  createProfileRequested,TResult? Function( int userId,  String? firstName,  String? lastName,  String? username,  String? email,  String? password,  String? role)?  updateProfileRequested,TResult? Function( Uint8List? bytes)?  imagePicked,TResult? Function( AppImageEntity image)?  imageRemoved,TResult? Function()?  disableSuccessRequested,TResult? Function()?  disableErrorRequested,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( VoidCallback? onProfileLoaded)?  userProfileRequested,TResult? Function( String firstName,  String lastName,  String username,  String email,  String password,  String role,  String avatarUrl)?  createProfileRequested,TResult? Function( int userId,  String? firstName,  String? lastName,  String? username,  String? email,  String? password,  String? role)?  updateProfileRequested,TResult? Function( Uint8List? bytes)?  imagePicked,TResult? Function( AppImageEntity image)?  imageRemoved,TResult? Function()?  disableSuccessRequested,TResult? Function()?  disableErrorRequested,}) {final _that = this;
 switch (_that) {
 case UserProfileRequested() when userProfileRequested != null:
-return userProfileRequested();case CreateProfileRequested() when createProfileRequested != null:
+return userProfileRequested(_that.onProfileLoaded);case CreateProfileRequested() when createProfileRequested != null:
 return createProfileRequested(_that.firstName,_that.lastName,_that.username,_that.email,_that.password,_that.role,_that.avatarUrl);case UpdateProfileRequested() when updateProfileRequested != null:
 return updateProfileRequested(_that.userId,_that.firstName,_that.lastName,_that.username,_that.email,_that.password,_that.role);case ImagePicked() when imagePicked != null:
 return imagePicked(_that.bytes);case ImageRemoved() when imageRemoved != null:
@@ -212,34 +212,49 @@ return disableErrorRequested();case _:
 
 
 class UserProfileRequested implements ProfileEvent {
-  const UserProfileRequested();
+  const UserProfileRequested({this.onProfileLoaded});
   
 
+ final  VoidCallback? onProfileLoaded;
 
-
+/// Create a copy of ProfileEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UserProfileRequestedCopyWith<UserProfileRequested> get copyWith => _$UserProfileRequestedCopyWithImpl<UserProfileRequested>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileRequested);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileRequested&&(identical(other.onProfileLoaded, onProfileLoaded) || other.onProfileLoaded == onProfileLoaded));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode {
+    return Object.hash(runtimeType,onProfileLoaded);
+}
 
 @override
 String toString() {
-    return 'ProfileEvent.userProfileRequested()';
+    return 'ProfileEvent.userProfileRequested(onProfileLoaded: $onProfileLoaded)';
 }
 
 
 }
 
 /// @nodoc
-class $UserProfileRequestedCopyWith<$Res> implements $ProfileEventCopyWith<$Res> {
-$UserProfileRequestedCopyWith(UserProfileRequested _, $Res Function(UserProfileRequested) __);
+abstract mixin class $UserProfileRequestedCopyWith<$Res> implements $ProfileEventCopyWith<$Res> {
+  factory $UserProfileRequestedCopyWith(UserProfileRequested value, $Res Function(UserProfileRequested) _then) = _$UserProfileRequestedCopyWithImpl;
+@useResult
+$Res call({
+ VoidCallback? onProfileLoaded
+});
+
+
+
+
 }
 /// @nodoc
 class _$UserProfileRequestedCopyWithImpl<$Res>
@@ -249,7 +264,14 @@ class _$UserProfileRequestedCopyWithImpl<$Res>
   final UserProfileRequested _self;
   final $Res Function(UserProfileRequested) _then;
 
-
+/// Create a copy of ProfileEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? onProfileLoaded = freezed,}) {
+  return _then(UserProfileRequested(
+onProfileLoaded: freezed == onProfileLoaded ? _self.onProfileLoaded : onProfileLoaded // ignore: cast_nullable_to_non_nullable
+as VoidCallback?,
+  ));
+}
 
 
 }

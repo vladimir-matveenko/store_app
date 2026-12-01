@@ -109,10 +109,24 @@ class _ProductPageState extends State<ProductPage> {
                             Row(
                               mainAxisAlignment: .spaceBetween,
                               children: [
-                                Text(
-                                  '${'productScreen.brand'.tr()}: ${state.product?.brand ?? 'No brand'}',
-                                  style: textTheme.bodyLarge?.copyWith(
-                                    color: Colors.black,
+                                RichText(
+                                  text: TextSpan(
+                                    children: [
+                                      TextSpan(
+                                        text: '${'productScreen.brand'.tr()}: ',
+                                        style: textTheme.bodyLarge?.copyWith(
+                                          color: Colors.black,
+                                        ),
+                                      ),
+                                      TextSpan(
+                                        text:
+                                            state.product?.brand ?? 'No brand',
+                                        style: textTheme.bodyLarge?.copyWith(
+                                          color: Colors.black,
+                                          fontStyle: .italic,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                                 if (state.product?.shippingInformation != null)

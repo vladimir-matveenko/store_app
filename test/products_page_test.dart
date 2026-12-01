@@ -6,6 +6,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:store_app/core/presentation/widgets/no_items_widget.dart';
+import 'package:store_app/features/cart/presentation/bloc/cart_bloc.dart';
+import 'package:store_app/features/cart/presentation/bloc/cart_event.dart';
+import 'package:store_app/features/cart/presentation/bloc/cart_state.dart';
 import 'package:store_app/features/products/domain/entity/product_entity.dart';
 import 'package:store_app/features/products/presentation/bloc/products_bloc.dart';
 import 'package:store_app/features/products/presentation/bloc/products_event.dart';
@@ -17,6 +20,10 @@ class FakeProductsEvent extends Fake implements ProductsEvent {}
 
 class MockProductsBloc extends Mock implements ProductsBloc {}
 
+class MockCartBloc extends Mock implements CartBloc {}
+
+class FakeCartEvent extends Fake implements CartEvent {}
+
 void main() async {
   TestWidgetsFlutterBinding.ensureInitialized();
   SharedPreferences.setMockInitialValues({});
@@ -24,10 +31,12 @@ void main() async {
 
   setUpAll(() async {
     registerFallbackValue(FakeProductsEvent());
+    registerFallbackValue(FakeCartEvent());
     await initializeDateFormatting('en', null);
   });
 
   late MockProductsBloc mockProductsBloc;
+  late MockCartBloc mockCartBloc;
 
   setUp(() {
     mockProductsBloc = MockProductsBloc();
@@ -41,9 +50,42 @@ void main() async {
     when(() => mockProductsBloc.close()).thenAnswer((_) async {});
   });
 
+  setUp(() {
+    mockCartBloc = MockCartBloc();
+    // Stub the stream getter to return an empty stream by default
+    when(() => mockCartBloc.stream).thenAnswer((_) => const Stream.empty());
+    // Stub the state getter
+    when(() => mockCartBloc.state).thenReturn(const CartState());
+    // Stub add to do nothing
+    when(() => mockCartBloc.add(any())).thenAnswer((_) {});
+    // Stub close to return a completed future
+    when(() => mockCartBloc.close()).thenAnswer((_) async {});
+  });
+
   tearDown(() {
     mockProductsBloc.close();
+    mockCartBloc.close();
   });
+
+  Widget createWidget() {
+    return EasyLocalization(
+      supportedLocales: const [Locale('en'), Locale('ru')],
+      path: 'assets/translations',
+      fallbackLocale: const Locale('en'),
+      startLocale: const Locale('en'),
+      saveLocale: false,
+      useOnlyLangCode: true,
+      child: MaterialApp(
+        home: MultiBlocProvider(
+          providers: [
+            BlocProvider<ProductsBloc>.value(value: mockProductsBloc),
+            BlocProvider<CartBloc>.value(value: mockCartBloc),
+          ],
+          child: const Scaffold(body: ProductsPage()),
+        ),
+      ),
+    );
+  }
 
   group('ProductsPage Tests', () {
     testWidgets('ProductsPage displays product information when loaded', (
@@ -70,22 +112,7 @@ void main() async {
         ),
       );
 
-      await tester.pumpWidget(
-        EasyLocalization(
-          supportedLocales: const [Locale('en'), Locale('ru')],
-          path: 'assets/translations',
-          fallbackLocale: const Locale('en'),
-          startLocale: const Locale('en'),
-          saveLocale: false,
-          useOnlyLangCode: true,
-          child: MaterialApp(
-            home: BlocProvider<ProductsBloc>.value(
-              value: mockProductsBloc,
-              child: const Scaffold(body: ProductsPage()),
-            ),
-          ),
-        ),
-      );
+      await tester.pumpWidget(createWidget());
 
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
@@ -106,22 +133,7 @@ void main() async {
           (_) => Stream.value(const ProductsState(isProductsLoading: true)),
         );
 
-        await tester.pumpWidget(
-          EasyLocalization(
-            supportedLocales: const [Locale('en'), Locale('ru')],
-            path: 'assets/translations',
-            fallbackLocale: const Locale('en'),
-            startLocale: const Locale('en'),
-            saveLocale: false,
-            useOnlyLangCode: true,
-            child: MaterialApp(
-              home: BlocProvider<ProductsBloc>.value(
-                value: mockProductsBloc,
-                child: const Scaffold(body: ProductsPage()),
-              ),
-            ),
-          ),
-        );
+        await tester.pumpWidget(createWidget());
 
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 100));
@@ -142,22 +154,7 @@ void main() async {
           ),
         );
 
-        await tester.pumpWidget(
-          EasyLocalization(
-            supportedLocales: const [Locale('en'), Locale('ru')],
-            path: 'assets/translations',
-            fallbackLocale: const Locale('en'),
-            startLocale: const Locale('en'),
-            saveLocale: false,
-            useOnlyLangCode: true,
-            child: MaterialApp(
-              home: BlocProvider<ProductsBloc>.value(
-                value: mockProductsBloc,
-                child: const Scaffold(body: ProductsPage()),
-              ),
-            ),
-          ),
-        );
+        await tester.pumpWidget(createWidget());
 
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 100));
@@ -180,22 +177,7 @@ void main() async {
       );
       when(() => mockProductsBloc.add(any())).thenAnswer((_) async {});
 
-      await tester.pumpWidget(
-        EasyLocalization(
-          supportedLocales: const [Locale('en'), Locale('ru')],
-          path: 'assets/translations',
-          fallbackLocale: const Locale('en'),
-          startLocale: const Locale('en'),
-          saveLocale: false,
-          useOnlyLangCode: true,
-          child: MaterialApp(
-            home: BlocProvider<ProductsBloc>.value(
-              value: mockProductsBloc,
-              child: const Scaffold(body: ProductsPage()),
-            ),
-          ),
-        ),
-      );
+      await tester.pumpWidget(createWidget());
 
       await tester.pump();
       await tester.enterText(find.byType(SearchBar), testSearchQuery);
@@ -235,22 +217,7 @@ void main() async {
 
       when(() => mockProductsBloc.add(any())).thenAnswer((_) async {});
 
-      await tester.pumpWidget(
-        EasyLocalization(
-          supportedLocales: const [Locale('en'), Locale('ru')],
-          path: 'assets/translations',
-          fallbackLocale: const Locale('en'),
-          startLocale: const Locale('en'),
-          saveLocale: false,
-          useOnlyLangCode: true,
-          child: MaterialApp(
-            home: BlocProvider<ProductsBloc>.value(
-              value: mockProductsBloc,
-              child: const Scaffold(body: ProductsPage()),
-            ),
-          ),
-        ),
-      );
+      await tester.pumpWidget(createWidget());
 
       await tester.pump();
 

@@ -2,6 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:store_app/core/presentation/widgets/app_message.dart';
+import 'package:store_app/features/cart/presentation/bloc/cart_bloc.dart';
+import 'package:store_app/features/cart/presentation/bloc/cart_event.dart';
 import 'package:store_app/features/locations/presentation/bloc/locations_bloc.dart';
 import 'package:store_app/features/locations/presentation/bloc/locations_event.dart';
 import 'package:store_app/features/main/presentation/widgets/bottom_nav_bar.dart';
@@ -39,7 +41,13 @@ class _MainScreenState extends State<MainScreen> {
     profileBloc = context.read<ProfileBloc>();
     productsBloc = context.read<ProductsBloc>();
     locationsBloc = context.read<LocationsBloc>();
-    profileBloc.add(const UserProfileRequested());
+    profileBloc.add(
+      UserProfileRequested(
+        onProfileLoaded: () {
+          context.read<CartBloc>().add(const CartFetched());
+        },
+      ),
+    );
     productsBloc.add(const DataInitialized());
     locationsBloc.add(const LocationsFetched(loadSilent: false));
     super.initState();
