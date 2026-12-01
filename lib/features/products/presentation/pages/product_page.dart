@@ -9,6 +9,7 @@ import 'package:store_app/features/products/presentation/bloc/products_event.dar
 import 'package:store_app/features/products/presentation/widgets/carousel_slider_item.dart';
 import 'package:store_app/features/products/presentation/widgets/price_widget.dart';
 import 'package:store_app/features/products/presentation/widgets/product_rating_widget.dart';
+import 'package:store_app/features/products/utils.dart';
 
 import '../../../../core/presentation/widgets/app_loader.dart';
 import '../bloc/products_state.dart';
@@ -82,6 +83,47 @@ class _ProductPageState extends State<ProductPage> {
                           spacing: 8.0,
                           crossAxisAlignment: .start,
                           children: [
+                            Row(
+                              mainAxisAlignment: .spaceBetween,
+                              children: [
+                                Text(
+                                  '${state.product?.title}',
+                                  style: textTheme.bodyLarge?.copyWith(
+                                    color: Colors.black,
+                                    fontWeight: .w600,
+                                  ),
+                                ),
+                                if (state.product?.availabilityStatus != null)
+                                  Text(
+                                    state.product!.availabilityStatus!,
+                                    style: textTheme.bodyLarge?.copyWith(
+                                      color: ProductsUtils.getAvailabilityColor(
+                                        context,
+                                        availability:
+                                            state.product!.availabilityStatus!,
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                            Row(
+                              mainAxisAlignment: .spaceBetween,
+                              children: [
+                                Text(
+                                  '${'productScreen.brand'.tr()}: ${state.product?.brand ?? 'No brand'}',
+                                  style: textTheme.bodyLarge?.copyWith(
+                                    color: Colors.black,
+                                  ),
+                                ),
+                                if (state.product?.shippingInformation != null)
+                                  Text(
+                                    state.product!.shippingInformation!,
+                                    style: textTheme.bodyMedium?.copyWith(
+                                      color: Colors.black,
+                                    ),
+                                  ),
+                              ],
+                            ),
                             PriceWidget(
                               price: state.product?.price ?? 0,
                               discountPercentage:
@@ -101,18 +143,6 @@ class _ProductPageState extends State<ProductPage> {
                               ],
                             ),
                             Text(
-                              '${state.product?.title}',
-                              style: textTheme.bodyLarge?.copyWith(
-                                color: Colors.black,
-                              ),
-                            ),
-                            Text(
-                              '${'productScreen.brand'.tr()}: ${state.product?.brand}',
-                              style: textTheme.bodyLarge?.copyWith(
-                                color: Colors.black,
-                              ),
-                            ),
-                            Text(
                               '${'productScreen.category'.tr()}: ${state.product?.category}',
                               style: textTheme.bodyLarge?.copyWith(
                                 color: Colors.black,
@@ -124,6 +154,13 @@ class _ProductPageState extends State<ProductPage> {
                                 color: Colors.black,
                               ),
                             ),
+                            if (state.product?.warrantyInformation != null)
+                              Text(
+                                '${'productScreen.warranty'.tr()}: ${state.product?.warrantyInformation}',
+                                style: textTheme.bodyMedium?.copyWith(
+                                  color: Colors.black,
+                                ),
+                              ),
                           ],
                         ),
                       ),

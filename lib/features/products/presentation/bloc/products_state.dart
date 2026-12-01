@@ -10,6 +10,7 @@ part 'products_state.freezed.dart';
 abstract class ProductsState with _$ProductsState {
   const factory ProductsState({
     @Default(false) bool isCategoriesLoading,
+    @Default(false) bool isProductsLoading,
     @Default(false) bool isProductLoading,
 
     /// pagination

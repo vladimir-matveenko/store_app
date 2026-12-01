@@ -69,7 +69,7 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
     Emitter<ProductsState> emit,
   ) async {
     if (!event.loadSilent) {
-      emit(state.copyWith(isProductLoading: true));
+      emit(state.copyWith(isProductsLoading: true));
     }
 
     final result = await _fetchProductsUseCase(
@@ -87,13 +87,13 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
     result.fold(
       (l) {
         final message = AppUtils.gerFailureMessage(l);
-        emit(state.copyWith(error: message, isProductLoading: false));
+        emit(state.copyWith(error: message, isProductsLoading: false));
       },
       (r) {
         emit(
           state.copyWith(
             products: r,
-            isProductLoading: false,
+            isProductsLoading: false,
             hasReachedMaxProducts: r.length < defaultLimit,
           ),
         );

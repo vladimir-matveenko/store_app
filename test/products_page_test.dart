@@ -101,9 +101,9 @@ void main() async {
       (WidgetTester tester) async {
         // Use isLoading to trigger full page loader
         when(() => mockProductsBloc.state)
-            .thenReturn(const ProductsState(isProductLoading: true));
+            .thenReturn(const ProductsState(isProductsLoading: true));
         when(() => mockProductsBloc.stream).thenAnswer(
-          (_) => Stream.value(const ProductsState(isProductLoading: true)),
+          (_) => Stream.value(const ProductsState(isProductsLoading: true)),
         );
 
         await tester.pumpWidget(
