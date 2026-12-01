@@ -9,8 +9,9 @@ part 'profile_event.freezed.dart';
 
 @freezed
 class ProfileEvent with _$ProfileEvent {
-  const factory ProfileEvent.userProfileRequested({VoidCallback? onProfileLoaded}) =
-      UserProfileRequested;
+  const factory ProfileEvent.userProfileRequested({
+    VoidCallback? onProfileLoaded,
+  }) = UserProfileRequested;
 
   const factory ProfileEvent.createProfileRequested({
     required String firstName,
