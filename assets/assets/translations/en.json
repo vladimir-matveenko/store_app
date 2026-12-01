@@ -97,7 +97,8 @@
       "one": "{} review",
       "many": "{} reviews",
       "other": "{} reviews"
-    }
+    },
+    "warranty": "Warranty"
   },
   "productsScreen": {
     "areYouSureProduct": "Are you sure you want to delete product?",
