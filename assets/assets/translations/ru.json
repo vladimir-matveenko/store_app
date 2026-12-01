@@ -104,7 +104,8 @@
     "tabs": {
       "aboutProduct": "О товаре",
       "reviews": "Отзывы"
-    }
+    },
+    "toCart": "В корзину"
   },
   "productsScreen": {
     "areYouSureProduct": "Вы уверены, что хотитет удалить товар?",
