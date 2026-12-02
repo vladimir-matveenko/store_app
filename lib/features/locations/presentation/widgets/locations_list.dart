@@ -37,37 +37,38 @@ class _LocationsListState extends State<LocationsList> {
   Widget build(BuildContext context) {
     return BlocBuilder<LocationsBloc, LocationsState>(
       builder: (context, state) {
-        return state.isLoading
-            ? const AppLoader()
-            : state.locations.isNotEmpty
-            ? ScrollUpWrapper(
-                controller: _scrollController,
-                child: ListView.separated(
-                  controller: _scrollController,
-                  itemCount: state.locations.length,
-                  physics: const ClampingScrollPhysics(),
-                  padding: const .symmetric(horizontal: 16.0),
-                  itemBuilder: (context, index) {
-                    final location = state.locations[index];
-                    final isSelected = location == state.selectedLocation;
-                    return ListItem(
-                      key: ValueKey(location.id),
-                      isSelected: isSelected,
-                      onTap: () {
-                        if (isSelected) {
-                          bloc.add(const LocationSelected(null));
-                        } else {
-                          bloc.add(LocationSelected(location));
-                        }
-                      },
-                      location: location,
-                    );
-                  },
-                  separatorBuilder: (context, index) =>
-                      const SizedBox(height: 8.0),
-                ),
-              )
-            : const NoItemsWidget();
+        if (state.isLoading) {
+          return const AppLoader();
+        }
+        if (state.locations.isEmpty) {
+          return const NoItemsWidget();
+        }
+        return ScrollUpWrapper(
+          controller: _scrollController,
+          child: ListView.separated(
+            controller: _scrollController,
+            itemCount: state.locations.length,
+            physics: const ClampingScrollPhysics(),
+            padding: const .symmetric(horizontal: 16.0),
+            itemBuilder: (context, index) {
+              final location = state.locations[index];
+              final isSelected = location == state.selectedLocation;
+              return ListItem(
+                key: ValueKey(location.id),
+                isSelected: isSelected,
+                onTap: () {
+                  if (isSelected) {
+                    bloc.add(const LocationSelected(null));
+                  } else {
+                    bloc.add(LocationSelected(location));
+                  }
+                },
+                location: location,
+              );
+            },
+            separatorBuilder: (context, index) => const SizedBox(height: 8.0),
+          ),
+        );
       },
     );
   }
