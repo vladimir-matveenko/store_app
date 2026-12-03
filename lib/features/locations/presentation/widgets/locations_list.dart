@@ -40,7 +40,12 @@ class _LocationsListState extends State<LocationsList> {
           return const AppLoader();
         }
         if (state.locations.isEmpty) {
-          return Text(bloc.data.toString());
+          return Column(
+            children: [
+              Text(bloc.data.runtimeType.toString()),
+              Text(bloc.data.toString()),
+            ],
+          );
         }
         return ScrollUpWrapper(
           controller: _scrollController,
