@@ -2,13 +2,13 @@ import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:injectable/injectable.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:store_app/app/constants/app_strings.dart';
-import 'package:store_app/app/utils/utils.dart';
 import 'package:store_app/features/locations/utils.dart';
 
 import '../../../../core/data/services/geolocation_service_interface.dart';
@@ -58,7 +58,7 @@ class LocationsBloc extends Bloc<LocationsEvent, LocationsState>
     LocationsFetched event,
     Emitter<LocationsState> emit,
   ) async {
-    data = await AppUtils.loadJsonFromAssets(AppStrings.assetLocationsPath);
+    data = await rootBundle.loadString(AppStrings.assetLocationsPath);
     if (!event.loadSilent) {
       emit(state.copyWith(isLoading: true));
     }
