@@ -132,10 +132,12 @@ class AppUtils {
     try {
       final String jsonString = await rootBundle.loadString(jsonPath);
       final decoded = jsonDecode(jsonString);
-      if (decoded.runtimeType == List) {
-        return decoded as List<dynamic>;
+      if (decoded is List) {
+        return decoded
+            .map((item) => Map<String, dynamic>.from(item as Map))
+            .toList();
       }
-      return decoded as Map<String, dynamic>;
+      return Map<String, dynamic>.from(decoded);
     } on Exception catch (e) {
       log(e.toString());
       return null;

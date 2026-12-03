@@ -1,9 +1,7 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:injectable/injectable.dart';
@@ -53,14 +51,11 @@ class LocationsBloc extends Bloc<LocationsEvent, LocationsState>
 
   Position? position;
   var locationAsked = false;
-  dynamic data;
 
   Future<void> _onLocationsFetched(
     LocationsFetched event,
     Emitter<LocationsState> emit,
   ) async {
-    final json = await rootBundle.loadString(AppStrings.assetLocationsPath);
-    data = jsonDecode(json);
     if (!event.loadSilent) {
       emit(state.copyWith(isLoading: true));
     }
