@@ -129,11 +129,16 @@ class AppUtils {
   }
 
   static Future<dynamic> loadJsonFromAssets(String jsonPath) async {
-    final String jsonString = await rootBundle.loadString(jsonPath);
-    final decoded = jsonDecode(jsonString);
-    if (decoded.runtimeType == List) {
-      return decoded as List<dynamic>;
+    try {
+      final String jsonString = await rootBundle.loadString(jsonPath);
+      final decoded = jsonDecode(jsonString);
+      if (decoded.runtimeType == List) {
+        return decoded as List<dynamic>;
+      }
+      return decoded as Map<String, dynamic>;
+    } on Exception catch (e) {
+      log(e.toString());
+      return null;
     }
-    return decoded as Map<String, dynamic>;
   }
 }

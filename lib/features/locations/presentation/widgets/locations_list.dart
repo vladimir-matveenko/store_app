@@ -22,9 +22,9 @@ class _LocationsListState extends State<LocationsList> {
   final _scrollController = ScrollController();
 
   @override
-  void didChangeDependencies() {
+  void initState() {
+    super.initState();
     bloc = context.read<LocationsBloc>();
-    super.didChangeDependencies();
   }
 
   @override
