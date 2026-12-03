@@ -8,6 +8,7 @@ import 'package:injectable/injectable.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:store_app/app/constants/app_strings.dart';
+import 'package:store_app/app/utils/utils.dart';
 import 'package:store_app/features/locations/utils.dart';
 
 import '../../../../core/data/services/geolocation_service_interface.dart';
@@ -51,11 +52,13 @@ class LocationsBloc extends Bloc<LocationsEvent, LocationsState>
 
   Position? position;
   var locationAsked = false;
+  dynamic data;
 
   Future<void> _onLocationsFetched(
     LocationsFetched event,
     Emitter<LocationsState> emit,
   ) async {
+    data = await AppUtils.loadJsonFromAssets(AppStrings.assetLocationsPath);
     if (!event.loadSilent) {
       emit(state.copyWith(isLoading: true));
     }
