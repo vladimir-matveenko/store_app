@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
@@ -58,7 +59,8 @@ class LocationsBloc extends Bloc<LocationsEvent, LocationsState>
     LocationsFetched event,
     Emitter<LocationsState> emit,
   ) async {
-    data = await rootBundle.loadString(AppStrings.assetLocationsPath);
+    final json = await rootBundle.loadString(AppStrings.assetLocationsPath);
+    data = jsonDecode(json);
     if (!event.loadSilent) {
       emit(state.copyWith(isLoading: true));
     }
