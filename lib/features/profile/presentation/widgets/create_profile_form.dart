@@ -62,10 +62,10 @@ class CreateProfileForm extends StatelessWidget {
         mainAxisAlignment: .center,
         spacing: 16.0,
         children: [
-          CreateProfileAvatar(
+          ProfileAvatar(
             showLoader: isAvatarLoading,
             image: image,
-            onTap: isFormActive ? onAddImageTapped : () {},
+            onAddTap: isFormActive ? onAddImageTapped : () {},
             currentAvatar: currentAvatar,
             onDeleteTap: isFormActive ? onDeleteTap : null,
             avatarSize: 160.0,
