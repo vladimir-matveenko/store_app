@@ -14,12 +14,12 @@ class FetchProductUseCase
 
   @override
   Future<Either<Failure, ProductEntity>> call(FetchProductParams params) async {
-    return await repository.fetchProduct(id: params.id);
+    return await repository.fetchProduct(params.id);
   }
 }
 
 class FetchProductParams {
-  FetchProductParams({this.id});
+  FetchProductParams(this.id);
 
-  final String? id;
+  final int id;
 }

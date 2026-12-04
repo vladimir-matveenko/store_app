@@ -11,7 +11,7 @@ import 'package:store_app/features/products/presentation/widgets/reviews_list.da
 class ProductPage extends StatefulWidget {
   const ProductPage({super.key, required this.id});
 
-  final String id;
+  final int id;
 
   @override
   State<ProductPage> createState() => _ProductPageState();

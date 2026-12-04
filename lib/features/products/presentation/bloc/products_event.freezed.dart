@@ -156,7 +156,7 @@ return dataRemoved(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  dataInitialized,TResult Function( bool loadSilent)?  productsFetched,TResult Function()?  nextProductsFetched,TResult Function( String? search)?  productsSearchStarted,TResult Function( Sorting? sorting)?  productsSortingChanged,TResult Function( String? categoryId)?  productsCategorySelected,TResult Function( bool loadSilent)?  categoriesFetched,TResult Function( String id)?  productFetched,TResult Function( String title,  String description,  String category,  double price)?  productCreated,TResult Function( int id)?  productDeleted,TResult Function( Uint8List? bytes)?  imagePicked,TResult Function( AppImageEntity image)?  imageRemoved,TResult Function()?  dataRemoved,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  dataInitialized,TResult Function( bool loadSilent)?  productsFetched,TResult Function()?  nextProductsFetched,TResult Function( String? search)?  productsSearchStarted,TResult Function( Sorting? sorting)?  productsSortingChanged,TResult Function( String? categoryId)?  productsCategorySelected,TResult Function( bool loadSilent)?  categoriesFetched,TResult Function( int id)?  productFetched,TResult Function( String title,  String description,  String category,  double price)?  productCreated,TResult Function( int id)?  productDeleted,TResult Function( Uint8List? bytes)?  imagePicked,TResult Function( AppImageEntity image)?  imageRemoved,TResult Function()?  dataRemoved,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case DataInitialized() when dataInitialized != null:
 return dataInitialized();case ProductsFetched() when productsFetched != null:
@@ -189,7 +189,7 @@ return dataRemoved();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  dataInitialized,required TResult Function( bool loadSilent)  productsFetched,required TResult Function()  nextProductsFetched,required TResult Function( String? search)  productsSearchStarted,required TResult Function( Sorting? sorting)  productsSortingChanged,required TResult Function( String? categoryId)  productsCategorySelected,required TResult Function( bool loadSilent)  categoriesFetched,required TResult Function( String id)  productFetched,required TResult Function( String title,  String description,  String category,  double price)  productCreated,required TResult Function( int id)  productDeleted,required TResult Function( Uint8List? bytes)  imagePicked,required TResult Function( AppImageEntity image)  imageRemoved,required TResult Function()  dataRemoved,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  dataInitialized,required TResult Function( bool loadSilent)  productsFetched,required TResult Function()  nextProductsFetched,required TResult Function( String? search)  productsSearchStarted,required TResult Function( Sorting? sorting)  productsSortingChanged,required TResult Function( String? categoryId)  productsCategorySelected,required TResult Function( bool loadSilent)  categoriesFetched,required TResult Function( int id)  productFetched,required TResult Function( String title,  String description,  String category,  double price)  productCreated,required TResult Function( int id)  productDeleted,required TResult Function( Uint8List? bytes)  imagePicked,required TResult Function( AppImageEntity image)  imageRemoved,required TResult Function()  dataRemoved,}) {final _that = this;
 switch (_that) {
 case DataInitialized():
 return dataInitialized();case ProductsFetched():
@@ -221,7 +221,7 @@ return dataRemoved();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  dataInitialized,TResult? Function( bool loadSilent)?  productsFetched,TResult? Function()?  nextProductsFetched,TResult? Function( String? search)?  productsSearchStarted,TResult? Function( Sorting? sorting)?  productsSortingChanged,TResult? Function( String? categoryId)?  productsCategorySelected,TResult? Function( bool loadSilent)?  categoriesFetched,TResult? Function( String id)?  productFetched,TResult? Function( String title,  String description,  String category,  double price)?  productCreated,TResult? Function( int id)?  productDeleted,TResult? Function( Uint8List? bytes)?  imagePicked,TResult? Function( AppImageEntity image)?  imageRemoved,TResult? Function()?  dataRemoved,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  dataInitialized,TResult? Function( bool loadSilent)?  productsFetched,TResult? Function()?  nextProductsFetched,TResult? Function( String? search)?  productsSearchStarted,TResult? Function( Sorting? sorting)?  productsSortingChanged,TResult? Function( String? categoryId)?  productsCategorySelected,TResult? Function( bool loadSilent)?  categoriesFetched,TResult? Function( int id)?  productFetched,TResult? Function( String title,  String description,  String category,  double price)?  productCreated,TResult? Function( int id)?  productDeleted,TResult? Function( Uint8List? bytes)?  imagePicked,TResult? Function( AppImageEntity image)?  imageRemoved,TResult? Function()?  dataRemoved,}) {final _that = this;
 switch (_that) {
 case DataInitialized() when dataInitialized != null:
 return dataInitialized();case ProductsFetched() when productsFetched != null:
@@ -683,7 +683,7 @@ class ProductFetched implements ProductsEvent {
   const ProductFetched(this.id);
   
 
- final  String id;
+ final  int id;
 
 /// Create a copy of ProductsEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -717,7 +717,7 @@ abstract mixin class $ProductFetchedCopyWith<$Res> implements $ProductsEventCopy
   factory $ProductFetchedCopyWith(ProductFetched value, $Res Function(ProductFetched) _then) = _$ProductFetchedCopyWithImpl;
 @useResult
 $Res call({
- String id
+ int id
 });
 
 
@@ -737,7 +737,7 @@ class _$ProductFetchedCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? id = null,}) {
   return _then(ProductFetched(
 null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,
+as int,
   ));
 }
 
