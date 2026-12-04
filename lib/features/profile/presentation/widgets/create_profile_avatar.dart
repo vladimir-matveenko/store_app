@@ -3,11 +3,11 @@ import 'package:store_app/features/products/domain/entity/app_image_entity.dart'
 
 import '../../../../core/presentation/widgets/app_loader.dart';
 
-class CreateProfileAvatar extends StatelessWidget {
-  const CreateProfileAvatar({
+class ProfileAvatar extends StatelessWidget {
+  const ProfileAvatar({
     super.key,
     this.image,
-    required this.onTap,
+    required this.onAddTap,
     this.onDeleteTap,
     this.showLoader = false,
     this.currentAvatar,
@@ -15,7 +15,7 @@ class CreateProfileAvatar extends StatelessWidget {
   });
 
   final AppImageEntity? image;
-  final VoidCallback onTap;
+  final VoidCallback onAddTap;
   final VoidCallback? onDeleteTap;
   final bool showLoader;
   final Widget? currentAvatar;
@@ -29,7 +29,7 @@ class CreateProfileAvatar extends StatelessWidget {
       child: const Icon(Icons.add_photo_alternate_outlined, size: 32.0),
     );
     return GestureDetector(
-      onTap: onTap,
+      onTap: onAddTap,
       child: SizedBox(
         width: avatarSize + 20.0,
         height: avatarSize,
@@ -62,6 +62,16 @@ class CreateProfileAvatar extends StatelessWidget {
                     color: theme.colorScheme.error,
                     size: 24.0,
                   ),
+                ),
+              ),
+            if (currentAvatar != null)
+              Positioned(
+                right: 0,
+                top: 0,
+                child: Icon(
+                  Icons.edit,
+                  color: theme.colorScheme.primary,
+                  size: 24.0,
                 ),
               ),
           ],

@@ -138,7 +138,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     firstName: profile.firstName,
                     lastName: profile.lastName,
                   ),
-                  const Icon(Icons.add_photo_alternate_outlined, size: 32.0),
                 ],
               ),
               isFormActive: !isLoading && !isBlocked,
