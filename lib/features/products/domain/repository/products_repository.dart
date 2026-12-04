@@ -17,13 +17,13 @@ abstract class ProductsRepository {
     int? limit,
   });
 
-  Future<Either<Failure, ProductEntity>> fetchProduct({String? id});
+  Future<Either<Failure, ProductEntity>> fetchProduct(int id);
 
   Future<Either<Failure, ProductEntity>> createProduct({
     required ProductModel product,
   });
 
-  Future<Either<Failure, bool>> deleteProduct({required int id});
+  Future<Either<Failure, bool>> deleteProduct(int id);
 
   Future<Either<Failure, List<CategoryEntity>>> fetchCategories();
 

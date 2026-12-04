@@ -12,12 +12,12 @@ class DeleteProductUseCase implements UseCase<bool, DeleteProductParams> {
 
   @override
   Future<Either<Failure, bool>> call(DeleteProductParams params) async {
-    return await repository.deleteProduct(id: params.id);
+    return await repository.deleteProduct(params.id);
   }
 }
 
 class DeleteProductParams {
-  DeleteProductParams({required this.id});
+  DeleteProductParams(this.id);
 
   final int id;
 }

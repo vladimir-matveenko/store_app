@@ -86,7 +86,7 @@ void main() async {
                 BlocProvider<ProductsBloc>.value(value: mockProductsBloc),
                 BlocProvider<CartBloc>.value(value: mockCartBloc),
               ],
-              child: const Scaffold(body: ProductPage(id: '1')),
+              child: const Scaffold(body: ProductPage(id: 1)),
             ),
           );
         },
@@ -148,7 +148,7 @@ void main() async {
                 BlocProvider<ProductsBloc>.value(value: mockProductsBloc),
                 BlocProvider<CartBloc>.value(value: mockCartBloc),
               ],
-              child: const Scaffold(body: ProductPage(id: '1')),
+              child: const Scaffold(body: ProductPage(id: 1)),
             ),
           ),
         ),

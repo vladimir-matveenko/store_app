@@ -44,9 +44,9 @@ class ProductsRepositoryImpl implements ProductsRepository {
   }
 
   @override
-  Future<Either<Failure, ProductEntity>> fetchProduct({String? id}) async {
+  Future<Either<Failure, ProductEntity>> fetchProduct(int id) async {
     try {
-      final product = await productsRemoteDataSource.fetchProduct(id: id);
+      final product = await productsRemoteDataSource.fetchProduct(id);
       return Right(product!.toEntity());
     } catch (e) {
       return Left(mapExceptionToFailure(e));
@@ -83,7 +83,7 @@ class ProductsRepositoryImpl implements ProductsRepository {
   }
 
   @override
-  Future<Either<Failure, bool>> deleteProduct({required int id}) async {
+  Future<Either<Failure, bool>> deleteProduct(int id) async {
     try {
       final result = await productsRemoteDataSource.deleteProduct(id: id);
       if (result) {

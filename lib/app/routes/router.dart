@@ -118,7 +118,10 @@ class AppRouter {
                     pageBuilder: (context, state) {
                       final id = state.pathParameters['id']!;
                       return NoTransitionPage(
-                        child: ProductPage(key: ValueKey(id), id: id),
+                        child: ProductPage(
+                          key: ValueKey(id),
+                          id: int.tryParse(id) ?? -1,
+                        ),
                       );
                     },
                   ),

@@ -17,7 +17,7 @@ abstract class ProductsRemoteDataSource {
     int? limit,
   });
 
-  Future<ProductModel?> fetchProduct({String? id});
+  Future<ProductModel?> fetchProduct(int id);
 
   Future<ProductModel?> createProduct({required ProductModel product});
 
@@ -80,7 +80,7 @@ class ProductsRemoteDataSourceImpl extends BaseRemoteDataSource
   }
 
   @override
-  Future<ProductModel?> fetchProduct({String? id}) async {
+  Future<ProductModel?> fetchProduct(int id) async {
     return makeRequest<ProductModel?>(() async {
       final response = await dio.get('products/$id');
       if (response.data != null) {

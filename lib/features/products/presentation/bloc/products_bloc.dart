@@ -197,9 +197,14 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
     ProductFetched event,
     Emitter<ProductsState> emit,
   ) async {
-    emit(state.copyWith(isProductLoading: true));
+    emit(
+      state.copyWith(
+        isProductLoading:
+            state.product == null || event.id != (state.product?.id),
+      ),
+    );
 
-    final result = await _fetchProductUseCase(FetchProductParams(id: event.id));
+    final result = await _fetchProductUseCase(FetchProductParams(event.id));
 
     result.fold(
       (l) {
@@ -297,9 +302,7 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
     ProductDeleted event,
     Emitter<ProductsState> emit,
   ) async {
-    final result = await _deleteProductUseCase(
-      DeleteProductParams(id: event.id),
-    );
+    final result = await _deleteProductUseCase(DeleteProductParams(event.id));
     result.fold(
       (l) {
         emit(

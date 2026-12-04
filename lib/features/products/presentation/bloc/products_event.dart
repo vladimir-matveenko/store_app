@@ -30,7 +30,7 @@ class ProductsEvent with _$ProductsEvent {
     @Default(true) bool loadSilent,
   }) = CategoriesFetched;
 
-  const factory ProductsEvent.productFetched(String id) = ProductFetched;
+  const factory ProductsEvent.productFetched(int id) = ProductFetched;
 
   const factory ProductsEvent.productCreated({
     required String title,
