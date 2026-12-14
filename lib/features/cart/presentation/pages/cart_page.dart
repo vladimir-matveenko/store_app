@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:store_app/core/presentation/widgets/app_back_button.dart';
 import 'package:store_app/core/presentation/widgets/app_loader.dart';
@@ -60,7 +61,9 @@ class _CartPageState extends State<CartPage> {
                             ),
                           ),
                           ElevatedButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              context.pop();
+                            },
                             child: Text('cartScreen.buy'.tr()),
                           ),
                         ],
