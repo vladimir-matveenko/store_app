@@ -1,42 +1,39 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:store_app/core/presentation/widgets/image_box.dart';
+import 'package:store_app/core/presentation/widgets/image_counter.dart';
 
 class CarouselSliderItem extends StatelessWidget {
-  const CarouselSliderItem({super.key, this.image, this.current, this.total});
+  const CarouselSliderItem({
+    super.key,
+    this.image,
+    this.current,
+    this.total,
+    this.customImage,
+  });
 
   final String? image;
   final int? current;
   final int? total;
+  final Widget? customImage;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final textTheme = theme.textTheme;
-    return image != null
-        ? Stack(
-            alignment: .bottomCenter,
-            children: [
-              AspectRatio(aspectRatio: 1.0, child: ImageBox(imageUrl: image!)),
-              if (current != null && total != null)
-                Align(
-                  alignment: .bottomCenter,
-                  child: Container(
-                    margin: const .only(bottom: 4.0),
-                    padding: const .symmetric(vertical: 4.0, horizontal: 8.0),
-                    decoration: BoxDecoration(
-                      borderRadius: .circular(8.0),
-                      color: Colors.cyan.withValues(alpha: 0.2),
-                    ),
-                    child: Text(
-                      '${current! + 1} / $total',
-                      style: textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onPrimary,
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          )
-        : const SizedBox();
+    if (customImage != null) {
+      return customImage!;
+    }
+    if (image != null) {
+      return Stack(
+        alignment: .bottomCenter,
+        children: [
+          AspectRatio(aspectRatio: 1.0, child: ImageBox(imageUrl: image!)),
+          if (current != null && total != null)
+            Align(
+              alignment: .bottomCenter,
+              child: ImageCounter(current: current!, total: total!),
+            ),
+        ],
+      );
+    }
+    return const SizedBox();
   }
 }
