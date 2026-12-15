@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:store_app/app/routes/pages.dart';
 import 'package:store_app/core/presentation/widgets/app_loader.dart';
 import 'package:store_app/core/presentation/widgets/carousel_slider.dart';
-import 'package:store_app/core/presentation/widgets/full_screen_image.dart';
+import 'package:store_app/core/presentation/widgets/full_screen_image_slider.dart';
 import 'package:store_app/features/cart/domain/entity/product_in_cart_entity.dart';
 import 'package:store_app/features/cart/presentation/bloc/cart_bloc.dart';
 import 'package:store_app/features/cart/presentation/bloc/cart_event.dart';
@@ -63,7 +63,10 @@ class _AboutProductState extends State<AboutProduct> {
                     final image = state.product?.images?[index];
                     return GestureDetector(
                       onTap: () {
-                        FullScreenImage.show(context, imageUrl: image!);
+                        FullScreenImageSlider.show(
+                          context,
+                          images: state.product?.images ?? [],
+                        );
                       },
                       child: CarouselSliderItem(
                         image: image,
