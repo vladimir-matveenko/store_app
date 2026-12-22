@@ -19,26 +19,34 @@ class SplashPage extends StatefulWidget {
 class _SplashPageState extends State<SplashPage> {
   late AuthBloc authBloc;
   bool _imagesReady = false;
+  bool _precacheStarted = false;
 
   @override
   void initState() {
     super.initState();
     authBloc = context.read<AuthBloc>();
-
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      AppUtils.precacheImages(
-        context,
-        images: [AppStrings.wall, AppStrings.cart],
-        onDone: () {
-          setState(() {
-            _imagesReady = true;
-          });
-        },
-      );
       Future.delayed(const Duration(seconds: 2), () {
         authBloc.add(const AuthCheckRequested());
       });
     });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_precacheStarted) return;
+    _precacheStarted = true;
+    AppUtils.precacheImages(
+      context,
+      images: [AppStrings.wall, AppStrings.cart],
+      onDone: () {
+        if (!mounted) return;
+        setState(() {
+          _imagesReady = true;
+        });
+      },
+    );
   }
 
   @override
